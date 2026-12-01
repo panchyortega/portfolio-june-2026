@@ -163,6 +163,22 @@
   /* Destellos del hero */
   --fill-sparkle: var(--amber-200);
 
+  /* Sobre con papeles (home, sección final) — panel de noche con estrellas y sobre de papel lavanda */
+  --bg-night:             var(--neutral-900);
+  --fill-star:            var(--neutral-white);
+  --bg-envelope:          var(--primary-100);
+  --bg-envelope-inside:   var(--primary-200);
+  --border-envelope:      var(--primary-200);
+
+  /* Estampillas (home, sección final) — el arte de cada una; el papel es --bg-paper */
+  --bg-stamp-1: var(--green-100);
+  --bg-stamp-2: var(--amber-100);
+  --bg-stamp-3: var(--primary-100);
+  --bg-stamp-4: var(--red-100);
+  --icon-on-stamp: var(--neutral-800);
+  /* Fondo oscuro detrás de la estampilla en zoom */
+  --bg-scrim: color-mix(in srgb, var(--neutral-900) 86%, transparent);
+
   /* Texto sobre papel — el papel es claro en ambos temas, así que el texto también es oscuro en ambos */
   --text-on-paper:           var(--neutral-800);
   --text-on-paper-secondary: var(--neutral-500);
@@ -452,6 +468,9 @@
   --bg-paper:     var(--neutral-50);
   --border-paper: var(--neutral-200);
   --fill-sparkle: var(--amber-200);
+  /* El panel de noche se separa un poco del fondo oscuro; sobre y estampillas siguen claros */
+  --bg-night:     var(--neutral-800);
+  --bg-scrim:     color-mix(in srgb, var(--neutral-900) 88%, transparent);
   --text-on-paper:           var(--neutral-800);
   --text-on-paper-secondary: var(--neutral-500);
 }
