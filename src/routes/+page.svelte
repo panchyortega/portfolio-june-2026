@@ -3,6 +3,8 @@
   import { readingTime } from '$lib/markdown.js';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import HeroPhotos from '$lib/components/HeroPhotos.svelte';
+  import EnvelopeStack from '$lib/components/EnvelopeStack.svelte';
+  import StampDesk from '$lib/components/StampDesk.svelte';
 </script>
 
 <svelte:head>
@@ -39,6 +41,15 @@
           readingTime={readingTime(p.content)}
         />
       {/each}
+    </div>
+  </section>
+
+  <!-- Juguetes de papel: todavía sin uso definido -->
+  <section class="extras">
+    <h2 class="projects-title type-h1">Otras cosas</h2>
+    <div class="extras-grid">
+      <div class="extra"><EnvelopeStack /></div>
+      <div class="extra"><StampDesk /></div>
     </div>
   </section>
 </main>
@@ -98,6 +109,17 @@
     gap: var(--spacing-gap-lg);
   }
 
+  /* Otras cosas */
+  .extras {
+    padding-bottom: var(--spacing-section-md);
+  }
+  .extras-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-gap-lg);
+  }
+  .extra { aspect-ratio: 1 / 0.9; }
+
   @media (max-width: 900px) {
     .projects-grid { grid-template-columns: repeat(2, 1fr); }
   }
@@ -111,5 +133,7 @@
   }
   @media (max-width: 600px) {
     .projects-grid { grid-template-columns: 1fr; }
+    .extras-grid { grid-template-columns: 1fr; }
+    .extra { aspect-ratio: 1 / 1.05; }
   }
 </style>
