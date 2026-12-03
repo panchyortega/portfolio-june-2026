@@ -109,7 +109,7 @@ Anillos desde el centro con un ritmo más pausado antes de revelar el premio.
 
 La animación conservaba el ritmo de la ruleta: comenzaba rápido y luego desaceleraba antes de revelar el premio, con una ejecución más sencilla y consistente con el producto.
 
-![Animación final](/videos/proyectos/racional-referidos/animacion-final.mp4 "Video de la experiencia de premiación implementada")
+![Animación final](/videos/proyectos/racional-referidos/animacion-final-referido.mp4 "Video de la experiencia de premiación implementada")
 
 ## 03. ¿Cuándo debería el usuario descubrir su premio?
 
