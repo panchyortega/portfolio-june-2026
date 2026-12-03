@@ -313,11 +313,9 @@ Incorporamos ajustes antes del lanzamiento, sin una nueva ronda de pruebas sobre
 
 ### Ingresar un código con la cuenta ya creada
 
-<!-- PENDIENTE · Imagen con el recorrido de pantallas y video de la experiencia completa (MP4). -->
+![Recorrido de pantallas para ingresar un código con la cuenta creada](/images/proyectos/racional-referidos/recorrido-codigo-cuenta-creada.png "Recorrido de pantallas")
 
-![Recorrido de pantallas para ingresar un código con la cuenta creada](placeholder "Recorrido de pantallas")
-
-![Ingresar un código con la cuenta ya creada · video](placeholder "Experiencia completa")
+![Ingresar un código con la cuenta ya creada](/videos/proyectos/racional-referidos/codigo-cuenta-creada.mp4 "Experiencia completa")
 
 ### Ingresar un código durante el onboarding
 
