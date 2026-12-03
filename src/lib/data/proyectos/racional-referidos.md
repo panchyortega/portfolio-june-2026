@@ -13,56 +13,60 @@
 
 ![Portada del proyecto](placeholder "Interfaces finales y momento de premiación")
 
-## 01. Mi primer proyecto en Racional
+## 01. Contexto
 
-Racional permite invertir en acciones de Estados Unidos y en portafolios en Chile. Su programa de referidos es uno de sus principales canales de adquisición.
+Racional es una plataforma de inversiones cuyo programa de referidos es uno de sus principales canales de adquisición de nuevos usuarios.
 
-Cuando me incorporé en febrero de 2026, la renovación del programa llevaba cerca de dos años pendiente de priorización. Con Racional 2.0 se retomó la iniciativa y fue el primer proyecto de diseño a mi cargo.
+Cuando me incorporé al equipo en febrero de 2026, la renovación del programa llevaba cerca de dos años pendiente de priorización. Con Racional 2.0 se retomó la iniciativa y fue el primer proyecto de diseño a mi cargo.
 
-Ya existían investigaciones y una propuesta de negocio. Mi desafío era integrarla al producto.
-
-### Una nueva forma de recompensar
+### Una nueva modalidad de recompensas
 
 ::::columnas 2
-:::tarjeta wallet
-**Programa anterior: dinero para invertir**
+:::tarjeta
+<small>Programa anterior</small>
 
-<small>El nuevo usuario recibía dinero y debía decidir cómo invertirlo. Quien invitaba recibía recompensas asociadas a las inversiones de su referido.</small>
+**Dinero para invertir**
+
+El referido recibía dinero y debía decidir cómo invertirlo.
 :::
-:::tarjeta gift
-**Nuevo programa: una acción como premio**
+:::tarjeta
+<small>Nuevo programa</small>
 
-<small>El nuevo usuario descubre qué acción ha ganado y puede canjearla al realizar su primer depósito. Quien invita también recibe un premio cuando su referido cumple las condiciones del programa.</small>
-:::
-::::
+**Una acción al azar**
 
-Con esta nueva modalidad, buscábamos potenciar tres aspectos:
-
-::::columnas 3
-:::tarjeta user-plus
-**Adquisición**
-
-<small>Incentivar a los usuarios existentes a invitar a más personas.</small>
-:::
-:::tarjeta user-check
-**Activación**
-
-<small>Motivar a los nuevos usuarios a completar la creación de su cuenta y realizar su primer depósito.</small>
-:::
-:::tarjeta trending-up
-**Primera experiencia de inversión**
-
-<small>Facilitar el acercamiento a las inversiones de quienes todavía no saben cómo empezar.</small>
+Tanto quien invita como quien es invitado pueden ganar una acción.
 :::
 ::::
 
-## 02. Una recompensa que también fuera una primera inversión
+Con este cambio buscábamos:
 
-Junto a Growth, conversamos con 20 personas en la calle para entender qué preferían recibir: dinero para invertir o una acción al azar.
+:::item user-plus
+Aumentar la adquisición de nuevos usuarios.
+:::
 
-La mayoría prefería recibir una acción. Muchas personas manifestaban no saber en qué invertir, por lo que entregarles una primera inversión sin tener que elegirla reforzaba el valor de la propuesta.
+:::item user-check
+Incentivar la finalización del onboarding.
+:::
 
-## 03. Generar emoción sin perder seriedad
+:::item trending-up
+Facilitar la primera experiencia de inversión.
+:::
+
+### Validando la nueva propuesta
+
+Junto al equipo de Growth, conversamos con 20 personas en la calle para entender qué preferían recibir: dinero para invertir o una acción al azar.
+
+:::tarjeta
+<small>Principal hallazgo</small>
+
+**Muchas personas no sabían en qué invertir.**
+
+La mayoría prefería recibir directamente una acción, ya que les permitía comenzar a invertir sin tener que tomar esa decisión.
+:::
+
+Esto reforzó la propuesta inicial: el premio podía ser también una forma de acercar a las personas al mundo de las inversiones.
+
+## 02. Generar emoción sin perder seriedad
 
 La propuesta inicial era revelar el premio mediante una ruleta, cuyos prototipos ya existían cuando llegué.
 
@@ -105,11 +109,9 @@ Anillos desde el centro con un ritmo más pausado antes de revelar el premio.
 
 La animación conservaba el ritmo de la ruleta: comenzaba rápido y luego desaceleraba antes de revelar el premio, con una ejecución más sencilla y consistente con el producto.
 
-<!-- PENDIENTE · Video de la animación final implementada (MP4). -->
+![Animación final](/videos/proyectos/racional-referidos/animacion-final.mp4 "Video de la experiencia de premiación implementada")
 
-![Animación final · video](placeholder "Video de la experiencia de premiación implementada")
-
-## 04. ¿Cuándo debería el usuario descubrir su premio?
+## 03. ¿Cuándo debería el usuario descubrir su premio?
 
 Queríamos incentivar a los nuevos usuarios a completar el onboarding, que en Racional requiere verificar la identidad, entregar información personal y firmar un contrato.
 
@@ -144,7 +146,7 @@ Flujo replanteado
 Flujo conceptual simplificado: mantener la motivación y revelar el premio una vez validada la identidad.
 :::
 
-## 05. Un programa que se adapta al usuario
+## 04. Un programa que se adapta al usuario
 
 No todos los usuarios llegan mediante una invitación ni completan el onboarding en una sesión. Pueden pausarlo, explorar la aplicación o terminarlo sin depositar. Queríamos que pudieran ingresar un código mientras siguieran siendo elegibles.
 
@@ -216,29 +218,27 @@ Revisé la documentación con Desarrollo para asegurar que los distintos escenar
 
 ![Detalle de una ramificación](placeholder "Ejemplo de cómo se documentaron las condiciones y pantallas")
 
-## 06. La experiencia de quien invita
+## 05. La experiencia de quien invita
 
 Para los usuarios existentes, diseñamos accesos al programa, formas de compartir una invitación y una experiencia de seguimiento de sus referidos.
 
-<!-- PENDIENTE · Pantallas de descubrimiento, invitación y seguimiento. -->
-
 ::::columnas 3
 :::figura
-![Descubrimiento](placeholder "4/5")
+![Descubrimiento](/images/proyectos/racional-referidos/descubrimiento.png)
 
 **Descubrimiento**
 
 Accesos y comunicaciones dentro de la aplicación.
 :::
 :::figura
-![Invitación](placeholder "4/5")
+![Invitación](/images/proyectos/racional-referidos/invitacion.png)
 
 **Invitación**
 
 Premios disponibles y formas de compartir.
 :::
 :::figura
-![Seguimiento](placeholder "4/5")
+![Seguimiento](/images/proyectos/racional-referidos/seguimiento.png)
 
 **Seguimiento**
 
@@ -252,9 +252,7 @@ Los puntos de contacto contemplaban tanto a quienes ya eran elegibles al lanzami
 
 El cambio de programa no debía dejar atrás las recompensas anteriores. Diseñé una pantalla de seguimiento con una estructura común para ambos programas.
 
-<!-- PENDIENTE · Pantalla "Mis referidos". -->
-
-![Mis referidos](placeholder "4/5")
+![Mis referidos](/images/proyectos/racional-referidos/mis-referidos.png)
 
 :::item users
 **Resumen del programa**
@@ -274,7 +272,7 @@ El cambio de programa no debía dejar atrás las recompensas anteriores. Diseñ�
 <small>Permite identificar a las personas que se han registrado, pero todavía no han realizado su primera inversión.</small>
 :::
 
-## 07. Validando la propuesta
+## 06. Validando la propuesta
 
 Antes de finalizar el diseño, realizamos pruebas de usabilidad para evaluar la comprensión del programa y la facilidad percibida de sus principales tareas.
 
@@ -317,13 +315,11 @@ Incorporamos ajustes antes del lanzamiento, sin una nueva ronda de pruebas sobre
 
 ![Ajustes previos al lanzamiento](placeholder "Ejemplos de las observaciones y cambios realizados después de las pruebas")
 
-## 08. La experiencia final
+## 07. La experiencia final
 
 ### Invitar a un amigo
 
-<!-- PENDIENTE · Imagen con el recorrido de pantallas. -->
-
-![Recorrido de pantallas para invitar a un amigo](placeholder "Recorrido de pantallas")
+![Recorrido de pantallas para invitar a un amigo](/images/proyectos/racional-referidos/recorrido-invitar.png "Recorrido de pantallas")
 
 ![Invitar a un amigo](/videos/proyectos/racional-referidos/invitar-a-un-amigo.mp4 "Experiencia completa")
 
@@ -343,7 +339,7 @@ Incorporamos ajustes antes del lanzamiento, sin una nueva ronda de pruebas sobre
 
 ![Ingresar un código durante el onboarding · video](placeholder "Experiencia completa")
 
-## 09. Lanzamiento y próximos pasos
+## 08. Lanzamiento y próximos pasos
 
 El programa se lanzó en diciembre de 2026. Aún no contamos con datos suficientes para evaluar su impacto.
 
@@ -376,9 +372,7 @@ Con Growth definimos el seguimiento de los siguientes comportamientos:
 
 Me gustaría explorar un acceso al programa que priorice el historial para quienes ya han invitado a otras personas, en lugar de llevarlos siempre a la pantalla de invitación.
 
-<!-- PENDIENTE · Un solo video que muestre la experiencia actual y la propuesta por explorar (MP4). -->
-
-![Experiencia actual y propuesta por explorar · video](placeholder "Experiencia actual y propuesta por explorar")
+![Experiencia actual y propuesta por explorar](/videos/proyectos/racional-referidos/oportunidad-de-mejora.mp4 "Experiencia actual y propuesta por explorar")
 
 Compartí esta idea con el equipo y acordamos esperar datos de uso antes de introducir cambios.
 
