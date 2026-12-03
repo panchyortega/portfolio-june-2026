@@ -299,8 +299,6 @@ Antes de cerrar el diseño, hicimos pruebas de usabilidad para ver si el program
 <small>57 % · 185 respuestas</small>
 :::
 
-<small>Porcentaje de personas que respondió 4 o 5 en una escala de 1 a 5. Cada pregunta tuvo su propio número de respuestas.</small>
-
 Vimos que muchas personas no entraban al programa desde el ícono de regalo de la navegación superior de Inicio, sino que lo buscaban en Mi cuenta. Por eso, antes del lanzamiento agregamos ahí un botón grande para invitar y un banner que invitaba a referir mientras duró la campaña.
 
 Con estos ajustes, quedamos listos para el lanzamiento.
