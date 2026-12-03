@@ -60,24 +60,20 @@ Exploraciones de mediana fidelidad: propuestas de selector de fecha en un protot
 
 Después de varias iteraciones y revisiones con el equipo de diseño, llegué a dos propuestas finalistas.
 
-<!-- PENDIENTE · Escribir la característica diferenciadora y el motivo por el que fue descartada. -->
-
 :::figura
 ![Alternativa A: hoja de filtros única con producto, tipo, estado y fecha](/videos/proyectos/racional-movimientos/alternativa-a-hoja-filtros.mp4)
 
-**Alternativa A**
+**Alternativa A · Elegida**
 
-[Característica diferenciadora y motivo por el que fue descartada.]
+Todos los filtros juntos en una sola hoja, para aplicarlos de una vez.
 :::
-
-<!-- PENDIENTE · Escribir la característica diferenciadora y el motivo por el que fue seleccionada. -->
 
 :::figura
 ![Alternativa B: barra de chips con una hoja por filtro y filtros aplicados como chips](/videos/proyectos/racional-movimientos/alternativa-b-barra-chips.mp4)
 
-**Alternativa B**
+**Alternativa B · Descartada**
 
-[Característica diferenciadora y motivo por el que fue seleccionada.]
+Cada filtro se aplica por separado y se quita más rápido, pero suma más botones a la vista.
 :::
 
 ## 04. Solución final
