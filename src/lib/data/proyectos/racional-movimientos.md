@@ -88,15 +88,11 @@ Después de varias iteraciones y revisiones con el equipo de diseño, llegué a 
 
 ## 04. Solución final
 
-<!-- PENDIENTE · Filtros por producto: video (MP4). -->
-
-![Filtros por producto · video](placeholder "Filtros por producto")
+![Filtros por producto y tipo de movimiento: se aplican en modo claro y se reinician en modo oscuro](/videos/proyectos/racional-movimientos/filtros-aplicar-reiniciar.mp4 "Filtros por producto")
 
 ![Selector de fechas en mobile, en modo oscuro y claro](/videos/proyectos/racional-movimientos/selector-fechas-mobile.mp4 "Selector de fechas")
 
-<!-- PENDIENTE · Exportación de movimientos: video (MP4). -->
-
-![Exportación de movimientos · video](placeholder "Exportación de movimientos")
+![El botón de exportar se transforma en el modal de exportación y luego en un toast de éxito](/videos/proyectos/racional-movimientos/exportar-movimientos.mp4 "Exportación de movimientos")
 
 ## 05. Próximos pasos y medición del impacto
 
