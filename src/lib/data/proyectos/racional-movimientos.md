@@ -42,9 +42,23 @@ Como era una iniciativa fuera del sprint, opté por incorporar estas funcionalid
 
 ## 03. Exploración e iteraciones
 
-No contábamos con un selector de rangos de fechas en nuestro sistema de diseño. Exploré referencias en Mobbin y construí distintos prototipos funcionales con Claude para probar sus interacciones antes de llevarlos a Figma.
+No contábamos con un selector de rangos de fechas en nuestro sistema de diseño, así que partí revisando cómo lo resuelven otras apps y luego construí prototipos funcionales con Claude para probar las interacciones antes de llevarlas a Figma.
 
-![Recorrido por las seis propuestas de selector de fechas del prototipo hecho con Claude: dos nativas de iOS, dos de Android y dos basadas en referencias](/videos/proyectos/racional-movimientos/exploraciones-selector-fechas.mp4 "Exploraciones")
+:::figura
+![Selectores de fecha de apps móviles curados en Mobbin: Lemonade, Expensify, Yahoo Finance, Klarna, Phantom, GoHenry, Hollister, Timepage, Whering, Bevel y Vivid](/images/proyectos/racional-movimientos/referencias-mobbin.png)
+
+**Referencias**
+
+Algunos de los selectores de fecha que revisamos en Mobbin, en apps de finanzas, compras y productividad. Muestran distintas formas de cambiar de mes y de año, marcar un rango, deshabilitar días fuera de alcance y ubicar la confirmación: en una hoja, en un diálogo o dentro del mismo formulario.
+:::
+
+:::figura
+![Recorrido por las seis propuestas de selector de fechas del prototipo hecho con Claude: dos nativas de iOS, dos de Android y dos basadas en referencias](/videos/proyectos/racional-movimientos/exploraciones-selector-fechas.mp4)
+
+**Exploraciones**
+
+A partir de esas referencias armé un prototipo navegable con seis propuestas, que se cambian desde el menú flotante: dos nativas de iOS (ruedas y calendario compacto), dos de Android Material 3 (rango en pantalla completa y fecha en diálogo) y dos basadas en referencias (meses en scroll con saltos de año y mes, y calendario con selector de año y mes). Cada una filtra la lista de movimientos con datos de ejemplo, así que pudimos comparar el esfuerzo de elegir un rango y no solo cómo se ve cada una.
+:::
 
 ### Evaluación de alternativas
 
