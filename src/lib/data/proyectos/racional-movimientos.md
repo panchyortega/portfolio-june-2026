@@ -109,17 +109,17 @@ Simplificar estas tareas cotidianas también es una forma de cuidar la experienc
 Una vez implementada la solución, propondría evaluar:
 
 ::::columnas 3
-:::item funnel
+:::tarjeta funnel
 **Adopción**
 
 <small>Uso de los nuevos filtros y rangos personalizados.</small>
 :::
-:::item download
+:::tarjeta download
 **Exportaciones**
 
 <small>Usuarios que realizan descargas de movimientos.</small>
 :::
-:::item headset
+:::tarjeta headset
 **Soporte**
 
 <small>Evolución de las consultas relacionadas con estas necesidades.</small>
