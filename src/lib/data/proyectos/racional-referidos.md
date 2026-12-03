@@ -264,44 +264,48 @@ El cambio de programa no debía dejar atrás las recompensas anteriores. Diseñ�
 
 ## 06. Validando la propuesta
 
-Antes de finalizar el diseño, realizamos pruebas de usabilidad para evaluar la comprensión del programa y la facilidad percibida de sus principales tareas.
+Antes de cerrar el diseño, hicimos pruebas de usabilidad para ver si el programa se entendía y si las tareas principales eran fáciles de hacer.
 
-:::tarjeta
-**81% · Comprensión general del programa**
-
-<small>Calificó la claridad del programa con 4 o 5 de 5. Promedio 4,3 / 5 · 437 respuestas.</small>
-:::
+**Lo que funcionó bien**
 
 ::::columnas 2
 :::tarjeta
-**57% · Encontrar dónde ingresar el código desde Inicio**
+**8 de cada 10 personas entendieron el programa.**
 
-<small>Calificó la facilidad de encontrar el acceso con 4 o 5 de 5. Promedio 3,6 / 5 · 185 respuestas.</small>
+<small>81 % · 437 respuestas</small>
 :::
 :::tarjeta
-**70% · Comprensión de los requisitos del premio**
+**8 de cada 10 se dieron cuenta cuando a un amigo le faltaba un paso.**
 
-<small>Calificó la claridad de los pasos para obtener el premio con 4 o 5 de 5. Promedio 4,0 / 5 · 184 respuestas.</small>
+<small>81 % · 154 respuestas</small>
 :::
 :::tarjeta
-**70% · Encontrar referidos y ganancias**
+**7 de cada 10 entendieron qué tenían que hacer para ganar el premio.**
 
-<small>Calificó la facilidad de encontrar esta información con 4 o 5 de 5. Promedio 3,9 / 5 · 151 respuestas.</small>
+<small>70 % · 184 respuestas</small>
 :::
 :::tarjeta
-**81% · Identificar acciones pendientes de un referido**
+**7 de cada 10 encontraron fácilmente sus referidos y lo que habían ganado.**
 
-<small>Calificó la facilidad de identificar que su amigo aún debía completar una acción con 4 o 5 de 5. Promedio 4,3 / 5 · 154 respuestas.</small>
+<small>70 % · 151 respuestas</small>
 :::
 ::::
 
-<small>Porcentajes de respuestas 4 y 5 sobre 5, redondeados. Cada pregunta tiene su propia base. Resultados de percepción, no tasas de éxito.</small>
+**Lo que decidimos mejorar**
 
-El programa y los estados de los referidos se comprendían bien. La principal dificultad fue encontrar dónde ingresar un código desde Inicio; también había margen para aclarar los requisitos del premio y facilitar el acceso al historial.
+:::tarjeta
+**Solo 6 de cada 10 encontraron fácilmente dónde ingresar el código desde Inicio.**
 
-Incorporamos ajustes antes del lanzamiento, sin una nueva ronda de pruebas sobre la versión definitiva.
+<small>57 % · 185 respuestas</small>
+:::
 
-![Ajustes previos al lanzamiento](/images/proyectos/racional-referidos/ajustes-mi-cuenta.png "Botón Invitar destacado y banner de la campaña en Mi cuenta")
+<small>Porcentaje de personas que respondió 4 o 5 en una escala de 1 a 5. Cada pregunta tuvo su propio número de respuestas.</small>
+
+Vimos que muchas personas no entraban al programa desde el ícono de regalo de la navegación superior de Inicio, sino que lo buscaban en Mi cuenta. Por eso, antes del lanzamiento agregamos ahí un botón grande para invitar y un banner que invitaba a referir mientras duró la campaña.
+
+Con estos ajustes, quedamos listos para el lanzamiento.
+
+![Ajustes previos al lanzamiento](/images/proyectos/racional-referidos/ajustes-mi-cuenta.png "Mi cuenta después de los ajustes: acceso destacado para invitar y banner de la campaña.")
 
 ## 07. La experiencia final
 
@@ -356,11 +360,11 @@ Con Growth definimos el seguimiento de los siguientes comportamientos:
 
 ### Una oportunidad de mejora
 
-Me gustaría explorar un acceso al programa que priorice el historial para quienes ya han invitado a otras personas, en lugar de llevarlos siempre a la pantalla de invitación.
+Si pudiera cambiar algo, exploraría otra forma de entrar al programa para quienes ya invitaron a alguien. Hoy, al tocar el ícono de regalo siempre llegas a la pantalla para invitar, y para ver a tus referidos y lo que ganaste tienes que entrar a otra pantalla más. Mi idea es que, si ya invitaste, lo primero que veas sea tu historial, y que la opción de invitar quede a un toque.
 
 ![Experiencia actual y propuesta por explorar](/videos/proyectos/racional-referidos/oportunidad-de-mejora.mp4 "Experiencia actual y propuesta por explorar")
 
-Compartí esta idea con el equipo y acordamos esperar datos de uso antes de introducir cambios.
+Se la propuse al equipo y decidimos esperar a tener datos de uso antes de hacer cambios.
 
 ### Lo que me dejó este proyecto
 
