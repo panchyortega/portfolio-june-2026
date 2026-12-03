@@ -72,7 +72,7 @@ La propuesta inicial era revelar el premio mediante una ruleta, cuyos prototipos
 
 Durante mis primeras semanas presentamos un video de la propuesta a usuarios de Racional mediante una encuesta.
 
-![Propuesta inicial: la ruleta](/videos/proyectos/racional-referidos/ruleta-propuesta-inicial.mp4 "Video del prototipo utilizado en la investigación")
+![Propuesta inicial: la ruleta](/videos/proyectos/racional-referidos/ruleta-blanco-negro.mp4 "Video del prototipo utilizado en la investigación")
 
 Entre las respuestas se repetían comparaciones con Temu y casinos online, asociaciones que no eran coherentes con la seriedad y confianza que buscábamos transmitir.
 
@@ -169,36 +169,34 @@ Esquema simplificado de cómo el programa convive con la creación de una cuenta
 
 Con Growth y Desarrollo, mapeé los estados de la cuenta, los puntos de entrada y las condiciones para revelar o canjear el premio.
 
-<!-- PENDIENTE · Pantalla del recordatorio de premio pendiente de canje. -->
-
 ::::columnas 2
-:::tarjeta
+:::figura
 ![Modal de código](/images/proyectos/racional-referidos/modal-codigo.png)
 
 **Durante la creación de la cuenta**
 
-<small>Puede ingresar su código desde el primer paso y conocer los requisitos para descubrir y canjear el premio.</small>
+Puede ingresar su código desde el primer paso y conocer los requisitos para descubrir y canjear el premio.
 :::
-:::tarjeta
+:::figura
 ![Cuenta incompleta](/images/proyectos/racional-referidos/cuenta-incompleta.png)
 
 **Con una cuenta incompleta**
 
-<small>Puede ingresar el código y consultar qué pasos le faltan para acceder al premio.</small>
+Puede ingresar el código y consultar qué pasos le faltan para acceder al premio.
 :::
-:::tarjeta
+:::figura
 ![Revelación del premio](/images/proyectos/racional-referidos/revelacion-premio.png)
 
 **Con su identidad verificada**
 
-<small>Si sigue siendo elegible, puede ingresar el código y descubrir su premio de inmediato.</small>
+Si sigue siendo elegible, puede ingresar el código y descubrir su premio de inmediato.
 :::
-:::tarjeta
-![Recordatorio de premio](placeholder "4/5")
+:::figura
+![Recordatorio de premio](/images/proyectos/racional-referidos/recordatorio-premio.png)
 
 **Con un premio pendiente de canje**
 
-<small>Los recordatorios en la aplicación permiten retomar el canje si todavía no ha depositado.</small>
+Los recordatorios en la aplicación permiten retomar el canje si todavía no ha depositado.
 :::
 ::::
 
