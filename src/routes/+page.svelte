@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths';
   import { projects } from '$lib/data/projects.js';
   import { readingTime } from '$lib/markdown.js';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
@@ -34,6 +35,7 @@
           href="/proyectos/{p.slug}"
           title={p.title}
           desc={p.desc}
+          image={p.image ? `${base}${p.image}` : undefined}
           imageLabel={p.imageLabel}
           tags={p.tags}
           readingTime={readingTime(p.content)}
