@@ -335,12 +335,13 @@ Antes de finalizar el diseño, realizamos pruebas de usabilidad para evaluar las
 
 Buscábamos entender qué tan clara resultaba la propuesta para los usuarios, si podían encontrar las funcionalidades principales y si comprendían qué necesitaban hacer para obtener sus recompensas.
 
-::::columnas 2
 :::tarjeta
 **81% · Comprensión general del programa**
 
 <small>Calificó la claridad del programa con 4 o 5 de 5. Promedio 4,3 / 5 · 437 respuestas.</small>
 :::
+
+::::columnas 2
 :::tarjeta
 **57% · Encontrar dónde ingresar el código desde Inicio**
 
