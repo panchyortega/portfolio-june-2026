@@ -12,6 +12,11 @@ import imageSizes from 'virtual:image-sizes';
  *   :::
  *   ::::
  *
+ *   :::figura             (imagen, video o placeholder + texto libre debajo = pie de figura)
+ *   ![alt](ruta)
+ *   **Título** y cualquier markdown
+ *   :::
+ *
  * El contenedor externo usa más ":" que los internos (4 vs 3) para poder anidarse.
  */
 marked.use({
@@ -20,10 +25,10 @@ marked.use({
       name: 'bloque',
       level: 'block',
       start(src) {
-        return src.match(/^:{3,}(?:columnas|tarjeta|item)/m)?.index;
+        return src.match(/^:{3,}(?:columnas|tarjeta|item|figura)/m)?.index;
       },
       tokenizer(src) {
-        const m = /^(:{3,})(columnas|tarjeta|item)[ \t]*([\w-]+)?[ \t]*(\n[\s\S]*?)?\n\1[ \t]*(?:\n|$)/.exec(src);
+        const m = /^(:{3,})(columnas|tarjeta|item|figura)[ \t]*([\w-]+)?[ \t]*(\n[\s\S]*?)?\n\1[ \t]*(?:\n|$)/.exec(src);
         if (!m) return;
         const cols = Math.min(4, Math.max(2, Number(m[3]) || 2));
         const icon = (m[2] === 'tarjeta' || m[2] === 'item') && hasLucideIcon(m[3]) ? m[3] : undefined;
@@ -38,6 +43,10 @@ marked.use({
       },
       renderer(token) {
         const inner = this.parser.parse(token.tokens);
+        if (token.kind === 'figura') {
+          // Imagen, video o placeholder + un slot de texto libre debajo (pie de figura)
+          return figuraHtml(inner);
+        }
         if (token.kind === 'columnas') {
           return `<div class="columns-wrap"><div class="columns columns-${token.cols}">${inner}</div></div>`;
         }
@@ -68,6 +77,41 @@ marked.use({
     }
   ]
 });
+
+/**
+ * Pie de figura: agrega un <figcaption> al final de un <figure>.
+ * @param {string} figure  HTML de un <figure>…</figure>
+ * @param {string} html    contenido ya renderizado del pie
+ * @param {boolean} slot   true = slot de texto libre (alineado a la izquierda, estilo small)
+ */
+function withCaption(figure, html, slot = false) {
+  if (!html) return figure;
+  const cls = slot ? 'content-caption content-caption-slot' : 'content-caption';
+  return figure.replace(/<\/figure>\s*$/, `<figcaption class="${cls}">${html}</figcaption></figure>`);
+}
+
+/** Pie de una imagen/video/placeholder escrito como "título" del markdown: admite negrita, cursiva y links. */
+function inlineCaption(title = '') {
+  return title ? marked.parseInline(title) : '';
+}
+
+/**
+ * Cuerpo de :::figura. El primer elemento es el medio (imagen, video o
+ * placeholder); todo lo demás es el slot de texto libre del pie.
+ */
+function figuraHtml(inner) {
+  const m =
+    /^\s*(<figure[\s\S]*?<\/figure>)\s*([\s\S]*)$/.exec(inner) ||
+    /^\s*(<div class="img-placeholder[^>]*>[\s\S]*?<\/div>)\s*([\s\S]*)$/.exec(inner);
+  if (!m) return inner;
+  let [, media, rest] = m;
+  if (!media.startsWith('<figure')) {
+    media = `<figure class="content-placeholder">${media}</figure>`;
+  }
+  // El texto del pie usa el estilo small, no el de lectura larga
+  rest = rest.replace(/<p class="type-body">/g, '<p class="type-small">').trim();
+  return withCaption(media, rest, true);
+}
 
 export function slugify(text) {
   return text
@@ -131,10 +175,7 @@ export function renderMarkdown(md, { base = '' } = {}) {
     const size = imageSizes[raw.split(/[?#]/)[0]];
     const frameStyle = size ? ` style="aspect-ratio: ${size[0]} / ${size[1]}"` : '';
     const imgSize = size ? ` width="${size[0]}" height="${size[1]}"` : '';
-    const caption = token.title
-      ? `<figcaption class="content-caption">${escapeHtml(token.title)}</figcaption>`
-      : '';
-    return (
+    const figure = (
       `<figure class="content-image">` +
         `<div class="zoom-image"${frameStyle} role="group" aria-label="Imagen${alt ? ': ' + alt : ''}. Usa scroll o los controles para hacer zoom, arrastra para mover.">` +
           `<div class="zoom-dots"></div>` +
@@ -148,9 +189,9 @@ export function renderMarkdown(md, { base = '' } = {}) {
             `<button type="button" data-act="reset" aria-label="Restablecer">${lucideSvg('rotate-ccw')}</button>` +
           `</div>` +
         `</div>` +
-        caption +
       `</figure>`
     );
+    return withCaption(figure, inlineCaption(token.title));
   }
 
   // Videos: mismo ![alt](ruta "caption") pero con extensión de video.
@@ -160,13 +201,21 @@ export function renderMarkdown(md, { base = '' } = {}) {
   function renderVideo(token) {
     const raw = token.href || '';
     const src = raw.startsWith('/') ? base + raw : raw;
-    return videoMarkup({ src, alt: token.text || '', caption: token.title || '' });
+    return withCaption(videoMarkup({ src, alt: token.text || '' }), inlineCaption(token.title));
   }
 
-  // ![texto](placeholder) o ![texto](placeholder "4/3") → ImagePlaceholder
+  // ![texto](placeholder), ![texto](placeholder "4/3"), ![texto](placeholder "Pie")
+  // o ![texto](placeholder "4/3 | Pie"). Con pie, el placeholder muestra su slot de texto.
+  const RATIO_RE = /^(\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?)(?:\s*\|\s*([\s\S]*))?$/;
+
   function renderPlaceholder(token) {
-    const ratio = /^\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(token.title || '') ? token.title : '16/9';
-    return `<div class="img-placeholder in-content" style="aspect-ratio: ${ratio}">${escapeHtml(token.text || '')}</div>`;
+    const m = RATIO_RE.exec((token.title || '').trim());
+    const ratio = m ? m[1] : '16/9';
+    const caption = m ? m[2] || '' : token.title || '';
+    const box = `<div class="img-placeholder in-content" style="aspect-ratio: ${ratio}">${escapeHtml(token.text || '')}</div>`;
+    return caption
+      ? withCaption(`<figure class="content-placeholder">${box}</figure>`, inlineCaption(caption))
+      : box;
   }
 
   function renderMedia(token) {

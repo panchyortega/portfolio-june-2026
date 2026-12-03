@@ -271,9 +271,27 @@
   background: var(--bg-accent);
   border: var(--border-width-lg) solid var(--bg-neutral-primary);
 }
-.content-video .content-caption {
+/* ── Pie de figura: texto bajo una imagen, video o placeholder ──
+   Dos formas, mismo estilo base (small, color secundario):
+   · "título" del markdown → una línea centrada (![alt](ruta "Pie")).
+   · :::figura → slot de texto libre, alineado a la izquierda, con párrafos
+     juntos (gap 2xs). Cualquier markdown vale; los párrafos salen en small. */
+.content-caption {
   margin-top: var(--spacing-stack-xs);
   font-size: var(--size-xs);
   color: var(--text-secondary);
   text-align: center;
 }
+.content-caption-slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-2xs);
+  text-align: left;
+}
+.content-caption-slot > * { margin: 0 !important; }
+.content-caption-slot p { color: var(--text-secondary); }
+.content-caption-slot strong { color: var(--text-primary); }
+.content-caption-slot small { font-size: inherit; color: inherit; }
+/* Placeholder con pie: el figure lleva el margen, el recuadro no */
+.content-placeholder { margin: var(--spacing-stack-xl) 0; }
+.content-placeholder > .img-placeholder.in-content { margin: 0; }

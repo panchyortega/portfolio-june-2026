@@ -50,15 +50,15 @@ No contábamos con un selector de rangos de fechas en nuestro sistema de diseño
 
 <!-- PENDIENTE · Referencias: colección de Mobbin. -->
 
-![Referencias](placeholder)
+![Referencias](placeholder "Referencias")
 
 <!-- PENDIENTE · Exploración inicial: video (MP4). -->
 
-![Exploración inicial · video](placeholder)
+![Exploración inicial · video](placeholder "Exploración inicial")
 
 <!-- PENDIENTE · Prototipos funcionales hechos con Claude: video (MP4). -->
 
-![Prototipos funcionales · video](placeholder)
+![Prototipos funcionales · video](placeholder "Prototipos funcionales")
 
 ### Evaluación de alternativas
 
@@ -66,35 +66,39 @@ Después de varias iteraciones y revisiones con el equipo de diseño, llegué a 
 
 <!-- PENDIENTE · Prototipo A: video (MP4). -->
 
+<!-- PENDIENTE · Escribir la característica diferenciadora y el motivo por el que fue descartada. -->
+
+:::figura
 ![Prototipo A · video](placeholder)
 
 **Alternativa A**
 
-<!-- PENDIENTE · Escribir la característica diferenciadora y el motivo por el que fue descartada. -->
-
-<small>[Característica diferenciadora y motivo por el que fue descartada.]</small>
+[Característica diferenciadora y motivo por el que fue descartada.]
+:::
 
 <!-- PENDIENTE · Prototipo B: video (MP4). -->
 
+<!-- PENDIENTE · Escribir la característica diferenciadora y el motivo por el que fue seleccionada. -->
+
+:::figura
 ![Prototipo B · video](placeholder)
 
 **Alternativa B**
 
-<!-- PENDIENTE · Escribir la característica diferenciadora y el motivo por el que fue seleccionada. -->
-
-<small>[Característica diferenciadora y motivo por el que fue seleccionada.]</small>
+[Característica diferenciadora y motivo por el que fue seleccionada.]
+:::
 
 ## 04. Solución final
 
 <!-- PENDIENTE · Filtros por producto: video (MP4). -->
 
-![Filtros por producto · video](placeholder)
+![Filtros por producto · video](placeholder "Filtros por producto")
 
 ![Selector de fechas en mobile, en modo oscuro y claro](/videos/proyectos/racional-movimientos/selector-fechas-mobile.mp4 "Selector de fechas")
 
 <!-- PENDIENTE · Exportación de movimientos: video (MP4). -->
 
-![Exportación de movimientos · video](placeholder)
+![Exportación de movimientos · video](placeholder "Exportación de movimientos")
 
 ## 05. Próximos pasos y medición del impacto
 

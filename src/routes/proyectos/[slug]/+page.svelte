@@ -110,12 +110,6 @@
   .prose :global(.content-image) {
     margin: var(--spacing-stack-xl) 0;
   }
-  .prose :global(.content-caption) {
-    margin-top: var(--spacing-stack-xs);
-    font-size: var(--size-xs);
-    color: var(--text-secondary);
-    text-align: center;
-  }
 
   .prose :global(.zoom-image) {
     position: relative;

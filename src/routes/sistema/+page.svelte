@@ -199,7 +199,14 @@
     </div>
     <div class="comp-block">
       <p class="comp-name type-label">ImagePlaceholder</p>
-      <div class="comp-demo full"><ImagePlaceholder label="imagen de ejemplo" height="120px" /></div>
+      <div class="comp-demo variants">
+        <ImagePlaceholder label="sin pie" height="120px" />
+        <ImagePlaceholder label="con pie simple" height="120px" caption="Pie de una línea, centrado" />
+        <ImagePlaceholder label="con slot de texto" height="120px">
+          <p class="type-small"><strong>Título del pie</strong></p>
+          <p class="type-small">Texto libre: cualquier markdown, párrafos juntos.</p>
+        </ImagePlaceholder>
+      </div>
       <p class="muted type-small">En el markdown de un proyecto: <code>![texto](placeholder)</code>, o <code>![texto](placeholder "4/3")</code> para otra proporción (por defecto 16/9).</p>
     </div>
     <div class="comp-block">
@@ -248,7 +255,7 @@
       <div class="comp-demo"><div style="max-width: 280px">
         <ListItem icon={Headset} title="Soporte" description="Confirmación de solicitudes recurrentes." />
       </div></div>
-      <p class="muted type-small">Tarjeta en web, list item en mobile (ícono a la izquierda). En el markdown: <code>:::item nombre-icono</code>.</p>
+      <p class="muted type-small">Tarjeta con el ícono a la izquierda y el texto al costado, igual en web y mobile. En el markdown: <code>:::item nombre-icono</code>.</p>
     </div>
     <div class="comp-block">
       <p class="comp-name type-label">Columns</p>
