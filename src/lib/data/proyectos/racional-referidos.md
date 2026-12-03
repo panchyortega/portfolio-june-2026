@@ -72,9 +72,7 @@ La propuesta inicial era revelar el premio mediante una ruleta, cuyos prototipos
 
 Durante mis primeras semanas presentamos un video de la propuesta a usuarios de Racional mediante una encuesta.
 
-<!-- PENDIENTE · Video del prototipo de la ruleta usado en la investigación (MP4). -->
-
-![Propuesta inicial: la ruleta · video](placeholder "Video del prototipo utilizado en la investigación")
+![Propuesta inicial: la ruleta](/videos/proyectos/racional-referidos/ruleta-propuesta-inicial.mp4 "Video del prototipo utilizado en la investigación")
 
 Entre las respuestas se repetían comparaciones con Temu y casinos online, asociaciones que no eran coherentes con la seriedad y confianza que buscábamos transmitir.
 
@@ -84,9 +82,7 @@ Decidimos descartar la ruleta, pero conservar la expectativa de descubrir el pre
 
 Exploré distintas animaciones en Figma Make, probando transiciones, ritmos y tiempos de espera.
 
-<!-- PENDIENTE · Un solo video con las exploraciones de movimiento hechas en Figma Make (MP4). -->
-
-![Exploraciones de movimiento · video](placeholder "Distintas exploraciones de movimiento realizadas en Figma Make")
+![Exploraciones de movimiento](/videos/proyectos/racional-referidos/exploraciones-movimiento.mp4 "Distintas exploraciones de movimiento realizadas en Figma Make")
 
 Durante la búsqueda encontré una referencia que me recordó a la animación de depósito de Racional. Adapté esa lógica visual para que los anillos emergieran desde el centro.
 
@@ -173,25 +169,25 @@ Esquema simplificado de cómo el programa convive con la creación de una cuenta
 
 Con Growth y Desarrollo, mapeé los estados de la cuenta, los puntos de entrada y las condiciones para revelar o canjear el premio.
 
-<!-- PENDIENTE · Pantallas de cada estado: modal de código, cuenta incompleta, revelación del premio y recordatorio. -->
+<!-- PENDIENTE · Pantalla del recordatorio de premio pendiente de canje. -->
 
 ::::columnas 2
 :::tarjeta
-![Modal de código](placeholder "4/5")
+![Modal de código](/images/proyectos/racional-referidos/modal-codigo.png)
 
 **Durante la creación de la cuenta**
 
 <small>Puede ingresar su código desde el primer paso y conocer los requisitos para descubrir y canjear el premio.</small>
 :::
 :::tarjeta
-![Cuenta incompleta](placeholder "4/5")
+![Cuenta incompleta](/images/proyectos/racional-referidos/cuenta-incompleta.png)
 
 **Con una cuenta incompleta**
 
 <small>Puede ingresar el código y consultar qué pasos le faltan para acceder al premio.</small>
 :::
 :::tarjeta
-![Revelación del premio](placeholder "4/5")
+![Revelación del premio](/images/proyectos/racional-referidos/revelacion-premio.png)
 
 **Con su identidad verificada**
 
@@ -212,11 +208,7 @@ Los recorridos compartían pantallas, decisiones y estados, por lo que document�
 
 Revisé la documentación con Desarrollo para asegurar que los distintos escenarios fueran comprensibles y fáciles de encontrar.
 
-<!-- PENDIENTE · Vista general de los flujos en Figma y detalle de una ramificación. -->
-
-![Documentación de diseño](placeholder "Vista general de los flujos originales en Figma")
-
-![Detalle de una ramificación](placeholder "Ejemplo de cómo se documentaron las condiciones y pantallas")
+![Documentación de diseño](/images/proyectos/racional-referidos/documentacion-flujos.jpg "Vista general de los flujos originales en Figma")
 
 ## 05. La experiencia de quien invita
 
@@ -311,9 +303,7 @@ El programa y los estados de los referidos se comprendían bien. La principal di
 
 Incorporamos ajustes antes del lanzamiento, sin una nueva ronda de pruebas sobre la versión definitiva.
 
-<!-- PENDIENTE · Ejemplos de las observaciones y cambios realizados después de las pruebas. -->
-
-![Ajustes previos al lanzamiento](placeholder "Ejemplos de las observaciones y cambios realizados después de las pruebas")
+![Ajustes previos al lanzamiento](/images/proyectos/racional-referidos/ajustes-mi-cuenta.png "Botón Invitar destacado y banner de la campaña en Mi cuenta")
 
 ## 07. La experiencia final
 
