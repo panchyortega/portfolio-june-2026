@@ -63,7 +63,7 @@
 .data-card > :is(span, a, button) {
   align-self: flex-start;
 }
-/* Ícono Lucide arriba de la tarjeta (contenedor .icon .icon-lg) */
+/* Ícono Lucide arriba de la tarjeta (contenedor .icon .icon-md) */
 .data-card {
   --icon-color: var(--icon-accent);
 }

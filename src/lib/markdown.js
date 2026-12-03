@@ -57,13 +57,13 @@ marked.use({
         if (token.kind === 'item') {
           // ListItem: ícono a la izquierda, título y bajada al costado (mismo HTML que ListItem.svelte)
           const itemIcon = token.icon
-            ? `<span class="icon icon-lg list-item-icon" aria-hidden="true">${lucideSvg(token.icon)}</span>`
+            ? `<span class="icon icon-md list-item-icon" aria-hidden="true">${lucideSvg(token.icon)}</span>`
             : '';
           return `<div class="list-item">${itemIcon}<div class="list-item-text">${asCardText(inner)}</div></div>`;
         }
         // Mismo contenedor que Icon.svelte (tamaño lg)
         const icon = token.icon
-          ? `<span class="icon icon-lg data-card-icon" aria-hidden="true">${lucideSvg(token.icon)}</span>`
+          ? `<span class="icon icon-md data-card-icon" aria-hidden="true">${lucideSvg(token.icon)}</span>`
           : '';
         // Título en negrita + bajada <small> van juntos en un div con gap propio (más chico que el de la tarjeta)
         const grouped = inner.replace(
