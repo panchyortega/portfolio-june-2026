@@ -88,14 +88,14 @@ Durante la búsqueda encontré una referencia que me recordó a la animación de
 
 ::::columnas 2
 :::figura
-![Animación existente](/images/proyectos/racional-referidos/animacion-existente.png)
+![Animación existente](/images/proyectos/racional-referidos/animacion-existente-anillos.png)
 
 **Animación existente**
 
 Anillos que emergen desde la parte inferior.
 :::
 :::figura
-![Nueva exploración](/images/proyectos/racional-referidos/nueva-exploracion.png)
+![Nueva exploración](/images/proyectos/racional-referidos/nueva-exploracion-anillos.png)
 
 **Nueva exploración**
 
