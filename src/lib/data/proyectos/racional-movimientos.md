@@ -47,17 +47,13 @@ No contábamos con un selector de rangos de fechas en nuestro sistema de diseño
 :::figura
 ![Selectores de fecha de apps móviles curados en Mobbin: Lemonade, Expensify, Yahoo Finance, Klarna, Phantom, GoHenry, Hollister, Timepage, Whering, Bevel y Vivid](/images/proyectos/racional-movimientos/referencias-mobbin.png)
 
-**Referencias**
-
-Algunos de los selectores de fecha que revisamos en Mobbin.
+Referencias: algunos de los selectores de fecha que revisamos en Mobbin.
 :::
 
 :::figura
 ![Recorrido por las seis propuestas de selector de fechas del prototipo hecho con Claude: dos nativas de iOS, dos de Android y dos basadas en referencias](/videos/proyectos/racional-movimientos/exploraciones-selector-fechas.mp4)
 
-**Exploraciones**
-
-Seis propuestas de selector de fechas en un prototipo navegable hecho con Claude.
+Exploraciones de mediana fidelidad: propuestas de selector de fecha en un prototipo navegable hecho con Claude.
 :::
 
 ### Evaluación de alternativas
