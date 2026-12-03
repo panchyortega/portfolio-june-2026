@@ -37,6 +37,11 @@ const nodes = {
   'circle-x': [["circle", {"cx": "12", "cy": "12", "r": "10"}], ["path", {"d": "m15 9-6 6"}], ["path", {"d": "m9 9 6 6"}]],
   'trending-up': [["path", {"d": "M16 7h6v6"}], ["path", {"d": "m22 7-8.5 8.5-5-5L2 17"}]],
   'repeat': [["path", {"d": "m17 2 4 4-4 4"}], ["path", {"d": "M3 11v-1a4 4 0 0 1 4-4h14"}], ["path", {"d": "m7 22-4-4 4-4"}], ["path", {"d": "M21 13v1a4 4 0 0 1-4 4H3"}]],
+  // Números en círculo: Lucide no trae íconos de dígitos, así que estos son
+  // propios, dibujados con la misma grilla 24×24 y trazo que circle-check.
+  'numero-1': [["circle", {"cx": "12", "cy": "12", "r": "10"}], ["path", {"d": "M10 9.5 12.5 8v8"}]],
+  'numero-2': [["circle", {"cx": "12", "cy": "12", "r": "10"}], ["path", {"d": "M9.5 10a2.5 2.5 0 0 1 5 0c0 1.5-1.2 2.3-2.4 3.4L9.5 16h5"}]],
+  'numero-3': [["circle", {"cx": "12", "cy": "12", "r": "10"}], ["path", {"d": "M9.5 8h5l-2.5 3a2.5 2.5 0 1 1-2.6 3.8"}]],
   'life-buoy': [["circle", {"cx": "12", "cy": "12", "r": "10"}], ["path", {"d": "m4.93 4.93 4.24 4.24"}], ["path", {"d": "m14.83 9.17 4.24-4.24"}], ["path", {"d": "m14.83 14.83 4.24 4.24"}], ["path", {"d": "m9.17 14.83-4.24 4.24"}], ["circle", {"cx": "12", "cy": "12", "r": "4"}]]
 };
 

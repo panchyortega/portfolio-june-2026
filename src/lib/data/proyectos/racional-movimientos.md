@@ -22,19 +22,17 @@ Como era una iniciativa fuera del sprint, opté por incorporar estas funcionalid
 
 ## 02. Entendiendo las necesidades
 
-::::columnas 3
-:::tarjeta
+:::item numero-1
 Los inversionistas más activos copiaban sus movimientos uno a uno para llevar su propio registro fuera de Racional.
 :::
 
-:::tarjeta
+:::item numero-2
 Encontrar una operación antigua obligaba a recorrer el historial completo, porque solo existían rangos de fecha predefinidos.
 :::
 
-:::tarjeta
+:::item numero-3
 Quienes invierten en más de un producto no podían ver solo los movimientos de uno, porque todo se mezclaba en el mismo historial.
 :::
-::::
 
 ## 03. Exploración e iteraciones
 
