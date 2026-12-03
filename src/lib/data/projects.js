@@ -32,24 +32,6 @@ export const projects = [
     content: racionalReferidos
   },
   {
-    slug: 'racional-resumen-deposito',
-    label: 'Racional: Resumen pre-inversión',
-    title: 'Resumen pre-confirmación de depósito',
-    desc: 'Pantalla que se muestra antes de confirmar un depósito en Portafolios de Racional: la persona ve cómo se repartirá su plata y por qué una parte podría quedar sin invertir.',
-    imageLabel: 'imagen — Racional: resumen pre-confirmación',
-    tags: [{ label: 'Profesional', variant: 'primary' }, { label: '2026' }],
-    meta: [
-      { label: 'Empresa', value: 'Racional / Fintech' },
-      { label: 'Año', value: '2026' },
-      { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
-      { label: 'Mi rol', value: 'Product Designer' },
-      { label: 'Estado', tags: [{ label: 'Experimento en curso' }] },
-      { label: 'Herramientas', value: 'Figma' }
-    ],
-    // El contenido vive en un .md aparte para editarlo cómodo (ver AGENTS.md)
-    content: racionalResumenDeposito
-  },
-  {
     slug: 'racional-movimientos',
     label: 'Racional: Movimientos',
     title: 'Filtros y exportación de movimientos',
@@ -68,6 +50,24 @@ export const projects = [
       { label: 'Herramientas', value: 'Figma · Mobbin · Claude' }
     ],
     content: racionalMovimientos
+  },
+  {
+    slug: 'racional-resumen-deposito',
+    label: 'Racional: Resumen pre-inversión',
+    title: 'Resumen pre-confirmación de depósito',
+    desc: 'Pantalla que se muestra antes de confirmar un depósito en Portafolios de Racional: la persona ve cómo se repartirá su plata y por qué una parte podría quedar sin invertir.',
+    imageLabel: 'imagen — Racional: resumen pre-confirmación',
+    tags: [{ label: 'Profesional', variant: 'primary' }, { label: '2026' }],
+    meta: [
+      { label: 'Empresa', value: 'Racional / Fintech' },
+      { label: 'Año', value: '2026' },
+      { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
+      { label: 'Mi rol', value: 'Product Designer' },
+      { label: 'Estado', tags: [{ label: 'Experimento en curso' }] },
+      { label: 'Herramientas', value: 'Figma' }
+    ],
+    // El contenido vive en un .md aparte para editarlo cómodo (ver AGENTS.md)
+    content: racionalResumenDeposito
   },
   {
     slug: 'ucap',
