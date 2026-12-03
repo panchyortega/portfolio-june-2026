@@ -11,6 +11,6 @@
 </script>
 
 <div class="data-card">
-  {#if Icon}<IconBox icon={Icon} size="md" class="data-card-icon" />{/if}
+  {#if Icon}<IconBox icon={Icon} size="lg" class="data-card-icon" />{/if}
   {@render children()}
 </div>

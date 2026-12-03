@@ -14,7 +14,7 @@
 </script>
 
 <div class="list-item">
-  {#if icon}<Icon {icon} size="md" class="list-item-icon" />{/if}
+  {#if icon}<Icon {icon} size="lg" class="list-item-icon" />{/if}
   <div class="list-item-text">
     <p class="type-card"><strong>{title}</strong></p>
     {#if description}<p class="type-card"><small class="type-card-small">{description}</small></p>{/if}
