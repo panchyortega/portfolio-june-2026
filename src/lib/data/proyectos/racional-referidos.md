@@ -86,18 +86,16 @@ Exploré distintas animaciones en Figma Make, probando transiciones, ritmos y ti
 
 Durante la búsqueda encontré una referencia que me recordó a la animación de depósito de Racional. Adapté esa lógica visual para que los anillos emergieran desde el centro.
 
-<!-- PENDIENTE · Animación existente (depósito) y nueva exploración (anillos desde el centro). -->
-
 ::::columnas 2
 :::figura
-![Animación existente](placeholder "4/3")
+![Animación existente](/images/proyectos/racional-referidos/animacion-existente.png)
 
 **Animación existente**
 
 Anillos que emergen desde la parte inferior.
 :::
 :::figura
-![Nueva exploración](placeholder "4/3")
+![Nueva exploración](/images/proyectos/racional-referidos/nueva-exploracion.png)
 
 **Nueva exploración**
 
