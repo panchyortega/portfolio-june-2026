@@ -14,13 +14,11 @@
 
 Racional es una aplicación de inversiones que permite invertir en Chile y Estados Unidos. Algunos de sus usuarios más activos realizan múltiples transacciones al día.
 
+![Historial de movimientos antes de la mejora, con filtros por tipo de movimiento](/images/proyectos/racional-movimientos/experiencia-anterior.png "Experiencia anterior")
+
 Durante una entrevista, un usuario mencionó la necesidad de filtrar y exportar sus movimientos. Decidí explorar una propuesta y compartirla con el equipo de soporte, que confirmó que era una necesidad conocida entre los usuarios.
 
 Como era una iniciativa fuera del sprint, opté por incorporar estas funcionalidades sin modificar la estructura del historial ni sus flujos existentes.
-
-<!-- PENDIENTE · Experiencia anterior: capturas de la aplicación con anotaciones (filtros de fecha sin rangos personalizados; movimientos sin exportación ni filtros por producto). -->
-
-![Experiencia anterior · Capturas de la aplicación con anotaciones](placeholder)
 
 ## 02. Entendiendo las necesidades
 
