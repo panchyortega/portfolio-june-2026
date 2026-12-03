@@ -26,23 +26,23 @@ Como era una iniciativa fuera del sprint, opté por incorporar estas funcionalid
 
 ## 02. Entendiendo las necesidades
 
+::::columnas 3
 :::item table
 **Organizar las inversiones fuera de Racional**
 
 <small>Los usuarios más activos debían abrir sus transacciones individualmente y traspasar sus datos a herramientas externas para llevar sus propios registros.</small>
 :::
-
 :::item calendar-search
 **Consultar movimientos antiguos**
 
 <small>Los rangos de fechas predefinidos obligaban a recorrer manualmente el historial para encontrar transacciones específicas o verificar operaciones pasadas.</small>
 :::
-
 :::item layers
 **Distinguir movimientos entre productos**
 
 <small>Distintos productos de inversión compartían nombres de transacciones, como los depósitos, dificultando su identificación dentro del historial.</small>
 :::
+::::
 
 ## 03. Exploración e iteraciones
 
