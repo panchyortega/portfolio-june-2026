@@ -27,7 +27,7 @@ Los inversionistas más activos copiaban sus movimientos uno a uno para llevar s
 :::
 
 :::item numero-2
-Encontrar una operación antigua obligaba a recorrer el historial completo, porque solo existían rangos de fecha predefinidos.
+Encontrar una operación antigua obligaba a recorrer el historial completo, porque no existía una forma de filtrar por fecha.
 :::
 
 :::item numero-3
