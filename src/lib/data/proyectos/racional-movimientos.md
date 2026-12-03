@@ -8,9 +8,7 @@
   - Videos: MP4 en static/videos/proyectos/racional-movimientos/, misma sintaxis (ver AGENTS.md).
 -->
 
-<!-- PENDIENTE · Hero: pantallas principales de la solución. -->
-
-![Hero · Pantallas principales de la solución](placeholder)
+![Flujo para filtrar movimientos por rango de fechas y exportarlos en CSV](/videos/proyectos/racional-movimientos/filtros-movimientos-loop.mp4)
 
 ## 01. Problema y oportunidad
 
