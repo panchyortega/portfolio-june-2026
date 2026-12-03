@@ -33,7 +33,7 @@ export const projects = [
     slug: 'racional-movimientos',
     label: 'Racional: Movimientos',
     title: 'Filtros y exportación de movimientos',
-    desc: 'Sistema de filtros, selector de fechas personalizado y exportación de movimientos en Racional, para consultar y organizar el historial financiero con más autonomía, en web y mobile.',
+    desc: 'Una mejora al historial de movimientos de Racional que permite encontrar transacciones específicas y exportarlas para facilitar la gestión de las inversiones.',
     imageLabel: 'imagen — Racional: filtros y exportación de movimientos',
     tags: [{ label: 'Profesional', variant: 'primary' }, { label: '2026' }],
     meta: [
@@ -41,7 +41,8 @@ export const projects = [
       { label: 'Año', value: '2026' },
       { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
       { label: 'Mi rol', value: 'Product Designer' },
-      { label: 'Plataformas', value: 'Web y mobile' },
+      { label: 'Plataforma', value: 'Mobile' },
+      { label: 'Equipo', value: 'Diseño y Desarrollo' },
       { label: 'Estado', tags: [{ label: 'En implementación' }] },
       { label: 'Herramientas', value: 'Figma · Mobbin · Claude' }
     ],
