@@ -8,7 +8,7 @@
   - Videos: MP4 en static/videos/proyectos/racional-movimientos/, misma sintaxis (ver AGENTS.md).
 -->
 
-![Flujo para filtrar movimientos por rango de fechas y exportarlos en CSV](/videos/proyectos/racional-movimientos/filtros-movimientos-loop.mp4)
+![Flujo para filtrar movimientos por rango de fechas y exportarlos en CSV](/videos/proyectos/racional-movimientos/filtros-movimientos-loop-v2.mp4)
 
 ## 01. Problema y oportunidad
 
@@ -88,7 +88,7 @@ Después de varias iteraciones y revisiones con el equipo de diseño, llegué a 
 
 ## 04. Solución final
 
-![Filtros por producto y tipo de movimiento: se aplican en modo claro y se reinician en modo oscuro](/videos/proyectos/racional-movimientos/filtros-aplicar-reiniciar.mp4 "Filtros por producto")
+![Filtros por producto y tipo de movimiento: se aplican en modo claro y se reinician en modo oscuro](/videos/proyectos/racional-movimientos/filtros-aplicar-reiniciar-v2.mp4 "Filtros por producto")
 
 ![Selector de fechas en mobile, en modo oscuro y claro](/videos/proyectos/racional-movimientos/selector-fechas-mobile.mp4 "Selector de fechas")
 
