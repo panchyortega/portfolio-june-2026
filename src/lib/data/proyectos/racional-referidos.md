@@ -323,11 +323,11 @@ Incorporamos ajustes antes del lanzamiento, sin una nueva ronda de pruebas sobre
 
 ### Invitar a un amigo
 
-<!-- PENDIENTE · Imagen con el recorrido de pantallas y video de la experiencia completa (MP4). -->
+<!-- PENDIENTE · Imagen con el recorrido de pantallas. -->
 
 ![Recorrido de pantallas para invitar a un amigo](placeholder "Recorrido de pantallas")
 
-![Invitar a un amigo · video](placeholder "Experiencia completa")
+![Invitar a un amigo](/videos/proyectos/racional-referidos/invitar-a-un-amigo.mp4 "Experiencia completa")
 
 ### Ingresar un código con la cuenta ya creada
 
