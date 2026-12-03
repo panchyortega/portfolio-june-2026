@@ -240,27 +240,9 @@ Los puntos de contacto contemplaban tanto a quienes ya eran elegibles al lanzami
 
 ### Un historial para ambos programas
 
-El cambio de programa no debía dejar atrás las recompensas anteriores. Diseñé una pantalla de seguimiento con una estructura común para ambos programas.
+El cambio de programa no debía dejar atrás las recompensas anteriores, así que diseñé una pantalla de seguimiento que sirviera para los dos. Arriba se ve un resumen con el total ganado. Cada recompensa queda registrada por separado, así que el historial del programa anterior se mantiene. Y quienes se registraron pero todavía no invierten aparecen como pendientes.
 
-![Mis referidos](/images/proyectos/racional-referidos/mis-referidos.png)
-
-:::item users
-**Resumen del programa**
-
-<small>Personas invitadas, personas que han depositado y total de recompensas obtenidas.</small>
-:::
-
-:::item gift
-**Recompensas obtenidas**
-
-<small>Cada recompensa se registra individualmente, permitiendo conservar el historial de ambos programas.</small>
-:::
-
-:::item user-plus
-**Referidos pendientes**
-
-<small>Permite identificar a las personas que se han registrado, pero todavía no han realizado su primera inversión.</small>
-:::
+![Mis referidos con anotaciones: resumen del programa, recompensa obtenida y referido pendiente](/images/proyectos/racional-referidos/mis-referidos-anotado.png)
 
 ## 06. Validando la propuesta
 
@@ -303,7 +285,7 @@ Vimos que muchas personas no entraban al programa desde el ícono de regalo de l
 
 Con estos ajustes, quedamos listos para el lanzamiento.
 
-![Ajustes previos al lanzamiento](/images/proyectos/racional-referidos/ajustes-mi-cuenta.png "Mi cuenta después de los ajustes: acceso destacado para invitar y banner de la campaña.")
+![Mi cuenta con anotaciones: botón para invitar y banner de la campaña](/images/proyectos/racional-referidos/ajustes-mi-cuenta-anotado.png "Mi cuenta después de los ajustes.")
 
 ## 07. La experiencia final
 
