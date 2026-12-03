@@ -17,7 +17,8 @@
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
+  /* Sin scroll-behavior: smooth global: haría que SvelteKit anime el salto
+     arriba al cambiar de página. El índice hace su scroll suave por JS. */
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
 }
