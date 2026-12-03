@@ -53,6 +53,9 @@
   border-radius: var(--radius-loose);
   margin: var(--spacing-stack-lg) 0;
 }
+/* Card suelta justo antes de unas columnas: mismo espacio que el gap de la
+   grilla, para que se lean como un solo bloque (ej.: una arriba, dos abajo) */
+.data-card + .columns-wrap { margin-top: var(--spacing-gap-lg); }
 /* Dentro de columnas la card llena la celda y no suma margen */
 .columns > .data-card { margin: 0 !important; }
 
