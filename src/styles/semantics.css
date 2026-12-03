@@ -86,7 +86,7 @@
      sm: junto a texto pequeño · md: botones y nav · lg: cards */
   --icon-size-sm: var(--space-16);
   --icon-size-md: var(--space-20);
-  --icon-size-lg: var(--space-32);
+  --icon-size-lg: var(--space-28);
 
   /* ── Íconos — grosor del trazo, en px reales (no escala con el tamaño) ── */
   --icon-stroke-sm: var(--stroke-1-5);
