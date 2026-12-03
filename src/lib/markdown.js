@@ -1,6 +1,7 @@
 import { marked } from 'marked';
 import { videoMarkup } from './videoFrame.js';
 import { lucideSvg, hasLucideIcon } from './lucideSvg.js';
+import imageSizes from 'virtual:image-sizes';
 
 /**
  * Bloques contenedores en markdown (mismas clases que Columns y DataCard):
@@ -125,15 +126,20 @@ export function renderMarkdown(md, { base = '' } = {}) {
     const raw = token.href || '';
     const href = raw.startsWith('/') ? base + raw : raw;
     const alt = escapeHtml(token.text || '');
+    // Tamaño real (calculado al hacer build): el marco nace con la proporción
+    // correcta y la imagen no se deforma ni salta mientras carga.
+    const size = imageSizes[raw.split(/[?#]/)[0]];
+    const frameStyle = size ? ` style="aspect-ratio: ${size[0]} / ${size[1]}"` : '';
+    const imgSize = size ? ` width="${size[0]}" height="${size[1]}"` : '';
     const caption = token.title
       ? `<figcaption class="content-caption">${escapeHtml(token.title)}</figcaption>`
       : '';
     return (
       `<figure class="content-image">` +
-        `<div class="zoom-image" role="group" aria-label="Imagen${alt ? ': ' + alt : ''}. Usa scroll o los controles para hacer zoom, arrastra para mover.">` +
+        `<div class="zoom-image"${frameStyle} role="group" aria-label="Imagen${alt ? ': ' + alt : ''}. Usa scroll o los controles para hacer zoom, arrastra para mover.">` +
           `<div class="zoom-dots"></div>` +
           `<div class="zoom-canvas">` +
-            `<img src="${href}" alt="${alt}" loading="lazy" />` +
+            `<img src="${href}" alt="${alt}"${imgSize} loading="lazy" />` +
           `</div>` +
           `<span class="zoom-level">100%</span>` +
           `<div class="zoom-controls">` +

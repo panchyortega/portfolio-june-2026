@@ -1,6 +1,5 @@
 <script>
   import { base } from '$app/paths';
-  import { onMount } from 'svelte';
   import { setupMermaid } from '$lib/mermaid.js';
   import { setupZoomImages } from '$lib/zoomImage.js';
   import { setupVideos } from '$lib/videoFrame.js';
@@ -16,7 +15,11 @@
 
   let proseEl;
 
-  onMount(() => {
+  // $effect (no onMount): al pasar de un proyecto a otro con anterior/siguiente,
+  // SvelteKit reutiliza este componente y onMount no se vuelve a ejecutar.
+  // Leer `html` hace que todo se reconfigure cada vez que cambia el contenido.
+  $effect(() => {
+    html;
     const cleanupMermaid = setupMermaid(proseEl);
     const cleanupZoomImages = setupZoomImages(proseEl);
     const cleanupVideos = setupVideos(proseEl);
@@ -159,7 +162,8 @@
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: fill;
+    /* Respaldo: si el marco no tiene la proporción real, la imagen no se deforma */
+    object-fit: contain;
     display: block;
     pointer-events: none;
   }
