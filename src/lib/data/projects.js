@@ -37,7 +37,7 @@ export const projects = [
     title: 'Filtros y exportación de movimientos',
     desc: 'Una mejora al historial de movimientos de Racional que permite encontrar transacciones específicas y exportarlas para facilitar la gestión de las inversiones.',
     imageLabel: 'imagen — Racional: filtros y exportación de movimientos',
-    image: '/images/proyectos/racional-movimientos/pantallas-principales.png',
+    image: '/images/proyectos/racional-movimientos/portada.png',
     tags: [{ label: 'Profesional', variant: 'primary' }, { label: '2026' }],
     meta: [
       { label: 'Empresa', value: 'Racional / Fintech' },
