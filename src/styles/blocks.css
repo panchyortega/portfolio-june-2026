@@ -87,16 +87,15 @@
   color: var(--text-primary);
 }
 
-/* ── ListItem: ícono + título y bajada, responsive ──
-   Web: se ve como tarjeta (ícono arriba, mismo estilo que DataCard).
-   Mobile (≤ 900px, mismo corte que la nav): misma caja, pero ícono a la
-   izquierda y texto al costado.
+/* ── ListItem: ícono + título y bajada ──
+   Misma disposición en web y mobile: tarjeta con el ícono a la izquierda
+   y el texto al costado.
    En el markdown: :::item nombre-icono (ver markdown.js). */
 .list-item {
   --icon-color: var(--icon-accent);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-direction: row;
+  align-items: center;
   gap: var(--spacing-gap-sm);
   padding: var(--spacing-inset-lg);
   background: var(--bg-neutral-primary);
@@ -117,10 +116,6 @@
 .list-item-text small {
   display: block;
   color: var(--text-secondary);
-}
-
-@media (max-width: 900px) {
-  .list-item { flex-direction: row; align-items: center; }
 }
 
 /* ── Icon: contenedor de tamaño fijo para íconos Lucide ──

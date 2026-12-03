@@ -1,8 +1,8 @@
 <script>
   /**
    * ListItem
-   * Ícono + título con su bajada. En web se ve como tarjeta (ícono arriba);
-   * en mobile (≤ 900px) como list item (ícono a la izquierda, texto al costado).
+   * Ícono + título con su bajada, en una tarjeta con el ícono a la izquierda
+   * y el texto al costado (igual en web y mobile).
    * Para listas de hallazgos, necesidades o aprendizajes dentro del contenido.
    * Estilos globales en src/styles/blocks.css (también se usan desde markdown: :::item nombre-icono).
    * @prop {Component} icon - componente de @lucide/svelte (opcional)
