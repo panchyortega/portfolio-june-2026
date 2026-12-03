@@ -295,3 +295,128 @@
 /* Placeholder con pie: el figure lleva el margen, el recuadro no */
 .content-placeholder { margin: var(--spacing-stack-xl) 0; }
 .content-placeholder > .img-placeholder.in-content { margin: 0; }
+
+/* ── Flujo: esquema de pasos (:::flujo en el markdown, ver markdown.js) ──
+   Todo sale de la grilla y del orden de los pasos, nada de coordenadas fijas:
+   · Fila de varios pasos → grilla "paso · flecha · paso…" (--gaps = nº de flechas).
+   · Si a esa fila le sigue otra, cada paso baja una línea punteada (.flow-tick)
+     que se une en una horizontal y converge al centro (.flow-join.is-branch).
+   · En contenedores angostos la fila se apila en vertical y la línea punteada
+     corre por el costado derecho. */
+.flow {
+  container-type: inline-size;
+  margin: var(--spacing-stack-xl) 0;
+}
+.flow-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-md);
+  padding: var(--spacing-inset-lg);
+  background: var(--bg-neutral-primary);
+  border: var(--border-width-sm) solid var(--border-neutral-primary);
+  border-radius: var(--radius-loose);
+}
+.columns > .flow { margin: 0 !important; }
+.flow-label > * { margin: 0 !important; color: var(--text-secondary); }
+
+.flow-body {
+  --flow-gap: var(--icon-size-md);       /* ancho del hueco con la flecha */
+  --flow-branch: var(--icon-size-lg);    /* alto (o ancho, en vertical) de la línea punteada */
+  --flow-line: var(--border-width-sm) dashed var(--border-neutral-tertiary);
+  --icon-color: var(--icon-secondary);
+  display: flex;
+  flex-direction: column;
+}
+
+.flow-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  padding: var(--spacing-inset-sm);
+  background: var(--bg-neutral-primary);
+  border: var(--border-width-sm) solid var(--border-neutral-primary);
+  border-radius: var(--radius-default);
+  color: var(--text-primary); /* tipografía: .type-card-small (la agrega markdown.js) */
+}
+.flow-step.is-accent {
+  background: var(--bg-accent-subtle);
+  border-color: var(--border-accent-subtle);
+}
+
+/* Fila de varios pasos */
+.flow-row {
+  display: grid;
+  grid-template-columns: repeat(var(--gaps), minmax(0, 1fr) var(--flow-gap)) minmax(0, 1fr);
+  grid-template-rows: auto;
+}
+.flow-row.has-branch { grid-template-rows: auto var(--flow-branch); }
+.flow-row > .flow-step,
+.flow-row > .flow-gap { grid-row: 1; grid-column: var(--pos); }
+.flow-row > .flow-tick { grid-row: 2; grid-column: var(--pos); }
+
+.flow-gap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flow-gap .flow-arrow { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+
+/* Línea punteada de convergencia: cada pieza dibuja su tramo */
+.flow-tick { position: relative; }
+.flow-tick::before,
+.flow-tick::after { content: ''; position: absolute; }
+/* tramo vertical que baja desde el paso */
+.flow-tick:not(.is-gap)::before { left: 50%; top: 0; height: 50%; border-left: var(--flow-line); }
+/* tramo horizontal que los une */
+.flow-tick::after { top: 50%; left: 0; right: 0; border-top: var(--flow-line); }
+.flow-tick.is-first::after { left: 50%; }
+.flow-tick.is-last::after { right: 50%; }
+
+/* Unión entre filas */
+.flow-join {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: var(--spacing-inset-2xs);
+}
+.flow-join.is-branch { padding-top: 0; }
+.flow-join-line { height: var(--spacing-inset-sm); border-left: var(--flow-line); }
+.flow-join.is-branch .icon { margin-top: calc(var(--icon-size-sm) / -2); }
+
+/* Angosto: la fila de varios pasos se apila */
+@container (max-width: 560px) {
+  .flow-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(var(--gaps), auto var(--flow-gap)) auto;
+  }
+  .flow-row.has-branch {
+    grid-template-columns: minmax(0, 1fr) var(--flow-branch);
+    grid-template-rows: repeat(var(--gaps), auto var(--flow-gap)) auto;
+  }
+  .flow-row > .flow-step,
+  .flow-row > .flow-gap { grid-column: 1; grid-row: var(--pos); }
+  .flow-row > .flow-tick { grid-column: 2; grid-row: var(--pos); }
+  .flow-gap .flow-arrow { transform: rotate(90deg); }
+
+  /* tramo horizontal que sale del paso hacia la derecha */
+  .flow-tick:not(.is-gap)::before {
+    left: 0; top: 50%; width: 50%; height: auto;
+    border-left: 0; border-top: var(--flow-line);
+  }
+  /* riel vertical a la derecha; sigue hasta abajo para bajar a la fila siguiente */
+  .flow-tick::after,
+  .flow-tick.is-last::after {
+    top: 0; bottom: 0; left: 50%; right: auto;
+    border-top: 0; border-left: var(--flow-line);
+  }
+  .flow-tick.is-first::after { top: 50%; left: 50%; }
+
+  /* la unión baja por el riel, a la derecha */
+  .flow-join.is-branch {
+    align-items: flex-end;
+    padding-right: calc(var(--flow-branch) / 2);
+  }
+  .flow-join.is-branch > * { transform: translateX(50%); }
+}

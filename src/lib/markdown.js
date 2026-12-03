@@ -12,6 +12,15 @@ import imageSizes from 'virtual:image-sizes';
  *   :::
  *   ::::
  *
+ *   :::flujo              (esquema de pasos; ver flujoHtml)
+ *   Etiqueta opcional
+ *   - Paso 1
+ *   - **Paso destacado**
+ *   ↓
+ *   - Otra fila
+ *   Pie opcional
+ *   :::
+ *
  *   :::figura             (imagen, video o placeholder + texto libre debajo = pie de figura)
  *   ![alt](ruta)
  *   **Título** y cualquier markdown
@@ -25,10 +34,10 @@ marked.use({
       name: 'bloque',
       level: 'block',
       start(src) {
-        return src.match(/^:{3,}(?:columnas|tarjeta|item|figura)/m)?.index;
+        return src.match(/^:{3,}(?:columnas|tarjeta|item|figura|flujo)/m)?.index;
       },
       tokenizer(src) {
-        const m = /^(:{3,})(columnas|tarjeta|item|figura)[ \t]*([\w-]+)?[ \t]*(\n[\s\S]*?)?\n\1[ \t]*(?:\n|$)/.exec(src);
+        const m = /^(:{3,})(columnas|tarjeta|item|figura|flujo)[ \t]*([\w-]+)?[ \t]*(\n[\s\S]*?)?\n\1[ \t]*(?:\n|$)/.exec(src);
         if (!m) return;
         const cols = Math.min(4, Math.max(2, Number(m[3]) || 2));
         const icon = (m[2] === 'tarjeta' || m[2] === 'item') && hasLucideIcon(m[3]) ? m[3] : undefined;
@@ -42,6 +51,7 @@ marked.use({
         };
       },
       renderer(token) {
+        if (token.kind === 'flujo') return flujoHtml(token.tokens, this.parser);
         const inner = this.parser.parse(token.tokens);
         if (token.kind === 'figura') {
           // Imagen, video o placeholder + un slot de texto libre debajo (pie de figura)
@@ -77,6 +87,84 @@ marked.use({
     }
   ]
 });
+
+/**
+ * Esquema de flujo hecho con HTML + CSS (sin coordenadas fijas: se adapta al
+ * ancho y a la cantidad de pasos). Estilos en blocks.css (.flow-*).
+ *
+ *   :::flujo
+ *   Etiqueta (párrafo antes de la primera lista, opcional)
+ *   - Paso A          ← cada lista es una fila; sus ítems van en línea con →
+ *   - Paso B
+ *   - Paso C
+ *
+ *   ↓                 ← separa una fila de la siguiente (sin esto, Markdown junta las listas)
+ *
+ *   - Paso D
+ *   - **Paso E**      ← ítem entero en negrita = paso destacado
+ *
+ *   Pie (párrafos después de la última lista, opcional)
+ *   :::
+ *
+ * Entre filas: si la de arriba tiene varios pasos, todos convergen con una
+ * línea punteada hacia la de abajo (se puede llegar desde cualquiera); si
+ * tiene uno solo, es una flecha normal. En pantallas angostas las filas de
+ * varios pasos se apilan en vertical y la línea punteada pasa al costado.
+ */
+function flujoHtml(tokens, parser) {
+  const firstList = tokens.findIndex((t) => t.type === 'list');
+  if (firstList === -1) return parser.parse(tokens);
+  let lastList = firstList;
+  tokens.forEach((t, i) => { if (t.type === 'list') lastList = i; });
+
+  const label = parser.parse(tokens.slice(0, firstList).filter((t) => t.type !== 'space'));
+  const caption = parser.parse(tokens.slice(lastList + 1).filter((t) => t.type !== 'space'));
+  const rows = tokens.slice(firstList, lastList + 1).filter((t) => t.type === 'list');
+
+  const step = (item) => {
+    const text = item.text.trim();
+    const accent = /^\*\*[\s\S]+\*\*$/.test(text);
+    const html = marked.parseInline(accent ? text.slice(2, -2) : text);
+    return { html, accent };
+  };
+
+  const arrowRight = `<span class="icon icon-sm flow-arrow" aria-hidden="true">${lucideSvg('arrow-right')}</span>`;
+
+  const body = rows.map((list, r) => {
+    const steps = list.items.map(step);
+    const isLast = r === rows.length - 1;
+    const branch = steps.length > 1 && !isLast;
+    let out;
+    if (steps.length === 1) {
+      const s = steps[0];
+      out = `<div class="flow-step type-card-small${s.accent ? ' is-accent' : ''}">${s.html}</div>`;
+    } else {
+      // Grilla: paso, flecha, paso, flecha… La posición sale del orden, no de medidas.
+      const cells = steps.map((s, i) => {
+        const pos = i * 2 + 1;
+        let html = `<div class="flow-step type-card-small${s.accent ? ' is-accent' : ''}" style="--pos: ${pos}">${s.html}</div>`;
+        if (i < steps.length - 1) html += `<span class="flow-gap" style="--pos: ${pos + 1}">${arrowRight}</span>`;
+        if (branch) {
+          const where = i === 0 ? ' is-first' : i === steps.length - 1 ? ' is-last' : '';
+          html += `<span class="flow-tick${where}" style="--pos: ${pos}"></span>`;
+          if (i < steps.length - 1) html += `<span class="flow-tick is-gap" style="--pos: ${pos + 1}"></span>`;
+        }
+        return html;
+      }).join('');
+      out = `<div class="flow-row${branch ? ' has-branch' : ''}" style="--gaps: ${steps.length - 1}">${cells}</div>`;
+    }
+    if (!isLast) {
+      out += branch
+        ? `<div class="flow-join is-branch" aria-hidden="true"><span class="flow-join-line"></span><span class="icon icon-sm">${lucideSvg('chevron-down')}</span></div>`
+        : `<div class="flow-join" aria-hidden="true"><span class="icon icon-sm">${lucideSvg('arrow-down')}</span></div>`;
+    }
+    return out;
+  }).join('');
+
+  const top = label ? `<div class="flow-label">${label.replace(/<p class="type-body">/g, '<p class="type-small">')}</div>` : '';
+  const figure = `<figure class="flow"><div class="flow-box">${top}<div class="flow-body">${body}</div></div></figure>`;
+  return withCaption(figure, caption.replace(/<p class="type-body">/g, '<p class="type-small">').trim(), true);
+}
 
 /**
  * Pie de figura: agrega un <figcaption> al final de un <figure>.

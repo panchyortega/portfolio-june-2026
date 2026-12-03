@@ -9,8 +9,28 @@
 
 import racionalResumenDeposito from './proyectos/racional-resumen-deposito.md?raw';
 import racionalMovimientos from './proyectos/racional-movimientos.md?raw';
+import racionalReferidos from './proyectos/racional-referidos.md?raw';
 
 export const projects = [
+  {
+    slug: 'racional-referidos',
+    label: 'Racional: Referidos',
+    title: 'Programa de referidos',
+    desc: 'Una nueva experiencia para invitar, recompensar y acercar a más personas al mundo de las inversiones: quien llega invitado descubre una acción como premio y la canjea con su primer depósito.',
+    imageLabel: 'imagen — Racional: programa de referidos',
+    tags: [{ label: 'Profesional', variant: 'primary' }, { label: '2026' }],
+    meta: [
+      { label: 'Empresa', value: 'Racional / Fintech' },
+      { label: 'Año', value: '2026' },
+      { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
+      { label: 'Mi rol', value: 'Product Designer' },
+      { label: 'Equipo', value: 'Growth, Diseño y Desarrollo' },
+      { label: 'Tiempo de diseño', value: '6 semanas, en distintos hitos' },
+      { label: 'Estado', tags: [{ label: 'Lanzado · Dic 2026' }] },
+      { label: 'Herramientas', value: 'Figma · Figma Make' }
+    ],
+    content: racionalReferidos
+  },
   {
     slug: 'racional-resumen-deposito',
     label: 'Racional: Resumen pre-inversión',
