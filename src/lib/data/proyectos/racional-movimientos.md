@@ -44,40 +44,26 @@ Como era una iniciativa fuera del sprint, opté por incorporar estas funcionalid
 
 No contábamos con un selector de rangos de fechas en nuestro sistema de diseño. Exploré referencias en Mobbin y construí distintos prototipos funcionales con Claude para probar sus interacciones antes de llevarlos a Figma.
 
-<!-- PENDIENTE · Referencias: colección de Mobbin. -->
-
-![Referencias](placeholder "Referencias")
-
-<!-- PENDIENTE · Exploración inicial: video (MP4). -->
-
-![Exploración inicial · video](placeholder "Exploración inicial")
-
-<!-- PENDIENTE · Prototipos funcionales hechos con Claude: video (MP4). -->
-
-![Prototipos funcionales · video](placeholder "Prototipos funcionales")
+![Recorrido por las seis propuestas de selector de fechas del prototipo hecho con Claude: dos nativas de iOS, dos de Android y dos basadas en referencias](/videos/proyectos/racional-movimientos/exploraciones-selector-fechas.mp4 "Exploraciones")
 
 ### Evaluación de alternativas
 
 Después de varias iteraciones y revisiones con el equipo de diseño, llegué a dos propuestas finalistas.
 
-<!-- PENDIENTE · Prototipo A: video (MP4). -->
-
 <!-- PENDIENTE · Escribir la característica diferenciadora y el motivo por el que fue descartada. -->
 
 :::figura
-![Prototipo A · video](placeholder)
+![Alternativa A: hoja de filtros única con producto, tipo, estado y fecha](/videos/proyectos/racional-movimientos/alternativa-a-hoja-filtros.mp4)
 
 **Alternativa A**
 
 [Característica diferenciadora y motivo por el que fue descartada.]
 :::
 
-<!-- PENDIENTE · Prototipo B: video (MP4). -->
-
 <!-- PENDIENTE · Escribir la característica diferenciadora y el motivo por el que fue seleccionada. -->
 
 :::figura
-![Prototipo B · video](placeholder)
+![Alternativa B: barra de chips con una hoja por filtro y filtros aplicados como chips](/videos/proyectos/racional-movimientos/alternativa-b-barra-chips.mp4)
 
 **Alternativa B**
 
