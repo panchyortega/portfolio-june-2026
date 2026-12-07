@@ -211,34 +211,29 @@ pie | Mi cuenta después de los ajustes.
 
 ![Ingresar un código con la cuenta ya creada](/videos/proyectos/racional-referidos/codigo-cuenta-creada.mp4 "Experiencia completa")
 
-## 08. Lanzamiento y próximos pasos
+## 08. Lanzamiento y primeros resultados
 
-El programa se lanzó en diciembre de 2026. Aún no contamos con datos suficientes para evaluar su impacto.
+El programa se lanzó en diciembre de 2026. Aunque lleva pocos días, las primeras señales son claras. Las cuentas que hicieron su primer depósito con dinero propio gracias a referidos fueron casi 4 veces más que en el mismo período de los meses anteriores, quienes entraron con un código se multiplicaron por 2,4 y la cantidad de personas compartiendo su código se duplicó.
 
-Con Growth definimos el seguimiento de los siguientes comportamientos:
+::::columnas 3
+:::tarjeta dato
+#### ×4
 
-::::columnas 2
-:::tarjeta user-plus
-**Adquisición**
-
-<small>Invitaciones y nuevos registros provenientes del programa.</small>
+Más cuentas que invirtieron por primera vez gracias a un referido
 :::
-:::tarjeta user-check
-**Conversión del onboarding**
+:::tarjeta dato
+#### ×2,4
 
-<small>Finalización de la creación de cuenta por parte de los referidos.</small>
+Más registros con código de referido
 :::
-:::tarjeta wallet
-**Activación y comportamiento**
+:::tarjeta dato
+#### ×2
 
-<small>Primer depósito, canje del premio y comportamiento de inversión posterior.</small>
-:::
-:::tarjeta mouse-pointer-click
-**Interacción**
-
-<small>Navegación, accesos y uso de las distintas funcionalidades del programa.</small>
+Más personas compartiendo su código
 :::
 ::::
+
+Como son resultados iniciales, con Growth seguimos midiendo el recorrido completo, desde la invitación hasta el comportamiento de inversión posterior, para entender en qué punto se pierden personas.
 
 ### Una oportunidad de mejora
 
@@ -246,7 +241,7 @@ Si pudiera cambiar algo, exploraría otra forma de entrar al programa para quien
 
 ![Experiencia actual y propuesta por explorar](/videos/proyectos/racional-referidos/oportunidad-de-mejora.mp4 "Experiencia actual y propuesta por explorar")
 
-Se la propuse al equipo y decidimos esperar a tener datos de uso antes de hacer cambios.
+Se la propuse al equipo y decidimos esperar a tener más datos de uso antes de hacer cambios.
 
 ### Lo que me dejó este proyecto
 

@@ -89,6 +89,13 @@
 .data-card > h4 {
   color: var(--text-primary);
 }
+/* Card de resultado (:::tarjeta dato): número grande (.type-h2) + texto en gris */
+.data-card-stat {
+  gap: var(--spacing-gap-2xs);
+}
+.data-card-stat > p {
+  color: var(--text-secondary);
+}
 
 /* ── ListItem: ícono + título y bajada ──
    Misma disposición en web y mobile: tarjeta con el ícono a la izquierda

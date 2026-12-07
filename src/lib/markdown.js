@@ -8,6 +8,7 @@ import imageSizes from 'virtual:image-sizes';
  *
  *   ::::columnas 3        (2, 3 o 4; por defecto 2)
  *   :::tarjeta search     (ícono Lucide opcional, en kebab-case; ver lucideSvg.js)
+ *   :::tarjeta dato       (card de resultado: #### con el número grande + texto en gris)
  *   cualquier markdown
  *   :::
  *   ::::
@@ -62,7 +63,9 @@ marked.use({
         if (!m) return;
         const cols = Math.min(4, Math.max(2, Number(m[3]) || 2));
         const icon = (m[2] === 'tarjeta' || m[2] === 'item') && hasLucideIcon(m[3]) ? m[3] : undefined;
+        const stat = m[2] === 'tarjeta' && m[3] === 'dato';
         return {
+          stat,
           type: 'bloque',
           raw: m[0],
           kind: m[2],
@@ -103,6 +106,10 @@ marked.use({
         );
         // Dentro de la card el texto usa los estilos de card (interlineado más apretado)
         const cardText = asCardText(grouped);
+        if (token.stat) {
+          // Card de resultado: el número (####) sube a tamaño h2 y el texto va en gris (blocks.css)
+          return `<div class="data-card data-card-stat">${cardText.replace(/<h4([^>]*) class="type-h3"/, '<h4$1 class="type-h2"')}</div>`;
+        }
         return `<div class="data-card">${icon}${cardText}</div>`;
       }
     }

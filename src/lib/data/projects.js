@@ -16,7 +16,7 @@ export const projects = [
     slug: 'racional-referidos',
     label: 'Racional: Referidos',
     title: 'Programa de referidos',
-    desc: 'Una nueva experiencia para invitar, recompensar y acercar a más personas al mundo de las inversiones: quien llega invitado descubre una acción como premio y la canjea con su primer depósito.',
+    desc: 'Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo y no como un trámite.',
     imageLabel: 'imagen — Racional: programa de referidos',
     image: '/images/proyectos/racional-referidos/portada.png',
     tags: [{ label: 'Profesional', variant: 'primary' }, { label: '2026' }],
