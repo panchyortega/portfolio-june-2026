@@ -105,9 +105,7 @@ Queríamos que el premio motivara a terminar el onboarding, que en Racional impl
 - Depositar y canjear
 :::
 
-Cuando el flujo estaba casi listo, detecté un riesgo: sin verificar la identidad, una misma persona podría crear varias cuentas hasta sacar un premio mayor.
-
-La solución fue separar el aviso de la revelación: el usuario sabe desde el inicio que tiene un premio, pero lo descubre solo una vez verificado.
+Cuando el flujo estaba casi listo, detecté un riesgo: sin verificar la identidad, una misma persona podría crear varias cuentas hasta sacar un premio mayor. La solución fue separar el aviso de la revelación. El usuario sabría desde el inicio que tiene un premio esperándolo, pero solo una vez verificado sabría cuál es.
 
 **Flujo replanteado**
 
