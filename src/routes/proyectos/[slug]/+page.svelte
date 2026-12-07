@@ -116,13 +116,27 @@
     width: 100%;
     overflow: hidden;
     border-radius: var(--radius-loose);
-    border: var(--border-width-sm) solid var(--border-neutral-primary);
+    /* El borde se dibuja encima (::after) y no ocupa espacio: así el área de la
+       imagen es exactamente el marco y la proporción real calza sin franjas.
+       clip-path + isolation recortan bien las esquinas aunque el canvas tenga
+       su propia capa por el transform. */
+    clip-path: inset(0 round var(--radius-loose));
+    isolation: isolate;
     background: var(--bg-neutral-secondary);
     cursor: grab;
     touch-action: none;
     user-select: none;
     /* El aspect-ratio real se fija por JS al cargar la imagen (setupZoomImages) */
     aspect-ratio: 16 / 9;
+  }
+  .prose :global(.zoom-image::after) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--border-width-sm) solid var(--border-neutral-primary);
+    border-radius: var(--radius-loose);
+    pointer-events: none;
+    z-index: 3;
   }
   .prose :global(.zoom-image.grabbing) {
     cursor: grabbing;
@@ -156,8 +170,9 @@
     left: 0;
     width: 100%;
     height: 100%;
-    /* Respaldo: si el marco no tiene la proporción real, la imagen no se deforma */
-    object-fit: contain;
+    /* Respaldo: si el marco no tiene la proporción real, la imagen no se deforma.
+       cover (y no contain) para que no queden franjas de fondo en los bordes. */
+    object-fit: cover;
     display: block;
     pointer-events: none;
   }
