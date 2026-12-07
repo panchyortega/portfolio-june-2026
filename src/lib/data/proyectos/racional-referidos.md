@@ -94,9 +94,7 @@ La animación conservaba el ritmo de la ruleta: comenzaba rápido y luego desace
 
 ## 03. ¿Cuándo revelar el premio?
 
-Queríamos que el premio motivara a terminar el onboarding, que en Racional implica verificar la identidad, entregar datos personales y firmar un contrato.
-
-Primero propusimos revelarlo apenas se creaba la cuenta.
+Queríamos que el premio motivara a terminar el onboarding, que en Racional implica verificar la identidad, entregar datos personales y firmar un contrato. Primero propusimos revelarlo apenas se creaba la cuenta.
 
 **Flujo inicial propuesto**
 
