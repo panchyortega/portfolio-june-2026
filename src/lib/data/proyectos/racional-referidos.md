@@ -161,38 +161,9 @@ Proceso de creación de cuenta
 Esquema simplificado de cómo el programa convive con la creación de una cuenta.
 :::
 
-Con Growth y Desarrollo, mapeé los estados de la cuenta, los puntos de entrada y las condiciones para revelar o canjear el premio.
+Con Growth y Desarrollo, mapeé los estados de la cuenta, los puntos de entrada y las condiciones para revelar o canjear el premio. El código se puede ingresar durante la creación de la cuenta, con la cuenta incompleta, con la identidad verificada o con un premio pendiente de canje.
 
-::::columnas 2
-:::figura
-![Modal de código](/images/proyectos/racional-referidos/modal-codigo.png)
-
-**Durante la creación de la cuenta**
-
-Puede ingresar su código desde el primer paso y conocer los requisitos para descubrir y canjear el premio.
-:::
-:::figura
-![Cuenta incompleta](/images/proyectos/racional-referidos/cuenta-incompleta.png)
-
-**Con una cuenta incompleta**
-
-Puede ingresar el código y consultar qué pasos le faltan para acceder al premio.
-:::
-:::figura
-![Revelación del premio](/images/proyectos/racional-referidos/revelacion-premio.png)
-
-**Con su identidad verificada**
-
-Si sigue siendo elegible, puede ingresar el código y descubrir su premio de inmediato.
-:::
-:::figura
-![Recordatorio de premio](/images/proyectos/racional-referidos/recordatorio-premio.png)
-
-**Con un premio pendiente de canje**
-
-Los recordatorios en la aplicación permiten retomar el canje si todavía no ha depositado.
-:::
-::::
+![Pantallas de los cuatro estados: durante la creación de la cuenta, cuenta incompleta, identidad verificada y premio pendiente de canje](/images/proyectos/racional-referidos/recorrido-estados-cuenta.png)
 
 ### Documentar una experiencia con múltiples caminos
 
