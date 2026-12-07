@@ -4,8 +4,8 @@
   /**
    * Layout de 3 columnas: sidebar izq | contenido | TOC der.
    * Las líneas divisorias llegan siempre hasta abajo (tocan el footer).
-   * La columna izquierda puede ir vacía (mantiene su divisor). En mobile se oculta:
-   * si su contenido debe verse ahí, la página lo pasa también a PageHeader (prop meta).
+   * La columna izquierda puede ir vacía (mantiene su divisor). En mobile se oculta
+   * (los datos del proyecto no se muestran en mobile, por decisión de diseño).
    * @prop {Array<{text,id,depth}>} tocItems
    * @prop {import('svelte').Snippet} [left] - contenido del sidebar izquierdo (opcional)
    * @prop {import('svelte').Snippet} children

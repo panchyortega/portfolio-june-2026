@@ -9,10 +9,8 @@
    * @prop {string} [backHref] - si existe, muestra "← Volver" (solo proyectos)
    * @prop {string} [readingTime] - tiempo de lectura (solo proyectos)
    * @prop {string} [eyebrow] - texto pequeño sobre el título (opcional)
-   * @prop {import('svelte').Snippet} [meta] - datos del proyecto; solo se ven en mobile
-   *   (en desktop van en el sidebar izquierdo de ContentLayout)
    */
-  let { title, subtitle, backHref, readingTime, eyebrow, meta } = $props();
+  let { title, subtitle, backHref, readingTime, eyebrow } = $props();
 </script>
 
 <header class="page-header">
@@ -36,10 +34,6 @@
     <p class="ph-reading type-small">
       <Icon icon={Clock} size="sm" /> {readingTime}
     </p>
-  {/if}
-
-  {#if meta}
-    <div class="ph-meta">{@render meta()}</div>
   {/if}
 </header>
 
@@ -83,18 +77,5 @@
     color: var(--text-secondary);
     --icon-color: var(--icon-secondary);
     margin-top: var(--spacing-stack-md);
-  }
-
-  /* Datos del proyecto: en desktop viven en el sidebar; en mobile, acá */
-  .ph-meta { display: none; }
-  @media (max-width: 900px) {
-    .ph-meta {
-      display: block;
-      margin-top: var(--spacing-stack-lg);
-      padding: var(--spacing-inset-md);
-      background: var(--bg-neutral-primary);
-      border: var(--border-width-sm) solid var(--border-neutral-primary);
-      border-radius: var(--radius-loose);
-    }
   }
 </style>

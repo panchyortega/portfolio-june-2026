@@ -44,18 +44,4 @@
     flex-wrap: wrap;
     gap: var(--spacing-gap-xs);
   }
-
-  /* Mobile: tabla compacta, etiqueta a la izquierda y valor a la derecha */
-  @media (max-width: 900px) {
-    .meta-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--spacing-gap-md);
-      margin-bottom: var(--spacing-stack-sm);
-    }
-    .meta-label { margin-bottom: 0; flex-shrink: 0; }
-    .meta-value { text-align: right; }
-    .meta-tags { justify-content: flex-end; }
-  }
 </style>

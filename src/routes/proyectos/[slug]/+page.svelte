@@ -50,9 +50,7 @@
     subtitle={project.desc}
     backHref={`${base}/`}
     {readingTime}
-  >
-    {#snippet meta()}<MetaCard items={project.meta} />{/snippet}
-  </PageHeader>
+  />
 
   <article class="prose" bind:this={proseEl}>
     {@html html}
