@@ -40,8 +40,6 @@
 <style>
   .page-header {
     margin-bottom: var(--spacing-stack-2xl);
-    padding-bottom: var(--spacing-inset-xl);
-    border-bottom: var(--border-width-sm) solid var(--border-neutral-primary);
   }
 
   .back-link {
