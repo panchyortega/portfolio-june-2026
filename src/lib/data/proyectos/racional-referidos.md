@@ -161,7 +161,7 @@ Junto a Growth y Desarrollo, mapeé los estados en que podía estar una cuenta y
 
 Como todos esos recorridos compartían pantallas y decisiones, los documenté en Figma como diagramas de flujo con condiciones y bifurcaciones, y los revisé con Desarrollo para que cada escenario fuera fácil de entender y de encontrar.
 
-![Documentación de diseño](/images/proyectos/racional-referidos/documentacion-flujos.jpg "Vista general de los flujos en Figma")
+![Documentación de diseño](/images/proyectos/racional-referidos/documentacion-flujos.jpg "Ejemplo de la documentación en Figma: una sección con sus condiciones y la pantalla que corresponde a cada caso")
 
 ## 05. La experiencia de quien invita
 
