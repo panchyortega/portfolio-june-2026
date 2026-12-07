@@ -142,9 +142,9 @@ No todos los usuarios llegan mediante una invitación ni completan el onboarding
 
 ### Entendiendo los estados de una cuenta
 
-:::flujo
-Proceso de creación de cuenta
+Con Growth y Desarrollo, mapeé los estados de la cuenta, los puntos de entrada y las condiciones para revelar o canjear el premio. Algunos de esos estados eran: creando la cuenta, con la cuenta incompleta, con la identidad verificada y con un premio pendiente de canje.
 
+:::flujo
 - Correo y teléfono
 - Verificación de identidad
 - Datos legales
@@ -157,11 +157,7 @@ Proceso de creación de cuenta
 ↓
 
 - **Ingresar código de referido, según elegibilidad de la cuenta**
-
-Esquema simplificado de cómo el programa convive con la creación de una cuenta.
 :::
-
-Con Growth y Desarrollo, mapeé los estados de la cuenta, los puntos de entrada y las condiciones para revelar o canjear el premio. Algunos de esos estados eran: creando la cuenta, con la cuenta incompleta, con la identidad verificada y con un premio pendiente de canje.
 
 ![Pantallas de cuatro estados de la cuenta: durante la creación, cuenta incompleta, identidad verificada y premio pendiente de canje](/images/proyectos/racional-referidos/recorrido-estados-cuenta.png)
 
