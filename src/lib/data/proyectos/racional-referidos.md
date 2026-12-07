@@ -233,7 +233,7 @@ Más personas compartiendo su código
 :::
 ::::
 
-Como son resultados iniciales, con Growth seguimos midiendo el recorrido completo, desde la invitación hasta el comportamiento de inversión posterior, para entender en qué punto se pierden personas.
+Como son resultados iniciales, con Growth seguimos midiendo el recorrido completo, desde la invitación hasta el comportamiento de inversión posterior, para entender en qué punto se caen los usuarios.
 
 ### Una oportunidad de mejora
 
