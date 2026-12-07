@@ -116,9 +116,9 @@ Primero propusimos revelarlo apenas se creaba la cuenta.
 :::flujo
 Flujo inicial propuesto
 
-- Ingresar código al crear la cuenta
+- Ingresar mail y código de referidos
 - **Descubrir premio**
-- Completar cuenta
+- Verificar identidad y completar cuenta
 - Depositar y canjear
 
 El premio funcionaría como incentivo para continuar el onboarding.
@@ -131,9 +131,9 @@ La solución fue separar el aviso de la revelación: el usuario sabe desde el in
 :::flujo
 Flujo replanteado
 
-- Ingresar código
+- Ingresar mail y código de referidos
 - **Premio pendiente**
-- Verificar identidad
+- Verificar identidad y completar cuenta
 - **Descubrir premio**
 - Depositar y canjear
 
