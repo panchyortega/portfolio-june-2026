@@ -138,11 +138,7 @@ La solución fue separar el aviso de la revelación: el usuario sabe desde el in
 
 ## 04. Un programa que se adapta al usuario
 
-No todos los usuarios llegan mediante una invitación ni completan el onboarding en una sesión. Pueden pausarlo, explorar la aplicación o terminarlo sin depositar. Queríamos que pudieran ingresar un código mientras siguieran siendo elegibles.
-
-### Entendiendo los estados de una cuenta
-
-Con Growth y Desarrollo, mapeé los estados de la cuenta, los puntos de entrada y las condiciones para revelar o canjear el premio. Algunos de esos estados eran: creando la cuenta, con la cuenta incompleta, con la identidad verificada y con un premio pendiente de canje.
+Quien se registra no siempre llega con una invitación ni completa el onboarding en una sola sesión: puede pausarlo, explorar la aplicación o terminarlo sin depositar. Por eso el programa tenía que funcionar en cualquier punto de ese recorrido, no solo al crear la cuenta.
 
 :::flujo
 - Correo y teléfono
@@ -159,15 +155,13 @@ Con Growth y Desarrollo, mapeé los estados de la cuenta, los puntos de entrada 
 - **Ingresar código de referido, según elegibilidad de la cuenta**
 :::
 
+Junto a Growth y Desarrollo, mapeé los estados en que podía estar una cuenta y qué debía pasar en cada uno. Mientras siga siendo elegible, la persona puede ingresar su código y la experiencia se ajusta a lo que le falta: si está creando la cuenta, conoce los requisitos para descubrir y canjear el premio; si la dejó incompleta, ve qué pasos le faltan; si ya verificó su identidad, descubre el premio de inmediato; y si tiene un premio sin canjear, recibe recordatorios para retomarlo.
+
 ![Pantallas de cuatro estados de la cuenta: durante la creación, cuenta incompleta, identidad verificada y premio pendiente de canje](/images/proyectos/racional-referidos/recorrido-estados-cuenta.png)
 
-### Documentar una experiencia con múltiples caminos
+Como todos esos recorridos compartían pantallas y decisiones, los documenté en Figma como diagramas de flujo con condiciones y bifurcaciones, y los revisé con Desarrollo para que cada escenario fuera fácil de entender y de encontrar.
 
-Los recorridos compartían pantallas, decisiones y estados, por lo que documenté las propuestas en Figma como diagramas de flujo, con condiciones y bifurcaciones.
-
-Revisé la documentación con Desarrollo para asegurar que los distintos escenarios fueran comprensibles y fáciles de encontrar.
-
-![Documentación de diseño](/images/proyectos/racional-referidos/documentacion-flujos.jpg "Vista general de los flujos originales en Figma")
+![Documentación de diseño](/images/proyectos/racional-referidos/documentacion-flujos.jpg "Vista general de los flujos en Figma")
 
 ## 05. La experiencia de quien invita
 
