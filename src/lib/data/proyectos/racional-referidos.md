@@ -113,9 +113,9 @@ Queríamos que el premio motivara a terminar el onboarding, que en Racional impl
 
 Primero propusimos revelarlo apenas se creaba la cuenta.
 
-:::flujo
-Flujo inicial propuesto
+**Flujo inicial propuesto**
 
+:::flujo
 - Ingresar mail y código de referidos
 - **Descubrir premio**
 - Verificar identidad y completar cuenta
@@ -126,9 +126,9 @@ Cuando el flujo estaba casi listo, detecté un riesgo: sin verificar la identida
 
 La solución fue separar el aviso de la revelación: el usuario sabe desde el inicio que tiene un premio, pero lo descubre solo una vez verificado.
 
-:::flujo
-Flujo replanteado
+**Flujo replanteado**
 
+:::flujo
 - Ingresar mail y código de referidos
 - **Premio pendiente**
 - Verificar identidad y completar cuenta

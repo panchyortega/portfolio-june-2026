@@ -316,6 +316,8 @@
   gap: var(--spacing-gap-md);
 }
 .columns > .flow { margin: 0 !important; }
+/* Si el esquema lo antecede un párrafo (su título), queda pegado a él */
+p + .flow { margin-top: var(--spacing-stack-md); }
 .flow-label > * { margin: 0 !important; color: var(--text-secondary); }
 
 .flow-body {
