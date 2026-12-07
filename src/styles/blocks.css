@@ -440,21 +440,8 @@ p + .flow { margin-top: var(--spacing-stack-md); }
   overflow: hidden;
   border-radius: var(--radius-loose);
   background-color: var(--bg-neutral-secondary);
-  background-image: radial-gradient(circle, var(--dot) var(--dot-r), transparent calc(var(--dot-r) + 0.6px));
-  background-size: 16px 16px;
-  clip-path: inset(0 round var(--radius-loose));
-  isolation: isolate;
 }
-/* El borde va encima y no ocupa espacio: la proporción del marco queda exacta */
-.annot-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: var(--border-width-sm) solid var(--border-neutral-primary);
-  border-radius: var(--radius-loose);
-  pointer-events: none;
-  z-index: 4;
-}
+/* Pan + zoom, grilla, borde y controles: los pone .zoom-image (zoomImage.js, estilos en la página de proyecto) */
 .annot-stage {
   --annot-gutter: var(--spacing-inset-lg);
   position: absolute;
@@ -537,6 +524,8 @@ p + .flow { margin-top: var(--spacing-stack-md); }
   80%, 100% { transform: scale(1.7); opacity: 0; }
 }
 
+/* Los puntos mantienen su tamaño al hacer zoom (--zoom lo pone zoomImage.js) */
+.annot-pin { transform: scale(calc(1 / var(--zoom, 1))); }
 @container (max-width: 559px) {
   .annot-stage { --annot-gutter: var(--spacing-inset-sm); }
   .annot-label, .annot-line { display: none; }

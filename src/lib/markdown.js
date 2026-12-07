@@ -238,10 +238,19 @@ function annotadaHtml(token) {
   const figure = (
     `<figure class="content-image">` +
       `<div class="annot" role="group" aria-label="Imagen con anotaciones${alt ? ': ' + alt : ''}">` +
-        `<div class="annot-frame">` +
-          `<div class="annot-stage" style="--px: ${px}; --pw: ${pw}; --pt: ${pt}; --ph: ${ANNOT_PHONE_H}">` +
-            `<img class="annot-img" src="${href}" alt="${alt}"${imgSize} loading="lazy" />` +
-            notes +
+        `<div class="annot-frame zoom-image" data-fixed-ratio style="aspect-ratio: 3 / 2">` +
+          `<div class="zoom-dots"></div>` +
+          `<div class="zoom-canvas">` +
+            `<div class="annot-stage" style="--px: ${px}; --pw: ${pw}; --pt: ${pt}; --ph: ${ANNOT_PHONE_H}">` +
+              `<img class="annot-img" src="${href}" alt="${alt}"${imgSize} loading="lazy" />` +
+              notes +
+            `</div>` +
+          `</div>` +
+          `<span class="zoom-level">100%</span>` +
+          `<div class="zoom-controls">` +
+            `<button type="button" data-act="out" aria-label="Alejar">${lucideSvg('minus')}</button>` +
+            `<button type="button" data-act="in" aria-label="Acercar">${lucideSvg('plus')}</button>` +
+            `<button type="button" data-act="reset" aria-label="Restablecer">${lucideSvg('rotate-ccw')}</button>` +
           `</div>` +
         `</div>` +
       `</div>` +

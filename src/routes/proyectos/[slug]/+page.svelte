@@ -176,7 +176,7 @@
       var(--dot-step, 16px) var(--dot-step, 16px),
       calc(var(--dot-step, 16px) / 2) calc(var(--dot-step, 16px) / 2);
   }
-  .prose :global(.zoom-canvas img) {
+  .prose :global(.zoom-canvas > img) {
     position: absolute;
     top: 0;
     left: 0;

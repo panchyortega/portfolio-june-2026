@@ -34,7 +34,7 @@ export function setupZoomImages(container) {
 function setupOne(root) {
   const canvas = root.querySelector('.zoom-canvas');
   const dots = root.querySelector('.zoom-dots');
-  const img = root.querySelector('img');
+  const img = root.querySelector('.zoom-canvas img');
   const zoomLabel = root.querySelector('.zoom-level');
   const controls = root.querySelector('.zoom-controls');
   const btnIn = root.querySelector('[data-act="in"]');
@@ -50,6 +50,7 @@ function setupOne(root) {
 
   // El aspect ratio del marco lo define la imagen real, no un valor fijo.
   function setAspectRatio() {
+    if (root.hasAttribute('data-fixed-ratio')) return; // :::anotada: marco 3:2 fijo
     if (img.naturalWidth && img.naturalHeight) {
       root.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
     }
@@ -119,6 +120,7 @@ function setupOne(root) {
     canvas.style.transition = animate ? 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
     canvas.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
     animateDots(animate);
+    root.style.setProperty('--zoom', String(scale));
     zoomLabel.textContent = Math.round(scale * 100) + '%';
     updateButtons();
   }
@@ -259,6 +261,7 @@ function setupOne(root) {
 
   function onPointerDown(e) {
     lastType = e.pointerType;
+    if (e.target.closest?.('.annot-pin')) return; // los puntos de las anotaciones se tocan, no arrastran
     if (e.pointerType === 'touch') {
       if (!active) {
         // Dormido: solo vemos si es un toque; el scroll sigue siendo de la página
