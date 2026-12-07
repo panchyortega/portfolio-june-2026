@@ -314,10 +314,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-gap-md);
-  padding: var(--spacing-inset-lg);
-  background: var(--bg-neutral-primary);
-  border: var(--border-width-sm) solid var(--border-neutral-primary);
-  border-radius: var(--radius-loose);
 }
 .columns > .flow { margin: 0 !important; }
 .flow-label > * { margin: 0 !important; color: var(--text-secondary); }
