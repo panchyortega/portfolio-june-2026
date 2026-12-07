@@ -19,7 +19,7 @@ export const projects = [
     desc: 'Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo y no como un trámite.',
     imageLabel: 'imagen — Racional: programa de referidos',
     image: '/images/proyectos/racional-referidos/portada.png',
-    tags: [{ label: 'Profesional', variant: 'primary' }, { label: '2026' }],
+    tags: [{ label: 'Racional', variant: 'primary' }, { label: '2026' }],
     meta: [
       { label: 'Empresa', value: 'Racional / Fintech' },
       { label: 'Año', value: '2026' },
@@ -39,7 +39,7 @@ export const projects = [
     desc: 'Una mejora al historial de movimientos de Racional que permite encontrar transacciones específicas y exportarlas para facilitar la gestión de las inversiones.',
     imageLabel: 'imagen — Racional: filtros y exportación de movimientos',
     image: '/images/proyectos/racional-movimientos/portada-v2.png',
-    tags: [{ label: 'Profesional', variant: 'primary' }, { label: '2026' }],
+    tags: [{ label: 'Racional', variant: 'primary' }, { label: '2026' }],
     meta: [
       { label: 'Empresa', value: 'Racional / Fintech' },
       { label: 'Año', value: '2026' },
@@ -58,7 +58,7 @@ export const projects = [
     title: 'Resumen pre-confirmación de depósito',
     desc: 'Pantalla que se muestra antes de confirmar un depósito en Portafolios de Racional: la persona ve cómo se repartirá su plata y por qué una parte podría quedar sin invertir.',
     imageLabel: 'imagen — Racional: resumen pre-confirmación',
-    tags: [{ label: 'Profesional', variant: 'primary' }, { label: '2026' }],
+    tags: [{ label: 'Racional', variant: 'primary' }, { label: '2026' }],
     meta: [
       { label: 'Empresa', value: 'Racional / Fintech' },
       { label: 'Año', value: '2026' },
@@ -76,7 +76,7 @@ export const projects = [
     title: 'Ucap: Dashboard',
     desc: 'Diseño end-to-end de una plataforma B2B de aprendizaje corporativo con IA. Dashboards complejos, visualización de datos y colaboración interdisciplinar.',
     imageLabel: 'imagen — Ucap Dashboard',
-    tags: [{ label: 'Profesional', variant: 'primary' }, { label: '2025' }],
+    tags: [{ label: 'Ulern', variant: 'primary' }, { label: '2025' }],
     meta: [
       { label: 'Empresa', value: 'Ulern / Edtech' },
       { label: 'Año', value: '2025' },
@@ -92,7 +92,7 @@ export const projects = [
     title: 'Ulern: Study Session End Screen',
     desc: 'Diseño de la pantalla de cierre de sesión de estudio para Ulern. UX, animaciones con datos y fundamentos pedagógicos.',
     imageLabel: 'imagen — Ulern',
-    tags: [{ label: 'Profesional', variant: 'primary' }, { label: '2025' }],
+    tags: [{ label: 'Ulern', variant: 'primary' }, { label: '2025' }],
     meta: [
       { label: 'Empresa', value: 'Ulern / Edtech' },
       { label: 'Año', value: '2025' },
@@ -108,7 +108,7 @@ export const projects = [
     title: 'Aurora Design System',
     desc: 'Sistema de diseño completo para una plataforma académica: investigación, diseño en Figma e implementación en código.',
     imageLabel: 'imagen — Aurora DS',
-    tags: [{ label: 'Capstone' }, { label: '2024' }],
+    tags: [{ label: 'PUCV' }, { label: '2024' }],
     meta: [
       { label: 'Empresa', value: 'PUCV — Wiki Casiopea' },
       { label: 'Año', value: '2024' },
@@ -192,7 +192,7 @@ Este proyecto me permitió entender en profundidad el puente entre diseño y des
     title: 'Otros proyectos',
     desc: 'Piezas gráficas, email marketing, presentaciones, diseño editorial y más.',
     imageLabel: 'imagen — Otros proyectos',
-    tags: [{ label: 'Varios' }, { label: '2023–2025' }],
+    tags: [{ label: 'Freelance' }, { label: '2023–2025' }],
     meta: [
       { label: 'Tipo', tags: [{ label: 'Varios' }] },
       { label: 'Período', value: '2023–2025' }
