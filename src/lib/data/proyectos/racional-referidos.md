@@ -120,8 +120,6 @@ Flujo inicial propuesto
 - **Descubrir premio**
 - Verificar identidad y completar cuenta
 - Depositar y canjear
-
-El premio funcionaría como incentivo para continuar el onboarding.
 :::
 
 Cuando el flujo estaba casi listo, detecté un riesgo: sin verificar la identidad, una misma persona podría crear varias cuentas hasta sacar un premio mayor.
@@ -136,8 +134,6 @@ Flujo replanteado
 - Verificar identidad y completar cuenta
 - **Descubrir premio**
 - Depositar y canjear
-
-Flujo conceptual simplificado: mantener la motivación y revelar el premio una vez validada la identidad.
 :::
 
 ## 04. Un programa que se adapta al usuario
