@@ -15,56 +15,17 @@
 
 ## 01. Contexto
 
-Racional es una plataforma de inversiones cuyo programa de referidos es uno de sus principales canales de adquisición de nuevos usuarios.
+Racional es una plataforma de inversiones y su programa de referidos es uno de sus principales canales de adquisición de usuarios. Cuando llegué se estaba trabajando en renovarlo, y fue mi primer proyecto a cargo en Racional.
 
-Cuando me incorporé al equipo en febrero de 2026, la renovación del programa llevaba cerca de dos años pendiente de priorización. Con Racional 2.0 se retomó la iniciativa y fue el primer proyecto de diseño a mi cargo.
+Los objetivos del cambio eran que más personas llegaran a Racional, que subiera la conversión del onboarding y simplificar la primera experiencia de inversión.
 
-### Una nueva modalidad de recompensas
+Hasta entonces, el referido recibía dinero como premio y debía decidir en dónde invertirlo. Nos pareció mejor entregar directamente una acción al azar, tanto al referido como a quien lo invita, para quitarles la carga de elegir su primera acción.
 
-::::columnas 2
-:::tarjeta
-<small>Programa anterior</small>
+Antes de diseñar validamos la idea junto con Growth, conversando con 20 personas en la calle. 14 de ellas nos contaron que, al comienzo, no habrían sabido en qué invertir y 18 mencionaron que les parecía bien recibir una acción al azar como premio.
 
-**Dinero para invertir**
+<!-- PENDIENTE · Cifras de prueba (14 y 18 de 20): reemplazar por los datos reales de la validación. -->
 
-El referido recibía dinero y debía decidir cómo invertirlo.
-:::
-:::tarjeta
-<small>Nuevo programa</small>
-
-**Una acción al azar**
-
-Tanto quien invita como quien es invitado pueden ganar una acción.
-:::
-::::
-
-Con este cambio buscábamos:
-
-:::item user-plus
-Aumentar la adquisición de nuevos usuarios.
-:::
-
-:::item user-check
-Incentivar la finalización del onboarding.
-:::
-
-:::item trending-up
-Facilitar la primera experiencia de inversión.
-:::
-
-### Validando la nueva propuesta
-
-Junto al equipo de Growth, conversamos con 20 personas en la calle para entender qué preferían recibir: dinero para invertir o una acción al azar.
-
-:::tarjeta
-<small>Principal hallazgo</small>
-
-**Muchas personas no sabían en qué invertir.**
-
-La mayoría prefería recibir directamente una acción, ya que les permitía comenzar a invertir sin tener que tomar esa decisión.
-:::
-
-Esto reforzó la propuesta inicial: el premio podía ser también una forma de acercar a las personas al mundo de las inversiones.
+Para saber si funcionaba, luego de lanzar lo mediríamos con funnels que siguen al referido desde la invitación hasta su primera inversión, comparando los números con los del programa anterior.
 
 ## 02. Generar emoción sin perder seriedad
 
