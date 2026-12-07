@@ -197,8 +197,6 @@ Antes de cerrar el diseño, hicimos pruebas de usabilidad para ver si el program
 
 Vimos que muchas personas no entraban al programa desde el ícono de regalo de la navegación superior de Inicio, sino que lo buscaban en Mi cuenta. Por eso, antes del lanzamiento agregamos ahí un botón grande para invitar y un banner que invitaba a referir mientras duró la campaña.
 
-Con estos ajustes, quedamos listos para el lanzamiento.
-
 :::anotada /images/proyectos/racional-referidos/ajustes-mi-cuenta-pantalla.png | Pantalla Mi cuenta con anotaciones
 izq 49.9 52.8 | Botón para invitar
 der 95.1 58.8 | Banner de la campaña
