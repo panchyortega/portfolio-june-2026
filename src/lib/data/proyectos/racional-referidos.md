@@ -17,7 +17,7 @@
 
 Racional es una plataforma de inversiones y su programa de referidos es uno de sus principales canales de adquisición de usuarios. Cuando llegué se estaba trabajando en renovarlo, y fue mi primer proyecto a cargo en Racional.
 
-Los objetivos del cambio eran que más personas llegaran a Racional, que subiera la conversión del onboarding y simplificar la primera experiencia de inversión.
+Los objetivos del cambio eran que más personas llegaran a Racional, que subiera la conversión del onboarding y simplificar la primera experiencia de inversión. Para esto, entregaríamos directamente una acción como premio, porque así les quitamos la carga de elegir su primera acción.
 
 ::::columnas 2
 :::tarjeta
@@ -36,20 +36,18 @@ Tanto el referido como quien lo invita reciben directamente una acción, sin ten
 :::
 ::::
 
-Nos pareció mejor entregar directamente la acción, porque así les quitamos la carga de elegir su primera acción.
-
-Antes de diseñar validamos la idea junto con Growth, conversando con 20 personas en la calle.
+Validamos esta idea conversando con 20 personas en la calle.
 
 ::::columnas 2
 :::tarjeta
 **14/20**
 
-<small>No habrían sabido en qué invertir al comenzar.</small>
+No habrían sabido en qué invertir al comenzar.
 :::
 :::tarjeta
 **18/20**
 
-<small>Veían bien recibir una acción al azar como premio.</small>
+Veían bien recibir una acción al azar como premio.
 :::
 ::::
 
