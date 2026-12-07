@@ -107,11 +107,11 @@ La animación conservaba el ritmo de la ruleta: comenzaba rápido y luego desace
 
 ![Animación final](/videos/proyectos/racional-referidos/animacion-final-premio.mp4 "Video de la experiencia de premiación implementada")
 
-## 03. ¿Cuándo debería el usuario descubrir su premio?
+## 03. ¿Cuándo revelar el premio?
 
-Queríamos incentivar a los nuevos usuarios a completar el onboarding, que en Racional requiere verificar la identidad, entregar información personal y firmar un contrato.
+Queríamos que el premio motivara a terminar el onboarding, que en Racional implica verificar la identidad, entregar datos personales y firmar un contrato.
 
-La propuesta inicial era revelar el premio al comenzar la creación de la cuenta.
+Primero propusimos revelarlo apenas se creaba la cuenta.
 
 :::flujo
 Flujo inicial propuesto
@@ -124,11 +124,9 @@ Flujo inicial propuesto
 El premio funcionaría como incentivo para continuar el onboarding.
 :::
 
-Avanzamos con los flujos y, cuando creíamos que la propuesta estaba casi lista, identifiqué un problema: todavía no podíamos confirmar que se tratara de una persona única. Alguien podría crear distintas cuentas para intentar obtener un premio mayor.
+Cuando el flujo estaba casi listo, detecté un riesgo: sin verificar la identidad, una misma persona podría crear varias cuentas hasta sacar un premio mayor.
 
-Tuvimos que replantear parte del trabajo sin perder el incentivo para completar el onboarding.
-
-Separamos dos momentos: comunicar que había un premio y revelar cuál era una vez verificada la identidad.
+La solución fue separar el aviso de la revelación: el usuario sabe desde el inicio que tiene un premio, pero lo descubre solo una vez verificado.
 
 :::flujo
 Flujo replanteado
