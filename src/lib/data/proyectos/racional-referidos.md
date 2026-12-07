@@ -19,11 +19,41 @@ Racional es una plataforma de inversiones y su programa de referidos es uno de s
 
 Los objetivos del cambio eran que más personas llegaran a Racional, que subiera la conversión del onboarding y simplificar la primera experiencia de inversión.
 
-Hasta entonces, el referido recibía dinero como premio y debía decidir en dónde invertirlo. Nos pareció mejor entregar directamente una acción al azar, tanto al referido como a quien lo invita, para quitarles la carga de elegir su primera acción.
+::::columnas 2
+:::tarjeta
+<small>Antes</small>
 
-Antes de diseñar validamos la idea junto con Growth, conversando con 20 personas en la calle. 14 de ellas nos contaron que, al comienzo, no habrían sabido en qué invertir y 18 mencionaron que les parecía bien recibir una acción al azar como premio.
+**Premio en dinero para invertir**
 
-<!-- PENDIENTE · Cifras de prueba (14 y 18 de 20): reemplazar por los datos reales de la validación. -->
+El referido recibía dinero y debía decidir por su cuenta en dónde invertirlo.
+:::
+:::tarjeta
+<small>Después</small>
+
+**Premio de una acción al azar**
+
+Tanto el referido como quien lo invita reciben directamente una acción, sin tener que elegirla.
+:::
+::::
+
+Nos pareció mejor entregar directamente la acción, porque así les quitamos la carga de elegir su primera acción.
+
+Antes de diseñar validamos la idea junto con Growth, conversando con 20 personas en la calle.
+
+::::columnas 2
+:::tarjeta
+**14/20**
+
+<small>No habrían sabido en qué invertir al comenzar.</small>
+:::
+:::tarjeta
+**18/20**
+
+<small>Veían bien recibir una acción al azar como premio.</small>
+:::
+::::
+
+<!-- PENDIENTE · Cifras de prueba (14/20 y 18/20): reemplazar por los datos reales de la validación. -->
 
 Para saber si funcionaba, luego de lanzar lo mediríamos con funnels que siguen al referido desde la invitación hasta su primera inversión, comparando los números con los del programa anterior.
 
