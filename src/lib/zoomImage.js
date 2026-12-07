@@ -213,6 +213,7 @@ function setupOne(root) {
   // Doble click: si no está en 100%, vuelve a 100% centrada (punto de
   // referencia fácil). Si ya está en 100%, acerca a 200% hacia el cursor.
   function onDblClick(e) {
+    if (lastType === 'touch') return; // con el dedo el zoom es solo con los botones
     const rect = root.getBoundingClientRect();
     const atOriginal = Math.abs(scale - 1) < EPS;
     if (atOriginal) {
@@ -228,14 +229,44 @@ function setupOne(root) {
 
   // Arrastre — pointer capture + listeners en window para que no se
   // quede "pegado" si el cursor sale del marco mientras se arrastra.
+  //
+  // Con el dedo (touch) el marco parte "dormido" para no atrapar el scroll de
+  // la página: un toque lo activa y recién ahí un dedo arrastra la imagen; el
+  // zoom es solo con los botones (sin pellizco ni doble toque). Un toque o un
+  // scroll fuera del marco lo vuelve a dormir. Con mouse no hay activación.
+  const TAP_SLOP = 10;        // px que puede moverse un toque y seguir contando como toque
+  const TAP_MS = 500;
+  const SCROLL_GRACE_MS = 250; // ignora el scroll residual justo al activar
+
   let dragging = false;
   let sx = 0;
   let sy = 0;
   let btx = 0;
   let bty = 0;
   let pid = null;
+  let active = false;
+  let activatedAt = 0;
+  let tap = null;
+  let lastType = 'mouse';
+
+  function setActive(on) {
+    if (active === on) return;
+    active = on;
+    root.classList.toggle('is-active', on);
+    if (on) activatedAt = performance.now();
+    else endDrag();
+  }
 
   function onPointerDown(e) {
+    lastType = e.pointerType;
+    if (e.pointerType === 'touch') {
+      if (!active) {
+        // Dormido: solo vemos si es un toque; el scroll sigue siendo de la página
+        tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
+        return;
+      }
+      if (dragging) return; // un segundo dedo no hace nada
+    }
     dragging = true;
     pid = e.pointerId;
     root.classList.add('grabbing');
@@ -246,22 +277,45 @@ function setupOne(root) {
     try { root.setPointerCapture(pid); } catch (_) {}
   }
   function onPointerMove(e) {
-    if (!dragging) return;
+    if (tap && e.pointerId === tap.id && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > TAP_SLOP) tap = null;
+    if (!dragging || e.pointerId !== pid) return;
     const b = bounds();
     tx = clampRubber(btx + (e.clientX - sx), b.minX, b.maxX);
     ty = clampRubber(bty + (e.clientY - sy), b.minY, b.maxY);
     apply(false);
   }
-  function endDrag() {
-    if (!dragging) return;
+  function onPointerEnd(e) {
+    if (tap && e.pointerId === tap.id) {
+      const isTap =
+        e.type === 'pointerup' &&
+        performance.now() - tap.t < TAP_MS &&
+        Math.hypot(e.clientX - tap.x, e.clientY - tap.y) <= TAP_SLOP;
+      tap = null;
+      if (isTap) setActive(true);
+      return;
+    }
+    endDrag(e);
+  }
+  function endDrag(e) {
+    if (!dragging || (e && e.pointerId !== pid)) return;
     dragging = false;
     root.classList.remove('grabbing');
     settlePan();
   }
   root.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointermove', onPointerMove);
-  window.addEventListener('pointerup', endDrag);
-  window.addEventListener('pointercancel', endDrag);
+  window.addEventListener('pointerup', onPointerEnd);
+  window.addEventListener('pointercancel', onPointerEnd);
+
+  // Fuera del marco: un toque o un scroll lo duermen
+  function onDocPointerDown(e) {
+    if (active && e.pointerType === 'touch' && !root.contains(e.target)) setActive(false);
+  }
+  function onDocScroll() {
+    if (active && performance.now() - activatedAt > SCROLL_GRACE_MS) setActive(false);
+  }
+  document.addEventListener('pointerdown', onDocPointerDown, true);
+  document.addEventListener('scroll', onDocScroll, { capture: true, passive: true });
 
   apply(false);
 
@@ -277,7 +331,9 @@ function setupOne(root) {
     root.removeEventListener('dblclick', onDblClick);
     root.removeEventListener('pointerdown', onPointerDown);
     window.removeEventListener('pointermove', onPointerMove);
-    window.removeEventListener('pointerup', endDrag);
-    window.removeEventListener('pointercancel', endDrag);
+    window.removeEventListener('pointerup', onPointerEnd);
+    window.removeEventListener('pointercancel', onPointerEnd);
+    document.removeEventListener('pointerdown', onDocPointerDown, true);
+    document.removeEventListener('scroll', onDocScroll, true);
   };
 }

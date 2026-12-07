@@ -3,6 +3,7 @@
   import { setupMermaid } from '$lib/mermaid.js';
   import { setupZoomImages } from '$lib/zoomImage.js';
   import { setupVideos } from '$lib/videoFrame.js';
+  import { setupAnnotations } from '$lib/annotations.js';
   import ContentLayout from '$lib/components/ContentLayout.svelte';
   import PageHeader from '$lib/components/PageHeader.svelte';
   import MetaCard from '$lib/components/MetaCard.svelte';
@@ -23,11 +24,13 @@
     const cleanupMermaid = setupMermaid(proseEl);
     const cleanupZoomImages = setupZoomImages(proseEl);
     const cleanupVideos = setupVideos(proseEl);
+    const cleanupAnnotations = setupAnnotations(proseEl);
 
     return () => {
       cleanupMermaid();
       cleanupZoomImages();
       cleanupVideos();
+      cleanupAnnotations();
     };
   });
 </script>
@@ -124,7 +127,9 @@
     isolation: isolate;
     background: var(--bg-neutral-secondary);
     cursor: grab;
-    touch-action: none;
+    /* Con el dedo el marco no atrapa el scroll de la página: solo al activarlo
+       (toque, ver zoomImage.js) pasa a touch-action: none y se puede arrastrar. */
+    touch-action: auto;
     user-select: none;
     /* El aspect-ratio real se fija por JS al cargar la imagen (setupZoomImages) */
     aspect-ratio: 16 / 9;
@@ -140,6 +145,13 @@
   }
   .prose :global(.zoom-image.grabbing) {
     cursor: grabbing;
+  }
+  /* Activo (solo táctil): el borde pasa a acento y el dedo arrastra la imagen */
+  .prose :global(.zoom-image.is-active) {
+    touch-action: none;
+  }
+  .prose :global(.zoom-image.is-active::after) {
+    border-color: var(--border-accent);
   }
 
   .prose :global(.zoom-canvas) {
@@ -237,6 +249,31 @@
     font-variant-numeric: tabular-nums;
   }
   .prose :global(.zoom-image:hover .zoom-level) {
+    opacity: 1;
+  }
+
+  /* Táctil: el :hover se queda pegado tras un toque, así que ahí los controles
+     dependen solo de .is-active (y dormidos no capturan toques). */
+  @media (hover: none) {
+    .prose :global(.zoom-image:hover .zoom-controls),
+    .prose :global(.zoom-image:focus-within .zoom-controls) {
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+    }
+    .prose :global(.zoom-image:hover .zoom-level) {
+      opacity: 0;
+    }
+  }
+  .prose :global(.zoom-image.is-active .zoom-controls),
+  .prose :global(.zoom-image.is-active:hover .zoom-controls),
+  .prose :global(.zoom-image.is-active:focus-within .zoom-controls) {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .prose :global(.zoom-image.is-active .zoom-level),
+  .prose :global(.zoom-image.is-active:hover .zoom-level) {
     opacity: 1;
   }
 

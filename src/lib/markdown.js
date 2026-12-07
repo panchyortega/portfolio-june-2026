@@ -21,6 +21,12 @@ import imageSizes from 'virtual:image-sizes';
  *   Pie opcional
  *   :::
  *
+ *   :::anotada /images/…/pantalla.png | Texto alternativo   (imagen con anotaciones; ver anotadaHtml)
+ *   izq 16 18 | Etiqueta        (lado, x e y en % de la imagen, y el texto)
+ *   der 74 41 | Otra etiqueta
+ *   pie | Pie de figura opcional
+ *   :::
+ *
  *   :::figura             (imagen, video o placeholder + texto libre debajo = pie de figura)
  *   ![alt](ruta)
  *   **Título** y cualquier markdown
@@ -30,6 +36,21 @@ import imageSizes from 'virtual:image-sizes';
  */
 marked.use({
   extensions: [
+    {
+      name: 'anotada',
+      level: 'block',
+      start(src) {
+        return src.match(/^:{3,}anotada/m)?.index;
+      },
+      tokenizer(src) {
+        const m = /^(:{3,})anotada[ \t]+(\S+)(?:[ \t]*\|[ \t]*([^\n]*))?[ \t]*\n([\s\S]*?)\n\1[ \t]*(?:\n|$)/.exec(src);
+        if (!m) return;
+        return { type: 'anotada', raw: m[0], src: m[2], alt: (m[3] || '').trim(), body: m[4] };
+      },
+      renderer(token) {
+        return annotadaHtml(token);
+      }
+    },
     {
       name: 'bloque',
       level: 'block',
@@ -167,6 +188,69 @@ function flujoHtml(tokens, parser) {
 }
 
 /**
+ * Imagen con anotaciones (:::anotada). Estilos en blocks.css (.annot-*) y
+ * comportamiento táctil en annotations.js.
+ *
+ *   :::anotada /images/proyectos/x/pantalla.png | Texto alternativo
+ *   izq 16 18 | Resumen del programa
+ *   der 74 41 | Recompensa obtenida
+ *   :::
+ *
+ * La imagen es la pantalla ya recortada (sin fondo); el marco es siempre 3:2.
+ * Cada línea: lado (izq|der), x e y del punto en % de la imagen, y el texto.
+ * Una línea `pie | texto` agrega un pie de figura (como el "título" de una imagen).
+ * Desde 560px de ancho las etiquetas se ven a los lados; bajo eso quedan solo
+ * los puntos, que se tocan para abrir su etiqueta (todo dentro del marco).
+ */
+let currentBase = ''; // base path de la página que se está renderizando (lo fija renderMarkdown)
+const ANNOT_FRAME = 3 / 2; // proporción fija del marco
+const ANNOT_PHONE_H = 82.8; // alto de la imagen, en % del alto del marco
+
+function annotadaHtml(token) {
+  const raw = token.src;
+  const href = raw.startsWith('/') ? currentBase + raw : raw;
+  const alt = escapeHtml(token.alt);
+  const size = imageSizes[raw.split(/[?#]/)[0]];
+  const aspect = size ? size[0] / size[1] : 0.4623;
+  const pw = +(ANNOT_PHONE_H * aspect / ANNOT_FRAME).toFixed(2); // ancho de la imagen, % del marco
+  const px = +((100 - pw) / 2).toFixed(2);
+  const pt = +((100 - ANNOT_PHONE_H) / 2).toFixed(2);
+  const imgSize = size ? ` width="${size[0]}" height="${size[1]}"` : '';
+
+  const notes = token.body
+    .split('\n')
+    .map((line) => /^\s*(izq|der)\s+([\d.]+)\s+([\d.]+)\s*\|\s*(.+?)\s*$/.exec(line))
+    .filter(Boolean)
+    .map(([, side, x, y, text]) => {
+      const label = escapeHtml(text);
+      return (
+        `<div class="annot-a ${side === 'izq' ? 'is-left' : 'is-right'}" style="--x: ${x}; --y: ${y}">` +
+          `<span class="annot-label">${label}</span>` +
+          `<span class="annot-line"></span>` +
+          `<button class="annot-pin" type="button" aria-expanded="false" aria-label="${label}"></button>` +
+        `</div>`
+      );
+    })
+    .join('');
+
+  const caption = /^\s*pie\s*\|\s*(.+?)\s*$/m.exec(token.body)?.[1];
+
+  const figure = (
+    `<figure class="content-image">` +
+      `<div class="annot" role="group" aria-label="Imagen con anotaciones${alt ? ': ' + alt : ''}">` +
+        `<div class="annot-frame">` +
+          `<div class="annot-stage" style="--px: ${px}; --pw: ${pw}; --pt: ${pt}; --ph: ${ANNOT_PHONE_H}">` +
+            `<img class="annot-img" src="${href}" alt="${alt}"${imgSize} loading="lazy" />` +
+            notes +
+          `</div>` +
+        `</div>` +
+      `</div>` +
+    `</figure>`
+  );
+  return withCaption(figure, caption ? inlineCaption(caption) : '');
+}
+
+/**
  * Pie de figura: agrega un <figcaption> al final de un <figure>.
  * @param {string} figure  HTML de un <figure>…</figure>
  * @param {string} html    contenido ya renderizado del pie
@@ -243,6 +327,7 @@ export function readingTime(md) {
  */
 export function renderMarkdown(md, { base = '' } = {}) {
   if (!md) return { html: '', toc: [] };
+  currentBase = base;
 
   const tokens = marked.lexer(md);
   const toc = tokens

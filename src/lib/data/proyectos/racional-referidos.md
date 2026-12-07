@@ -171,7 +171,11 @@ Para los usuarios existentes, diseñamos tres momentos: descubrir que pueden inv
 
 El seguimiento tenía una complicación: el cambio de programa no debía dejar atrás las recompensas anteriores. Por eso diseñé una sola pantalla para ambos programas. Arriba se ve un resumen con el total ganado, y cada recompensa queda registrada por separado, así que el historial del programa anterior se mantiene. Quienes se registraron pero todavía no invierten aparecen como pendientes.
 
-![Mis referidos con anotaciones: resumen del programa, recompensa obtenida y referido pendiente](/images/proyectos/racional-referidos/mis-referidos-anotado.png)
+:::anotada /images/proyectos/racional-referidos/mis-referidos-pantalla.png | Pantalla Mis referidos con anotaciones
+izq 16.3 18.4 | Resumen del programa
+der 74.1 40.8 | Recompensa obtenida
+der 54.8 60.5 | Referido pendiente
+:::
 
 ## 06. Validando la propuesta
 
@@ -214,7 +218,11 @@ Vimos que muchas personas no entraban al programa desde el ícono de regalo de l
 
 Con estos ajustes, quedamos listos para el lanzamiento.
 
-![Mi cuenta con anotaciones: botón para invitar y banner de la campaña](/images/proyectos/racional-referidos/ajustes-mi-cuenta-anotado.png "Mi cuenta después de los ajustes.")
+:::anotada /images/proyectos/racional-referidos/ajustes-mi-cuenta-pantalla.png | Pantalla Mi cuenta con anotaciones
+izq 49.9 52.8 | Botón para invitar
+der 95.1 58.8 | Banner de la campaña
+pie | Mi cuenta después de los ajustes.
+:::
 
 ## 07. La experiencia final
 
@@ -229,14 +237,6 @@ Con estos ajustes, quedamos listos para el lanzamiento.
 ![Recorrido de pantallas para ingresar un código con la cuenta creada](/images/proyectos/racional-referidos/recorrido-codigo-cuenta-creada.png "Recorrido de pantallas")
 
 ![Ingresar un código con la cuenta ya creada](/videos/proyectos/racional-referidos/codigo-cuenta-creada.mp4 "Experiencia completa")
-
-### Ingresar un código durante el onboarding
-
-<!-- PENDIENTE · Imagen con el recorrido de pantallas y video de la experiencia completa (MP4). -->
-
-![Recorrido de pantallas para ingresar un código durante el onboarding](placeholder "Recorrido de pantallas")
-
-![Ingresar un código durante el onboarding · video](placeholder "Experiencia completa")
 
 ## 08. Lanzamiento y próximos pasos
 
