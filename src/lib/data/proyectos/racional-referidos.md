@@ -9,9 +9,7 @@
   - Esquemas: bloque :::flujo (cada lista es una fila, ↓ separa filas, **negrita** = paso destacado).
 -->
 
-<!-- PENDIENTE · Portada: interfaces finales y momento de premiación. -->
-
-![Portada del proyecto](placeholder "Interfaces finales y momento de premiación")
+![Recorrido del programa de referidos: compartir el código, ingresarlo y ver el premio](/videos/proyectos/racional-referidos/recorrido-referidos.mp4)
 
 ## 01. Contexto
 
@@ -75,16 +73,12 @@ Al final nos quedamos con una animación cercana a la que ya usamos en los flujo
 :::figura
 ![Animación existente](/images/proyectos/racional-referidos/animacion-existente-anillos.png)
 
-**Animación existente**
-
-Anillos que emergen desde la parte inferior.
+**Animación del flujo de compra/venta**
 :::
 :::figura
 ![Nueva exploración](/images/proyectos/racional-referidos/nueva-exploracion-anillos.png)
 
-**Nueva exploración**
-
-Anillos desde el centro con un ritmo más pausado antes de revelar el premio.
+**Exploración para referidos**
 :::
 ::::
 
