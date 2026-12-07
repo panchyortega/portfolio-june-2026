@@ -154,6 +154,9 @@
   --size-handle:   var(--space-12);  /* punto que se arrastra */
 
   /* Papel — fotos impresas con marco (hero del home). Se mantiene claro en modo oscuro. */
+  /* Fondo detrás de un modal */
+  --bg-overlay:   color-mix(in srgb, var(--neutral-black) 40%, transparent);
+
   --bg-paper:     var(--neutral-white);
   --border-paper: var(--neutral-200);
 
@@ -447,6 +450,8 @@
   --border-error:       var(--red-600);
   --border-error-hover: var(--red-400);
   --text-error:         var(--red-100);
+
+  --bg-overlay:   color-mix(in srgb, var(--neutral-black) 70%, transparent);
 
   /* Papel — la foto impresa sigue siendo clara sobre fondo oscuro */
   --bg-paper:     var(--neutral-50);

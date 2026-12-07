@@ -76,6 +76,14 @@ Reglas:
 
 `src/routes/sistema/+page.svelte` detecta automáticamente los componentes vía `import.meta.glob`. Si creas un componente nuevo, agrégalo a la lista `documented` (con un ejemplo en el showcase) o a `inContext` (si es estructural como Nav/Footer/ContentLayout). Si no, la página lo marcará en amarillo como "sin documentar".
 
+## Casos de estudio con clave
+
+`src/routes/proyectos/+layout.svelte` envuelve todos los casos en `PasswordGate`: un modal con clave numérica de 4 dígitos. **Es un gate de UX, no de seguridad**: el sitio es estático y el repo público, así que el contenido se puede leer igual en el código. Sirve para señalar que el trabajo es confidencial (NDA) y para que Google no lo indexe (`noindex`). La home y Sobre mí quedan abiertas.
+
+- Se pide una vez: al entrar queda guardado 30 días en el navegador y se abren todos los casos.
+- Link directo para compartir sin modal: `/portfolio-june-2026/proyectos/{slug}#k=CLAVE` (la clave se borra de la URL al entrar).
+- La clave se guarda como hash SHA-256 en `HASH`. Para cambiarla: `printf 'NUEVA' | sha256sum` y reemplaza el valor (y `LENGTH` si cambia el largo).
+
 ## Layout de páginas internas
 
 Proyecto, Sobre mí y Sistema usan `ContentLayout` (grid de 3 columnas con divisores que llegan al footer) + `PageHeader`. El sidebar izquierdo es opcional (Sobre mí y Sistema lo dejan vacío a propósito). La TOC derecha hace scroll-spy sobre los `id` de los `<h2>`/`<h3>`.
@@ -129,6 +137,6 @@ borrarlo (queda como registro de por qué se hizo así).
 ## Límites
 
 - No reintroduzcas el sitio viejo (HTML/CSS/JS estáticos): se eliminó, el sitio es 100% SvelteKit en `src/`.
-- No uses `localStorage`/`sessionStorage` salvo el store de tema ya existente, y siempre con guarda de `browser`.
+- No uses `localStorage`/`sessionStorage` salvo el store de tema y el acceso de `PasswordGate`, y siempre con guarda de `browser`.
 - No agregues dependencias pesadas sin necesidad real.
 - Si algo no calza con la arquitectura de tokens o el flujo de contenido, pregunta antes de improvisar.
