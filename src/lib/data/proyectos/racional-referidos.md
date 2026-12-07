@@ -59,15 +59,11 @@ Para saber si funcionaba, luego de lanzar lo mediríamos con funnels que siguen 
 
 ## 02. Generar emoción sin perder seriedad
 
-La propuesta inicial era revelar el premio mediante una ruleta, cuyos prototipos ya existían cuando llegué.
+La propuesta inicial era revelar el premio mediante una ruleta, cuyos prototipos ya existían cuando llegué. Durante mis primeras semanas les presentamos la idea a usuarios de Racional mediante una encuesta.
 
-Durante mis primeras semanas presentamos un video de la propuesta a usuarios de Racional mediante una encuesta.
+![Propuesta inicial: la ruleta](/videos/proyectos/racional-referidos/ruleta-blanco-negro.mp4)
 
-![Propuesta inicial: la ruleta](/videos/proyectos/racional-referidos/ruleta-blanco-negro.mp4 "Video del prototipo utilizado en la investigación")
-
-Entre las respuestas se repetían comparaciones con Temu y casinos online, asociaciones que no eran coherentes con la seriedad y confianza que buscábamos transmitir.
-
-Decidimos descartar la ruleta, pero conservar la expectativa de descubrir el premio.
+Entre las respuestas se repetían comparaciones con Temu y casinos online, asociaciones que no eran coherentes con la seriedad y confianza que buscábamos transmitir. Decidimos descartar la ruleta, pero conservar la expectativa de descubrir el premio.
 
 ### Explorando otras formas de revelar el premio
 
@@ -75,7 +71,7 @@ Exploré distintas animaciones en Figma Make, probando transiciones, ritmos y ti
 
 ![Exploraciones de movimiento](/videos/proyectos/racional-referidos/exploraciones-movimiento.mp4 "Distintas exploraciones de movimiento realizadas en Figma Make")
 
-Durante la búsqueda encontré una referencia que me recordó a la animación de depósito de Racional. Adapté esa lógica visual para que los anillos emergieran desde el centro.
+Al final nos quedamos con una animación cercana a la que ya usamos en los flujos de compra y venta, donde unos anillos emergen desde la parte inferior de la pantalla. Para el premio seguimos ese mismo lenguaje, pero con los anillos saliendo desde el centro, de modo que se sintiera parte del producto sin ser una copia de esas pantallas.
 
 ::::columnas 2
 :::figura
