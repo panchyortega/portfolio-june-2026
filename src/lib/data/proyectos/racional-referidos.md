@@ -184,7 +184,7 @@ Antes de cerrar el diseño, hicimos pruebas de usabilidad para ver si el program
 **Lo que decidimos mejorar**
 
 :::tarjeta
-**Solo 6 de cada 10 encontraron fácilmente dónde ingresar el código desde Inicio.**
+**Solo 6 de cada 10 encontraron fácilmente desde dónde compartir el código desde el home.**
 
 <small>57 % · 185 respuestas</small>
 :::
