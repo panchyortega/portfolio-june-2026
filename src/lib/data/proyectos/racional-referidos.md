@@ -152,10 +152,10 @@ Quien se registra no siempre llega con una invitación ni completa el onboarding
 
 ↓
 
-- **Ingresar código de referido, según elegibilidad de la cuenta**
+- **Ingresar código de referido**
 :::
 
-Junto a Growth y Desarrollo, mapeé los estados en que podía estar una cuenta y qué debía pasar en cada uno. Mientras siga siendo elegible, la persona puede ingresar su código y la experiencia se ajusta a lo que le falta: si está creando la cuenta, conoce los requisitos para descubrir y canjear el premio; si la dejó incompleta, ve qué pasos le faltan; si ya verificó su identidad, descubre el premio de inmediato; y si tiene un premio sin canjear, recibe recordatorios para retomarlo.
+Junto a Growth y Desarrollo, mapeé los estados en que podía estar una cuenta y qué debía pasar en cada uno. La experiencia se ajusta a lo que le falta a cada persona: si está creando la cuenta, conoce los requisitos para descubrir y canjear el premio; si la dejó incompleta, ve qué pasos le faltan; si ya verificó su identidad, descubre el premio de inmediato; y si tiene un premio sin canjear, recibe recordatorios para retomarlo.
 
 ![Pantallas de cuatro estados de la cuenta: durante la creación, cuenta incompleta, identidad verificada y premio pendiente de canje](/images/proyectos/racional-referidos/recorrido-estados-cuenta.png)
 
@@ -165,37 +165,11 @@ Como todos esos recorridos compartían pantallas y decisiones, los documenté en
 
 ## 05. La experiencia de quien invita
 
-Para los usuarios existentes, diseñamos accesos al programa, formas de compartir una invitación y una experiencia de seguimiento de sus referidos.
+Para los usuarios existentes, diseñamos tres momentos: descubrir que pueden invitar, compartir su invitación y seguir el estado de sus referidos.
 
-::::columnas 3
-:::figura
-![Descubrimiento](/images/proyectos/racional-referidos/descubrimiento.png)
+![Pantallas de descubrimiento, invitación y seguimiento](/images/proyectos/racional-referidos/recorrido-quien-invita.png "Descubrimiento · Invitación · Seguimiento")
 
-**Descubrimiento**
-
-Accesos y comunicaciones dentro de la aplicación.
-:::
-:::figura
-![Invitación](/images/proyectos/racional-referidos/invitacion.png)
-
-**Invitación**
-
-Premios disponibles y formas de compartir.
-:::
-:::figura
-![Seguimiento](/images/proyectos/racional-referidos/seguimiento.png)
-
-**Seguimiento**
-
-Estado de los referidos y recompensas obtenidas.
-:::
-::::
-
-Los puntos de contacto contemplaban tanto a quienes ya eran elegibles al lanzamiento como a quienes lo serían después.
-
-### Un historial para ambos programas
-
-El cambio de programa no debía dejar atrás las recompensas anteriores, así que diseñé una pantalla de seguimiento que sirviera para los dos. Arriba se ve un resumen con el total ganado. Cada recompensa queda registrada por separado, así que el historial del programa anterior se mantiene. Y quienes se registraron pero todavía no invierten aparecen como pendientes.
+El seguimiento tenía una complicación: el cambio de programa no debía dejar atrás las recompensas anteriores. Por eso diseñé una sola pantalla para ambos programas. Arriba se ve un resumen con el total ganado, y cada recompensa queda registrada por separado, así que el historial del programa anterior se mantiene. Quienes se registraron pero todavía no invierten aparecen como pendientes.
 
 ![Mis referidos con anotaciones: resumen del programa, recompensa obtenida y referido pendiente](/images/proyectos/racional-referidos/mis-referidos-anotado.png)
 
