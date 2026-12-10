@@ -10,7 +10,9 @@
 
 ![Flujo para filtrar movimientos por rango de fechas y exportarlos en CSV](/videos/proyectos/racional-movimientos/filtros-movimientos-loop-v2.mp4)
 
-## 01. Problema y oportunidad
+:::titulo 01. Problema
+Los usuarios más activos no tenían cómo encontrar ni exportar sus movimientos
+:::
 
 Racional es una aplicación de inversiones que permite invertir en Chile y Estados Unidos. Algunos de sus usuarios más activos realizan múltiples transacciones al día.
 

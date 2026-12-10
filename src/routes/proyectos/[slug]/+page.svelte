@@ -75,7 +75,8 @@
   /* ── Prose — estilos del markdown renderizado ── */
   /* Tipografía de h2/h3/p: clases .type-h2, .type-h3 y .type-body que agrega
      markdown.js. Acá solo color y ritmo vertical. */
-  .prose :global(h2) {
+  /* Los h2/p de SectionTitle (:::titulo) traen su propio color y ritmo (blocks.css) */
+  .prose :global(h2:not(.section-title-label)) {
     color: var(--text-primary);
     margin: var(--spacing-stack-2xl) 0 var(--spacing-stack-md);
     scroll-margin-top: calc(var(--nav-height) + var(--spacing-stack-lg));
@@ -86,7 +87,7 @@
     margin: var(--spacing-stack-xl) 0 var(--spacing-stack-sm);
     scroll-margin-top: calc(var(--nav-height) + var(--spacing-stack-lg));
   }
-  .prose :global(p) {
+  .prose :global(p:not(.section-title-text)) {
     color: var(--text-primary);
     margin-bottom: var(--spacing-stack-lg);
   }
