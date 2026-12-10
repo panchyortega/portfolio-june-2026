@@ -39,7 +39,7 @@ Quienes invierten en más de un producto no podían ver solo los movimientos de 
 :::
 
 :::titulo 03. Exploración
-Prototipar con IA para probar muchas propuestas rápido
+Prototipar con IA para probar múltiples propuestas rápidamente
 :::
 
 No contábamos con un selector de rangos de fechas en nuestro sistema de diseño, así que partí revisando cómo lo resuelven otras apps y luego construí prototipos funcionales con Claude para probar las interacciones antes de llevarlas a Figma.
