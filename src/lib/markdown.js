@@ -362,29 +362,61 @@ function escapeHtml(str = '') {
 }
 
 /**
- * Estima el tiempo de lectura de un proyecto (~200 palabras/min) como rango:
- * - Mínimo: leer solo el título, la bajada y los títulos de sección
- *   (etiqueta y título largo de :::titulo, y los ## / ### normales).
- * - Máximo: leer todo el contenido.
+ * Estima el tiempo de lectura de un proyecto como rango (~200 palabras/min
+ * + el tiempo de mirar imágenes y videos, como Medium: 12 s la primera y
+ * 1 s menos cada una, con un piso de 3 s).
+ * - Mínimo (escanear): título, bajada, títulos de sección (etiqueta y título
+ *   largo de :::titulo, ## / ### / ####) y pies de figura, más las imágenes.
+ * - Máximo (leer todo): todo el texto visible (sin rutas, textos
+ *   alternativos ni sintaxis de bloques), más las imágenes.
  * Si ambos dan lo mismo, muestra un solo número.
  * @param {string} md - contenido markdown
  * @param {{ title?: string, desc?: string }} [opts] - título y bajada del proyecto
- * @returns {string} ej: "1–5 min de lectura"
+ * @returns {string} ej: "2–4 min de lectura"
  */
 export function readingTime(md, { title = '', desc = '' } = {}) {
   // Los comentarios HTML (huecos pendientes) no se ven, así que no cuentan
-  const visible = (md || '').replace(/<!--[\s\S]*?-->/g, '');
-  const count = (text) => text.split(/\s+/).filter(Boolean).length;
-  const toMinutes = (words) => Math.max(1, Math.round(words / 200));
+  const src = (md || '').replace(/<!--[\s\S]*?-->/g, '');
+  // Solo cuentan palabras de verdad (no flechas, viñetas ni símbolos sueltos)
+  const count = (text) => text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
+  // Imágenes y videos (incluye imágenes anotadas)
+  const media = (src.match(/!\[[^\]]*\]\([^)]*\)/g) || []).length + (src.match(/^:{3,}anotada/gm) || []).length;
+  let mediaSeconds = 0;
+  for (let i = 0; i < media; i++) mediaSeconds += Math.max(3, 12 - i);
+
+  // Pies de figura
+  const captions = [];
+  for (const m of src.matchAll(/!\[[^\]]*\]\([^)\s]+\s+"([^"]*)"\)/g)) {
+    captions.push(m[1].replace(/^\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?\s*\|?/, '')); // sin la proporción de los placeholders
+  }
+  for (const m of src.matchAll(/^pie\s*\|\s*(.+)$/gm)) captions.push(m[1]);
+  for (const m of src.matchAll(/^(:{3,})figura[ \t]*\n[^\n]*\n([\s\S]*?)\n\1[ \t]*$/gm)) captions.push(m[2]);
+  for (const m of src.matchAll(/^(:{3,})flujo[ \t]*\n([\s\S]*?)\n\1[ \t]*$/gm)) {
+    // Etiqueta de arriba y pie del esquema: lo que no es lista ni ↓
+    captions.push(m[2].split('\n').filter((l) => !/^\s*(?:[-*]\s|↓)/.test(l)).join(' '));
+  }
+
+  // Títulos
   const headings = [];
-  for (const m of visible.matchAll(/^(:{3,})titulo(?:[ \t]+solo-indice)?[ \t]+([^\n]+)\n([\s\S]*?)\n\1[ \t]*$/gm)) {
+  for (const m of src.matchAll(/^(:{3,})titulo(?:[ \t]+solo-indice)?[ \t]+([^\n]+)\n([\s\S]*?)\n\1[ \t]*$/gm)) {
     headings.push(m[2], m[3]);
   }
-  for (const m of visible.matchAll(/^#{2,3}[ \t]+(.+)$/gm)) headings.push(m[1]);
+  for (const m of src.matchAll(/^#{2,4}[ \t]+(.+)$/gm)) headings.push(m[1]);
 
-  const min = toMinutes(count([title, desc, ...headings].join(' ')));
-  const max = toMinutes(count(visible));
+  // Texto visible completo
+  const visible = src
+    .replace(/^(:{3,})titulo(?:[ \t]+solo-indice)?[ \t]+([^\n]+)$/gm, '$2') // etiqueta del título
+    .replace(/!\[[^\]]*\]\([^)\s]+(?:\s+"([^"]*)")?\)/g, ' $1 ')                // imagen → solo su pie
+    .replace(/^(?:izq|der)\s+[\d.]+\s+[\d.]+\s*\|/gm, '')                   // anotaciones → solo su texto
+    .replace(/^pie\s*\|/gm, '')
+    .replace(/^:{3,}.*$/gm, '')                                              // aperturas y cierres de bloques
+    .replace(/^```.*$/gm, '')
+    .replace(/<[^>]+>/g, ' ');                                               // etiquetas HTML (<small>…)
+
+  const minutes = (text) => Math.max(1, Math.round(count(text) / 200 + mediaSeconds / 60));
+  const min = minutes([title, desc, ...headings, ...captions].join(' '));
+  const max = minutes([title, desc, visible].join(' '));
   return min >= max ? `${max} min de lectura` : `${min}–${max} min de lectura`;
 }
 

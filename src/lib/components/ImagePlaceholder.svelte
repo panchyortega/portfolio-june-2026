@@ -9,7 +9,7 @@
    * @prop {string} label - texto descriptivo
    * @prop {string} [height] - alto CSS (ej: '200px'); si hay ratio, se ignora
    * @prop {string} [ratio] - proporción CSS (ej: '16/9'); útil dentro de columnas
-   * @prop {string} [caption] - pie de texto simple (una línea, centrada)
+   * @prop {string} [caption] - pie de texto simple (una línea)
    * @prop {Snippet} [children] - slot de texto libre bajo el recuadro (pie de figura)
    */
   let { label = '', height = '200px', ratio = undefined, caption = undefined, children = undefined } = $props();

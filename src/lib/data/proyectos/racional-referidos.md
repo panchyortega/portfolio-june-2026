@@ -96,9 +96,9 @@ El premio se revela después de verificar la identidad, para evitar cuentas dupl
 
 Queríamos que el premio motivara a terminar el onboarding, que en Racional implica verificar la identidad, entregar datos personales y firmar un contrato. Primero propusimos revelarlo apenas se creaba la cuenta.
 
+:::flujo
 **Flujo inicial propuesto**
 
-:::flujo
 - Ingresar mail y código de referidos
 - **Descubrir premio**
 - Verificar identidad y completar cuenta
@@ -107,9 +107,9 @@ Queríamos que el premio motivara a terminar el onboarding, que en Racional impl
 
 Cuando el flujo estaba casi listo, detecté un riesgo: sin verificar la identidad, una misma persona podría crear varias cuentas hasta sacar un premio mayor. La solución fue separar el aviso de la revelación. El usuario sabría desde el inicio que tiene un premio esperándolo, pero solo una vez verificado sabría cuál es.
 
+:::flujo
 **Flujo replanteado**
 
-:::flujo
 - Ingresar mail y código de referidos
 - **Premio pendiente**
 - Verificar identidad y completar cuenta

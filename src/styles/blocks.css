@@ -281,26 +281,26 @@
   background: var(--bg-accent);
   border: var(--border-width-lg) solid var(--bg-neutral-primary);
 }
-/* ── Pie de figura: texto bajo una imagen, video o placeholder ──
-   Dos formas, mismo estilo base (small, color secundario):
-   · "título" del markdown → una línea centrada (![alt](ruta "Pie")).
-   · :::figura → slot de texto libre, alineado a la izquierda, con párrafos
-     juntos (gap 2xs). Cualquier markdown vale; los párrafos salen en small. */
+/* ── Pie de figura: texto bajo una imagen, video, placeholder o esquema ──
+   Un solo estilo para todas las formas de escribirlo (![alt](ruta "Pie"),
+   :::figura, `pie |` de :::anotada, pie de :::flujo): alineado a la
+   izquierda, small, color secundario y negrita en color primario
+   (sirve como título opcional del pie). En :::figura los párrafos van
+   juntos (gap 2xs). */
 .content-caption {
   margin-top: var(--spacing-stack-xs);
   font-size: var(--size-xs);
   color: var(--text-secondary);
-  text-align: center;
+  text-align: left;
 }
+.content-caption strong { color: var(--text-primary); }
 .content-caption-slot {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-gap-2xs);
-  text-align: left;
 }
 .content-caption-slot > * { margin: 0 !important; }
 .content-caption-slot p { color: var(--text-secondary); }
-.content-caption-slot strong { color: var(--text-primary); }
 .content-caption-slot small { font-size: inherit; color: inherit; }
 /* Placeholder con pie: el figure lleva el margen, el recuadro no */
 .content-placeholder { margin: var(--spacing-stack-xl) 0; }
@@ -326,6 +326,7 @@
 /* Si el esquema lo antecede un párrafo (su título), queda pegado a él */
 p + .flow { margin-top: var(--spacing-stack-md); }
 .flow-label > * { margin: 0 !important; color: var(--text-secondary); }
+.flow-label strong { color: var(--text-primary); } /* mismo título en negrita que los pies */
 
 .flow-body {
   --flow-gap: var(--icon-size-md);       /* ancho del hueco con la flecha */
