@@ -38,7 +38,7 @@
           image={p.image ? `${base}${p.image}` : undefined}
           imageLabel={p.imageLabel}
           tags={p.tags}
-          readingTime={readingTime(p.content)}
+          readingTime={readingTime(p.content, p)}
         />
       {/each}
     </div>

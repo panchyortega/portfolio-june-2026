@@ -362,16 +362,30 @@ function escapeHtml(str = '') {
 }
 
 /**
- * Estima el tiempo de lectura de un texto markdown (~200 palabras/min).
- * @param {string} md
- * @returns {string} ej: "3 min de lectura"
+ * Estima el tiempo de lectura de un proyecto (~200 palabras/min) como rango:
+ * - Mínimo: leer solo el título, la bajada y los títulos de sección
+ *   (etiqueta y título largo de :::titulo, y los ## / ### normales).
+ * - Máximo: leer todo el contenido.
+ * Si ambos dan lo mismo, muestra un solo número.
+ * @param {string} md - contenido markdown
+ * @param {{ title?: string, desc?: string }} [opts] - título y bajada del proyecto
+ * @returns {string} ej: "1–5 min de lectura"
  */
-export function readingTime(md) {
+export function readingTime(md, { title = '', desc = '' } = {}) {
   // Los comentarios HTML (huecos pendientes) no se ven, así que no cuentan
   const visible = (md || '').replace(/<!--[\s\S]*?-->/g, '');
-  const words = visible.split(/\s+/).filter(Boolean).length;
-  const minutes = Math.max(1, Math.round(words / 200));
-  return `${minutes} min de lectura`;
+  const count = (text) => text.split(/\s+/).filter(Boolean).length;
+  const toMinutes = (words) => Math.max(1, Math.round(words / 200));
+
+  const headings = [];
+  for (const m of visible.matchAll(/^(:{3,})titulo(?:[ \t]+solo-indice)?[ \t]+([^\n]+)\n([\s\S]*?)\n\1[ \t]*$/gm)) {
+    headings.push(m[2], m[3]);
+  }
+  for (const m of visible.matchAll(/^#{2,3}[ \t]+(.+)$/gm)) headings.push(m[1]);
+
+  const min = toMinutes(count([title, desc, ...headings].join(' ')));
+  const max = toMinutes(count(visible));
+  return min >= max ? `${max} min de lectura` : `${min}–${max} min de lectura`;
 }
 
 /**

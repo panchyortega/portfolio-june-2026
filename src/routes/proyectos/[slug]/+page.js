@@ -22,7 +22,7 @@ export function load({ params }) {
     project,
     html,
     toc,
-    readingTime: readingTime(project.content),
+    readingTime: readingTime(project.content, project),
     prev: { slug: prev.slug, label: prev.label },
     next: { slug: next.slug, label: next.label }
   };
