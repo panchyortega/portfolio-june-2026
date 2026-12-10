@@ -118,7 +118,7 @@ Cuando el flujo estaba casi listo, detecté un riesgo: sin verificar la identida
 :::
 
 :::titulo 04. Estados de cuenta
-El programa se adapta a lo que le falta a cada persona para completar su cuenta
+Cada estado de creación de la cuenta necesitaba su propio flujo
 :::
 
 Quien se registra no siempre llega con una invitación ni completa el onboarding en una sola sesión: puede pausarlo, explorar la aplicación o terminarlo sin depositar. Por eso el programa tenía que funcionar en cualquier punto de ese recorrido, no solo al crear la cuenta.
