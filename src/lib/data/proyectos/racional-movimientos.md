@@ -22,7 +22,9 @@ Durante una entrevista, un usuario mencionó la necesidad de filtrar y exportar 
 
 Como era una iniciativa fuera del sprint, opté por incorporar estas funcionalidades sin modificar la estructura del historial ni sus flujos existentes.
 
-## 02. Entendiendo las necesidades
+:::titulo 02. Necesidades
+Registraban sus movimientos manualmente para llevar su propio registro
+:::
 
 :::item numero-1
 Los inversionistas más activos copiaban sus movimientos uno a uno para llevar su propio registro fuera de Racional.
@@ -36,7 +38,9 @@ Encontrar una operación antigua obligaba a recorrer el historial completo, porq
 Quienes invierten en más de un producto no podían ver solo los movimientos de uno, porque todo se mezclaba en el mismo historial.
 :::
 
-## 03. Exploración e iteraciones
+:::titulo 03. Exploración
+Prototipar con IA nos dejó probar muchas versiones del selector de fechas en nuestros propios celulares
+:::
 
 No contábamos con un selector de rangos de fechas en nuestro sistema de diseño, así que partí revisando cómo lo resuelven otras apps y luego construí prototipos funcionales con Claude para probar las interacciones antes de llevarlas a Figma.
 
@@ -72,7 +76,9 @@ Todos los filtros juntos en una sola hoja, para aplicarlos de una vez.
 Cada filtro se aplica por separado y se quita más rápido, pero suma más botones a la vista.
 :::
 
-## 04. Solución final
+:::titulo 04. Solución
+Filtros por fecha y producto, y exportación en CSV
+:::
 
 ![Filtros por producto y tipo de movimiento: se aplican en modo claro y se reinician en modo oscuro](/videos/proyectos/racional-movimientos/filtros-aplicar-reiniciar-v2.mp4 "Filtros por producto")
 
@@ -82,7 +88,9 @@ Cada filtro se aplica por separado y se quita más rápido, pero suma más boton
 
 ![Pantallas principales: rango de fechas, filtros por producto y tipo, lista filtrada y exportación](/images/proyectos/racional-movimientos/pantallas-principales.png "Pantallas principales")
 
-## 05. Próximos pasos y medición del impacto
+:::titulo 05. Conclusiones
+Mejoras pequeñas de alto impacto para los usuarios más activos
+:::
 
 No siempre es necesario desarrollar grandes funcionalidades para mejorar la experiencia de un producto. Para quienes utilizan Racional a diario, poder exportar sus movimientos significa dedicar menos tiempo a tareas manuales y repetitivas que forman parte de la gestión de sus inversiones.
 

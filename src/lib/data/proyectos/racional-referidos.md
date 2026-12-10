@@ -11,7 +11,9 @@
 
 ![Recorrido del programa de referidos: compartir el código, ingresarlo y ver el premio](/videos/proyectos/racional-referidos/recorrido-referidos.mp4)
 
-## 01. Contexto
+:::titulo 01. Contexto y problema
+Renovando el principal canal de adquisición de Racional
+:::
 
 Racional es una plataforma de inversiones y su programa de referidos es uno de sus principales canales de adquisición de usuarios. Cuando llegué se estaba trabajando en renovarlo, y fue mi primer proyecto a cargo en Racional.
 
@@ -53,7 +55,9 @@ Veían bien recibir una acción al azar como premio.
 
 Para saber si funcionaba, luego de lanzar lo mediríamos con funnels que siguen al referido desde la invitación hasta su primera inversión, comparando los números con los del programa anterior.
 
-## 02. Generar emoción sin perder seriedad
+:::titulo 02. Animación del premio
+Generar emoción sin perder seriedad
+:::
 
 La propuesta inicial era revelar el premio mediante una ruleta, cuyos prototipos ya existían cuando llegué. Durante mis primeras semanas les presentamos la idea a usuarios de Racional mediante una encuesta.
 
@@ -86,7 +90,9 @@ La animación conservaba el ritmo de la ruleta: comenzaba rápido y luego desace
 
 ![Animación final](/videos/proyectos/racional-referidos/animacion-final-premio.mp4 "Video de la experiencia de premiación implementada")
 
-## 03. ¿Cuándo revelar el premio?
+:::titulo 03. Flujo del premio
+El premio se revela después de verificar la identidad, para evitar cuentas duplicadas
+:::
 
 Queríamos que el premio motivara a terminar el onboarding, que en Racional implica verificar la identidad, entregar datos personales y firmar un contrato. Primero propusimos revelarlo apenas se creaba la cuenta.
 
@@ -111,7 +117,9 @@ Cuando el flujo estaba casi listo, detecté un riesgo: sin verificar la identida
 - Depositar y canjear
 :::
 
-## 04. Un programa que se adapta al usuario
+:::titulo 04. Estados de cuenta
+El programa se adapta a lo que le falta a cada persona para completar su cuenta
+:::
 
 Quien se registra no siempre llega con una invitación ni completa el onboarding en una sola sesión: puede pausarlo, explorar la aplicación o terminarlo sin depositar. Por eso el programa tenía que funcionar en cualquier punto de ese recorrido, no solo al crear la cuenta.
 
@@ -138,7 +146,9 @@ Como todos esos recorridos compartían pantallas y decisiones, los documenté en
 
 ![Documentación de diseño](/images/proyectos/racional-referidos/documentacion-flujos.jpg "Ejemplo de la documentación en Figma: una sección con sus condiciones y la pantalla que corresponde a cada caso")
 
-## 05. La experiencia de quien invita
+:::titulo 05. Quien invita
+Compartir el código y seguir el avance de los referidos
+:::
 
 Para los usuarios existentes, diseñamos tres momentos: descubrir que pueden invitar, compartir su invitación y seguir el estado de sus referidos.
 
@@ -152,7 +162,9 @@ der 74.1 40.8 | Recompensa obtenida
 der 54.8 60.5 | Referido pendiente
 :::
 
-## 06. Validando la propuesta
+:::titulo 06. Validación
+El programa se entendía, pero costaba encontrar dónde compartir el código
+:::
 
 Antes de cerrar el diseño, hicimos pruebas de usabilidad para ver si el programa se entendía y si las tareas principales eran fáciles de hacer.
 
@@ -197,7 +209,9 @@ der 95.1 58.8 | Banner de la campaña
 pie | Mi cuenta después de los ajustes.
 :::
 
-## 07. La experiencia final
+:::titulo 07. Solución
+Los flujos para invitar a un amigo y para canjear un código con la cuenta ya creada
+:::
 
 ### Invitar a un amigo
 
@@ -211,7 +225,9 @@ pie | Mi cuenta después de los ajustes.
 
 ![Ingresar un código con la cuenta ya creada](/videos/proyectos/racional-referidos/codigo-cuenta-creada.mp4 "Experiencia completa")
 
-## 08. Lanzamiento y primeros resultados
+:::titulo 08. Resultados
+Casi 4 veces más cuentas invirtiendo en los primeros días del lanzamiento
+:::
 
 El programa se lanzó en diciembre de 2026. Aunque lleva pocos días, las primeras señales son claras. Las cuentas que hicieron su primer depósito con dinero propio gracias a referidos fueron casi 4 veces más que en el mismo período de los meses anteriores, quienes entraron con un código se multiplicaron por 2,4 y la cantidad de personas compartiendo su código se duplicó.
 

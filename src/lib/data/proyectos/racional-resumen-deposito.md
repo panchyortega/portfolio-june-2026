@@ -13,7 +13,9 @@
 
 ![Apertura: pantallas finales](placeholder)
 
-## Problema
+:::titulo 01. Problema
+Parte de la plata quedaba sin invertir y nadie sabía por qué
+:::
 
 Al depositar en un portafolio de Racional (una cartera de acciones transadas en Chile), algunas personas descubrían recién después de hacer el depósito que una parte importante de su plata quedaba sin invertirse y no entendían por qué.
 
@@ -27,7 +29,9 @@ flowchart LR
 
 ![Flujo original](placeholder)
 
-## Objetivo
+:::titulo 02. Objetivo
+Saber cuánto se invierte en cada acción antes de confirmar
+:::
 
 Queríamos que antes de confirmar el depósito, los usuarios supieran cuánto se invertiría en cada acción, y si parte de su plata iba a quedar sin invertir, que entendieran por qué.
 
@@ -41,7 +45,9 @@ flowchart LR
 
 ![Flujo con resumen](placeholder)
 
-## Research
+:::titulo 03. Research
+A los principiantes el desglose no les servía, pero los avanzados lo pedían
+:::
 
 En pruebas de usabilidad con 111 usuarios, vimos que el desglose por acción aportaba poco a principiantes, pero algunos usuarios avanzados necesitaban verlo. Por eso, dejamos la información básica del depósito a primera vista y el desglose a un clic.
 
@@ -82,7 +88,9 @@ Lo que no conocen hay que explicárselo
 
 La pantalla es un momento de verificación: la persona ya decidió cuánto depositar y solo quiere confirmar que todo está bien. Por eso lo que más buscó fue el costo y el destino de su plata. La comisión quedó en la primera capa porque para algunas personas ver CLP 0 es lo que las deja tranquilas. Saber en qué se invierte fue lo que más pesó al comparar pantallas, así que se priorizó mostrarlo, y las cuotas y el precio quedaron en el desglose para quien quiera calcular. El riesgo se dejó visible aunque a los avanzados les sobre, porque quien recién empieza no sabe que existe si queda escondido. "Reinversión de caja" pasó al desglose con un texto informativo, idea que propuso un usuario. La forma de pago, que según los datos saldría de la pantalla, se mantiene en algunos estados por requerimiento de producto. Además, quienes se sintieron menos seguros pidieron más detalle y no menos, por eso la información se ordenó en capas en vez de quitarse.
 
-## Solución
+:::titulo 04. Solución
+Un resumen a primera vista y el desglose a un clic
+:::
 
 A partir de esos resultados, diseñé e iteré el resumen y el desglose de compra, con revisiones del diseñador senior y del equipo de Producto. Llegamos a dos versiones del resumen, una detallada y otra simplificada.
 
@@ -98,7 +106,9 @@ A partir de esos resultados, diseñé e iteré el resumen y el desglose de compr
 
 ![Solución 4](placeholder)
 
-## Qué aprendimos
+:::titulo 05. Qué aprendimos
+Un experimento con tres variantes para medir el impacto
+:::
 
 Lanzamos un experimento con tres variantes (el flujo sin resumen, el resumen detallado y uno simplificado). Aún evaluamos si quienes veían un resumen completaban más depósitos y, a largo plazo, hacían menos consultas a soporte y volvían a depositar con mayor frecuencia.
 
