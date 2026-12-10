@@ -562,3 +562,37 @@ p + .flow { margin-top: var(--spacing-stack-md); }
   .annot-a.is-open .annot-pin { background: var(--text-primary); }
   .annot-a.is-open .annot-pin::before { animation: none; opacity: 0; }
 }
+
+/* ── SectionTitle: título de sección en dos partes (:::titulo en markdown) ──
+   La etiqueta corta es el h2 (va al índice) y el título largo es un párrafo
+   con estilo h2 (no va al índice). Doble clase para ganarle a los estilos de
+   h2/p de .prose sin !important. */
+.section-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  margin: var(--spacing-stack-2xl) 0 var(--spacing-stack-md);
+  scroll-margin-top: calc(var(--nav-height) + var(--spacing-stack-lg));
+}
+.section-title:first-child { margin-top: 0; }
+.section-title .section-title-label {
+  color: var(--text-accent);
+  margin: 0;
+}
+.section-title .section-title-text {
+  color: var(--text-primary);
+  margin: 0;
+}
+/* solo-indice: oculto a la vista, pero sigue para lectores de pantalla.
+   Patrón estándar de "visually hidden" (los 1px son parte del patrón, no un tamaño de diseño). */
+.section-title .section-title-label.is-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

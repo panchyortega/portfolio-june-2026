@@ -28,6 +28,11 @@ import imageSizes from 'virtual:image-sizes';
  *   pie | Pie de figura opcional
  *   :::
  *
+ *   :::titulo 01. Problema            (título de sección; ver tituloHtml)
+ *   Título largo y conversacional
+ *   :::
+ *   :::titulo solo-indice 01. Problema  (la etiqueta se oculta en el contenido, sigue en el índice)
+ *
  *   :::figura             (imagen, video o placeholder + texto libre debajo = pie de figura)
  *   ![alt](ruta)
  *   **Título** y cualquier markdown
@@ -37,6 +42,27 @@ import imageSizes from 'virtual:image-sizes';
  */
 marked.use({
   extensions: [
+    {
+      name: 'titulo',
+      level: 'block',
+      start(src) {
+        return src.match(/^:{3,}titulo/m)?.index;
+      },
+      tokenizer(src) {
+        const m = /^(:{3,})titulo(?:[ \t]+(solo-indice))?[ \t]+([^\n]+)\n([\s\S]*?)\n\1[ \t]*(?:\n|$)/.exec(src);
+        if (!m) return;
+        return {
+          type: 'titulo',
+          raw: m[0],
+          label: m[3].trim(),
+          showLabel: !m[2],
+          tokens: this.lexer.inlineTokens(m[4].trim())
+        };
+      },
+      renderer(token) {
+        return tituloHtml(token.label, this.parser.parseInline(token.tokens), token.showLabel);
+      }
+    },
     {
       name: 'anotada',
       level: 'block',
@@ -301,6 +327,23 @@ function figuraHtml(inner) {
   return withCaption(media, rest, true);
 }
 
+/**
+ * Título de sección en dos partes (mismo HTML que SectionTitle.svelte; estilos en blocks.css):
+ * - Etiqueta corta ("01. Problema"): es el <h2>, lleva el id y es lo único que
+ *   aparece en el índice. Con `solo-indice` se oculta a la vista (queda para
+ *   lectores de pantalla), pero el índice la sigue mostrando.
+ * - Título largo y conversacional: un párrafo con estilo h2, fuera del índice.
+ */
+export function tituloHtml(label, title, showLabel = true) {
+  const hidden = showLabel ? '' : ' is-hidden';
+  return (
+    `<div class="section-title" id="${slugify(label)}">` +
+      `<h2 class="section-title-label type-body-lg${hidden}">${escapeHtml(label)}</h2>` +
+      `<p class="section-title-text type-h2">${title}</p>` +
+    `</div>`
+  );
+}
+
 export function slugify(text) {
   return text
     .toLowerCase()
@@ -346,9 +389,12 @@ export function renderMarkdown(md, { base = '' } = {}) {
   currentBase = base;
 
   const tokens = marked.lexer(md);
+  // Los :::titulo entran al índice solo con su etiqueta corta (nivel h2)
   const toc = tokens
-    .filter((t) => t.type === 'heading' && (t.depth === 2 || t.depth === 3))
-    .map((t) => ({ text: t.text, id: slugify(t.text), depth: t.depth }));
+    .filter((t) => t.type === 'titulo' || (t.type === 'heading' && (t.depth === 2 || t.depth === 3)))
+    .map((t) => t.type === 'titulo'
+      ? { text: t.label, id: slugify(t.label), depth: 2 }
+      : { text: t.text, id: slugify(t.text), depth: t.depth });
 
   const renderer = new marked.Renderer();
   const originalParagraph = renderer.paragraph.bind(renderer);

@@ -15,6 +15,7 @@
   import VideoFrame from '$lib/components/VideoFrame.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import ListItem from '$lib/components/ListItem.svelte';
+  import SectionTitle from '$lib/components/SectionTitle.svelte';
   import { Search, ArrowRight, Headset } from '@lucide/svelte';
   import { base } from '$app/paths';
 
@@ -27,7 +28,7 @@
     .map((p) => p.split('/').pop().replace('.svelte', ''))
     .sort();
 
-  const documented = ['Icon', 'Tag', 'Button', 'Callout', 'ImagePlaceholder', 'ProjectCard', 'MetaCard', 'ExperienceItem', 'Columns', 'DataCard', 'ListItem', 'VideoFrame'];
+  const documented = ['Icon', 'Tag', 'Button', 'Callout', 'ImagePlaceholder', 'ProjectCard', 'MetaCard', 'ExperienceItem', 'Columns', 'DataCard', 'ListItem', 'VideoFrame', 'SectionTitle'];
   const inContext = ['Nav', 'PasswordGate', 'Footer', 'TableOfContents', 'ContentLayout', 'PageHeader', 'HeroPhotos', 'ProjectCardTicket', 'ProjectCardSobre', 'ProjectCardClip', 'ProjectCardText', 'ProjectCardPhoto'];
   const missing = allComponents.filter((c) => !documented.includes(c) && !inContext.includes(c));
 
@@ -256,6 +257,13 @@
         <ListItem icon={Headset} title="Soporte" description="Confirmación de solicitudes recurrentes." />
       </div></div>
       <p class="muted type-small">Tarjeta con el ícono a la izquierda y el texto al costado, igual en web y mobile. En el markdown: <code>:::item nombre-icono</code>.</p>
+    </div>
+    <div class="comp-block">
+      <p class="comp-name type-label">SectionTitle</p>
+      <div class="comp-demo full"><div>
+        <SectionTitle label="01. Problema" title="Los usuarios más activos no tenían cómo encontrar ni exportar sus movimientos" />
+      </div></div>
+      <p class="muted type-small">Título de sección en dos partes: la etiqueta corta (en acento) es el h2 y lo único que va al índice; el título largo, más conversacional, va debajo con estilo h2 pero sin entrar al índice. Con <code>showLabel=&#123;false&#125;</code> la etiqueta se oculta en el contenido y sigue en el índice. En el markdown: <code>:::titulo 01. Problema</code> (o <code>:::titulo solo-indice 01. Problema</code>), el título largo en la línea siguiente y <code>:::</code> para cerrar.</p>
     </div>
     <div class="comp-block">
       <p class="comp-name type-label">Columns</p>
