@@ -9,9 +9,7 @@
   - Para un video, igual que una imagen pero con un .mp4 en static/videos/proyectos/racional-resumen-deposito/.
 -->
 
-<!-- PENDIENTE · Apertura: mockup cuidado de las pantallas finales, o un video breve del resultado. Fuente: diseños finales. Por producir. -->
-
-![Apertura: pantallas finales](placeholder)
+![Resumen del depósito, su desglose y la explicación de por qué una acción no se compra](/videos/proyectos/racional-resumen-deposito/apertura-resumen.mp4)
 
 :::titulo 01. Problema
 Parte de la plata quedaba sin invertir y nadie sabía por qué
@@ -19,15 +17,7 @@ Parte de la plata quedaba sin invertir y nadie sabía por qué
 
 Al depositar en un portafolio de Racional (una cartera de acciones transadas en Chile), algunas personas descubrían recién después de hacer el depósito que una parte importante de su plata quedaba sin invertirse y no entendían por qué.
 
-```mermaid
-flowchart LR
-    A[Ingresar el monto] --> B[Confirmar el depósito]
-    B --> C[Descubrir el saldo sin invertir]
-```
-
-<!-- PENDIENTE · Flujo original: bajo cada paso, una nota breve de qué ocurre o qué duda aparece (en el esquema o como texto). Fuente: recorrido original confirmado por la diseñadora. -->
-
-![Flujo original](placeholder)
+![Flujo original: ingresar el monto, confirmar el depósito y descubrir el saldo sin invertir](/images/proyectos/racional-resumen-deposito/flujo-original.png)
 
 :::titulo 02. Objetivo
 Saber cuánto se invierte en cada acción antes de confirmar
@@ -35,15 +25,7 @@ Saber cuánto se invierte en cada acción antes de confirmar
 
 Queríamos que antes de confirmar el depósito, los usuarios supieran cuánto se invertiría en cada acción, y si parte de su plata iba a quedar sin invertir, que entendieran por qué.
 
-```mermaid
-flowchart LR
-    A[Ingresar el monto] --> B[Resumen]
-    B --> C[Confirmar el depósito]
-```
-
-<!-- PENDIENTE · Flujo con resumen: bajo "Resumen", explicar que la persona puede revisar qué se va a comprar y por qué podría quedar plata sin invertir. Fuente: flujo rediseñado. -->
-
-![Flujo con resumen](placeholder)
+![Flujo con resumen: ingresar el monto, revisar el resumen y confirmar el depósito](/images/proyectos/racional-resumen-deposito/flujo-con-resumen.png)
 
 :::titulo 03. Research
 A los principiantes el desglose no les servía, pero los avanzados lo pedían
@@ -55,13 +37,9 @@ En pruebas de usabilidad con 111 usuarios, vimos que el desglose por acción apo
 
 Se testearon 3 pantallas, cada una con sus datos por separado.
 
-<!-- PENDIENTE · Las 3 pantallas que se testearon. -->
+![Las tres propuestas de resumen que se testearon](/images/proyectos/racional-resumen-deposito/pantallas-testeadas.png "Propuestas A, B y C, de izquierda a derecha.")
 
-![Las 3 pantallas testeadas](placeholder)
-
-<!-- PENDIENTE · Pantallazo de la encuesta: una de las preguntas. -->
-
-![Pantallazo de una pregunta de la encuesta](placeholder)
+![Recorrido de la prueba en Useberry](/videos/proyectos/racional-resumen-deposito/prueba-useberry.mp4 "La tarea en el prototipo y algunas de las preguntas de la encuesta.")
 
 ::::columnas 2
 :::tarjeta
@@ -94,17 +72,22 @@ Información por capas: lo básico a primera vista y el detalle para quien lo bu
 
 A partir de esos resultados, diseñé e iteré el resumen y el desglose de compra, con revisiones del diseñador senior y del equipo de Producto. Llegamos a dos versiones del resumen, una detallada y otra simplificada.
 
-<!-- PENDIENTE · Flujo completo de la solución: video breve o secuencia de pantallas desde el ingreso del monto hasta la confirmación, mostrando el resumen y cómo se abre el desglose. Fuente: pantallas del flujo final. -->
+![Flujo completo: monto, resumen, desglose, confirmación y detalle del depósito](/videos/proyectos/racional-resumen-deposito/flujo-solucion.mp4)
 
-![Solución 1](placeholder)
+:::anotada /images/proyectos/racional-resumen-deposito/resumen-detallado-pantalla.png | Resumen detallado con anotaciones
+izq 3.5 42.6 | Monto estimado a comprar
+der 96.5 47.1 | Comisión a la vista
+izq 3.5 51.5 | Riesgo del Portafolio
+der 96.5 58.4 | Desglose a un clic
+izq 3.5 70.6 | Avance de la meta
+pie | **Resumen detallado**
+:::
 
-![Resumen detallado y resumen simplificado, lado a lado con el mismo monto](/images/proyectos/racional-resumen-deposito/resumen-detallado-vs-simplificado.png "Resumen detallado (izquierda) y simplificado (derecha)")
-
-<!-- PENDIENTE · Comparación de los resúmenes: una imagen por versión (detallada y simplificada), lado a lado y con el mismo monto, señalando las diferencias verificadas en las pantallas. Fuente: diseños de ambas variantes. -->
-
-![Solución 3](placeholder)
-
-![Solución 4](placeholder)
+:::anotada /images/proyectos/racional-resumen-deposito/resumen-simplificado-pantalla.png | Resumen simplificado con anotaciones
+izq 3.5 38.0 | Cuándo se envía la orden
+der 96.5 45.1 | Desglose a un clic
+pie | **Resumen simplificado**, con el mismo monto
+:::
 
 :::titulo 05. Qué aprendimos
 Un experimento con tres variantes para medir el impacto
@@ -116,4 +99,4 @@ Lanzamos un experimento con tres variantes (el flujo sin resumen, el resumen det
 
 ![Resultados del experimento](placeholder)
 
-<!-- PENDIENTE · Cierre visual: una sola imagen con mockups de las pantallas finales. Fuente: diseños finales. Por producir. -->
+![Pantallas finales: resumen, desglose, depósito creado y detalle del depósito](/images/proyectos/racional-resumen-deposito/pantallas-finales.png)
