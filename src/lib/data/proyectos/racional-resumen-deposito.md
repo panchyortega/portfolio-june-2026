@@ -89,7 +89,7 @@ Lo que no conocen hay que explicárselo
 La pantalla es un momento de verificación: la persona ya decidió cuánto depositar y solo quiere confirmar que todo está bien. Por eso lo que más buscó fue el costo y el destino de su plata. La comisión quedó en la primera capa porque para algunas personas ver CLP 0 es lo que las deja tranquilas. Saber en qué se invierte fue lo que más pesó al comparar pantallas, así que se priorizó mostrarlo, y las cuotas y el precio quedaron en el desglose para quien quiera calcular. El riesgo se dejó visible aunque a los avanzados les sobre, porque quien recién empieza no sabe que existe si queda escondido. "Reinversión de caja" pasó al desglose con un texto informativo, idea que propuso un usuario. La forma de pago, que según los datos saldría de la pantalla, se mantiene en algunos estados por requerimiento de producto. Además, quienes se sintieron menos seguros pidieron más detalle y no menos, por eso la información se ordenó en capas en vez de quitarse.
 
 :::titulo 04. Solución
-Un resumen a primera vista y el desglose a un clic
+Información por capas: lo básico a primera vista y el detalle para quien lo busca
 :::
 
 A partir de esos resultados, diseñé e iteré el resumen y el desglose de compra, con revisiones del diseñador senior y del equipo de Producto. Llegamos a dos versiones del resumen, una detallada y otra simplificada.
