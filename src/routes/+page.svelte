@@ -91,22 +91,23 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-section-lg); /* 128px en web */
+    gap: 80px; /* entre proyectos en web */
   }
   .projects-title--col {
     max-width: var(--col);
     margin-left: auto;
     margin-right: auto;
-    margin-bottom: var(--spacing-stack-2xl); /* 48px en web: más aire antes de la primera imagen */
+    margin-bottom: 80px; /* título → primer proyecto en web */
+    padding-top: 14px;    /* + ~118px de aire al final del hero = ~132px desde el último objeto */
   }
 
   @media (max-width: 700px) {
     .projects-col, .projects-title--col { max-width: none; }
-    .projects-col { gap: var(--spacing-section-md); } /* 80px en mobile */
+    .projects-col { gap: 64px; } /* entre proyectos en mobile */
     /* Mobile: el espacio del hero al título es el mayor; título → primer proyecto y entre proyectos, iguales */
     .projects-title--col {
-      margin-bottom: var(--spacing-section-md); /* 80px, igual que entre proyectos */
-      padding-top: var(--spacing-section-lg);   /* 128px desde el hero */
+      margin-bottom: 64px; /* título → primer proyecto, igual que entre proyectos */
+      padding-top: 42px;   /* + ~38px de aire al final del hero = ~80px desde el último objeto */
     }
   }
 
