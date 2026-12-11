@@ -147,11 +147,12 @@
 
   @media (max-width: 600px) {
     .row-body { padding: 16px 0 0; }
-    .row-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* En mobile los datos clave se ocultan para no alargar tanto cada proyecto */
+    .row-datos { display: none; }
     /* En mobile el título baja un nivel (h2 → h3) */
     .row-title { font-size: var(--font-size-h3); line-height: var(--lh-snug); }
-    /* En mobile la descripción y los datos van en tamaño regular (en desktop, large) */
-    .row-desc, .row-datos dt, .row-datos dd { font-size: var(--size-base); }
+    /* En mobile la descripción va en tamaño regular (en desktop, large) */
+    .row-desc { font-size: var(--size-base); }
   }
   @media (prefers-reduced-motion: reduce) {
     .row-media img, .row-media video { transition: none; }
