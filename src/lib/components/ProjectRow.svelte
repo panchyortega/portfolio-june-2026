@@ -21,12 +21,15 @@
     image = undefined,
     imageLabel = ''
   } = $props();
+
+  // La portada puede ser imagen o video (loop mudo, sin controles: es solo un thumbnail)
+  let isVideo = $derived(/\.(mp4|webm|mov|m4v)$/i.test(image ?? ''));
 </script>
 
 <a class="row" href="{base}{href}">
   <div class="row-body">
     <p class="row-title type-h2">
-      {title}{#if subtitle}<span class="row-sub">&nbsp;· {subtitle}</span>{/if}
+      {title}{#if subtitle}<span class="row-sub"><span class="row-dot">&nbsp;·</span> {subtitle}</span>{/if}
       <span class="row-arrow"><Icon icon={ArrowUpRight} size="md" /></span>
     </p>
     <p class="row-desc type-body-lg">{desc}</p>
@@ -41,8 +44,8 @@
       <dl class="row-datos" style="--cols:{datos.length}">
         {#each datos as d}
           <div>
-            <dt class="type-small">{d.label}</dt>
-            <dd>{d.value}</dd>
+            <dt class="type-body-lg">{d.label}</dt>
+            <dd class="type-body-lg">{d.value}</dd>
           </div>
         {/each}
       </dl>
@@ -50,7 +53,9 @@
   </div>
 
   <div class="row-media">
-    {#if image}
+    {#if image && isVideo}
+      <video src={image} autoplay muted loop playsinline preload="metadata" aria-label={title}></video>
+    {:else if image}
       <img src={image} alt={title} loading="lazy" />
     {:else}
       <ImagePlaceholder label={imageLabel} height="100%" />
@@ -83,10 +88,17 @@
     --icon-color: var(--icon-secondary);
     transition: transform var(--duration-fast) var(--ease-default);
   }
-  .row:hover .row-title { color: var(--text-accent); }
-  .row:hover .row-arrow {
-    --icon-color: var(--icon-accent);
-    transform: translate(2px, -2px);
+  /* Hover solo con mouse: en táctil el estado quedaba pegado después de un toque */
+  @media (hover: hover) {
+    .row:hover .row-title { color: var(--text-accent); }
+    .row:hover .row-arrow {
+      --icon-color: var(--icon-accent);
+      transform: translate(2px, -2px);
+    }
+    .row:hover .row-media { border-color: var(--border-accent); }
+    /* Zoom suave del contenido dentro del marco */
+    .row:hover .row-media img,
+    .row:hover .row-media video { transform: scale(1.04); }
   }
 
   .row-desc { color: var(--text-secondary); }
@@ -104,12 +116,10 @@
     gap: 16px;
     margin: 24px 0 0;
   }
-  .row-datos dt { color: var(--text-secondary); margin-bottom: 4px; }
+  .row-datos dt { color: var(--text-secondary); margin-bottom: 2px; }
   .row-datos dd {
     margin: 0;
-    font-size: var(--size-base);
     font-weight: var(--weight-medium);
-    line-height: var(--lh-snug, 1.3);
   }
 
   .row-media {
@@ -118,21 +128,28 @@
     border: 1px solid var(--border-neutral-primary);
     border-radius: 20px;
     overflow: hidden;
-    transition: border-color var(--duration-normal) var(--ease-default), transform var(--duration-normal) var(--ease-default);
+    transition: border-color var(--duration-normal) var(--ease-default);
   }
-  .row:hover .row-media {
-    border-color: var(--border-accent);
-    transform: translateY(-2px);
-  }
-  .row-media img {
+  .row-media img,
+  .row-media video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    pointer-events: none; /* el clic lo recibe el link de la fila */
+    transition: transform var(--duration-slow) var(--ease-default);
   }
 
   @media (max-width: 600px) {
     .row-body { padding: 0 0 18px; }
     .row-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .row-sub { display: block; }
+    /* En mobile la descripción y los datos van en tamaño regular (en desktop, large) */
+    .row-desc, .row-datos dt, .row-datos dd { font-size: var(--size-base); }
+    .row-dot { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row-media img, .row-media video { transition: none; }
+    .row:hover .row-media img, .row:hover .row-media video { transform: none; }
   }
 </style>
