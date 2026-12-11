@@ -12,6 +12,9 @@
   import { onMount } from 'svelte';
   import { toggleTheme } from '$lib/stores/theme.js';
 
+  // textWidth: ancho del bloque de texto central (ej. para calzar con la columna de proyectos)
+  let { textWidth = undefined } = $props();
+
   let stage;
   let ink;
 
@@ -144,7 +147,7 @@
 </script>
 
 <section class="desk" bind:this={stage} aria-label="Escritorio interactivo">
-  <div class="hello">
+  <div class="hello" class:hello-wide={textWidth} style={textWidth ? `--hello-w:${textWidth}` : undefined}>
     <h1>Panchi Ortega</h1>
     <p class="role">Product Designer<span>en Racional, Santiago</span></p>
     <p class="bio">Diseño productos que se entienden a la primera. Parto investigando antes de dibujar, ordeno lo complejo hasta que se vuelve simple y uso IA donde de verdad ahorra pasos.</p>
@@ -192,6 +195,9 @@
 .hello h1{margin:0;font:italic 400 clamp(52px,8vw,92px)/1 var(--font-display);letter-spacing:-.01em}
 .role{margin:14px 0 0;font-size:15px;font-weight:600}
 .role span{display:block;font-weight:400;font-size:13px;color:var(--text-secondary);font-style:italic}
+.hello-wide{width:min(var(--hello-w),50%)}
+@media (max-width:700px){.hello-wide{width:86%}}
+.hello-wide .bio{max-width:none;text-wrap:pretty}
 .bio{margin:16px auto 0;max-width:46ch;font-size:16px;color:var(--text-secondary);text-wrap:balance}
 .ink{position:absolute;inset:0;z-index:2;width:100%;height:100%;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M15 17L27 4l2 2-13 11z' fill='%23c2563b' stroke='%23fff'/%3E%3Cpath d='M12 15l5 5-2 2-5-5z' fill='%23c9c9d1' stroke='%23fff'/%3E%3Cpath d='M10 17l5 5c-2 4-6 6-12 7 1-6 3-10 7-12z' fill='%236b4a3a' stroke='%23fff'/%3E%3C/svg%3E") 3 29,crosshair}
 .obj{position:absolute;left:0;top:0;z-index:5;cursor:grab;touch-action:none;transform-origin:50% 50%}

@@ -14,6 +14,14 @@ import racionalReferidos from './proyectos/racional-referidos.md?raw';
 export const projects = [
   {
     slug: 'racional-referidos',
+    // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
+    // subtítulo, chips y datos clave. Sin resumen, la fila usa desc.
+    ficha: {
+      resumen: 'Quien llegaba invitado a Racional recibía plata para invertir, pero no sabía en qué. Lideré el rediseño para que el premio fuera una acción al azar que se revela con una animación, y las cuentas que hacen su primera inversión gracias a un referido se multiplicaron por 4.',
+      subtitle: 'App mobile',
+      chips: ['Fintech', 'Growth', 'Mobile', 'Motion'],
+      datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Etapa', value: 'Lanzado · dic 2026' }, { label: 'Primeras inversiones', value: '×4' }, { label: 'Registros con código', value: '×2,4' }]
+    },
     label: 'Racional: Referidos',
     title: 'Programa de referidos',
     desc: 'Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo y no como un trámite.',
@@ -34,6 +42,14 @@ export const projects = [
   },
   {
     slug: 'racional-movimientos',
+    // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
+    // subtítulo, chips y datos clave. Sin resumen, la fila usa desc.
+    ficha: {
+      resumen: 'Los usuarios más activos copiaban sus movimientos a mano y recorrían todo el historial para encontrar una operación. Detecté la necesidad en una entrevista, prototipé con IA y diseñé filtros por fecha y producto con exportación a CSV, sin tocar los flujos existentes.',
+      subtitle: 'App mobile',
+      chips: ['Fintech', 'Mobile', 'Funcionalidad'],
+      datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Equipo', value: 'Diseño y Desarrollo' }, { label: 'Plataforma', value: 'Mobile' }, { label: 'Etapa', value: 'En implementación' }]
+    },
     label: 'Racional: Movimientos',
     title: 'Filtros y exportación de movimientos',
     desc: 'Una mejora al historial de movimientos de Racional que permite encontrar transacciones específicas y exportarlas para facilitar la gestión de las inversiones.',
@@ -54,6 +70,14 @@ export const projects = [
   },
   {
     slug: 'racional-resumen-deposito',
+    // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
+    // subtítulo, chips y datos clave. Sin resumen, la fila usa desc.
+    ficha: {
+      resumen: 'Al depositar en un portafolio, parte de la plata quedaba sin invertir y la gente se enteraba después. Diseñé un resumen previo a confirmar, validado con 111 usuarios, que hoy se mide en un experimento con tres variantes.',
+      subtitle: 'Flujo de depósito',
+      chips: ['Fintech', 'Inversión', 'UX writing'],
+      datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Producto', value: 'Portafolios' }, { label: 'Pruebas', value: '111 usuarios' }, { label: 'Etapa', value: 'Experimento en curso' }]
+    },
     label: 'Racional: Resumen pre-inversión',
     title: 'Resumen pre-confirmación de depósito',
     desc: 'Pantalla que se muestra antes de confirmar un depósito en Portafolios de Racional: la persona ve cómo se repartirá su plata y por qué una parte podría quedar sin invertir.',
@@ -72,6 +96,13 @@ export const projects = [
   },
   {
     slug: 'ucap',
+    // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
+    // subtítulo, chips y datos clave. Sin resumen, la fila usa desc.
+    ficha: {
+      subtitle: 'Plataforma web B2B',
+      chips: ['Edtech', 'B2B', 'IA', 'Dashboards'],
+      datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Empresa', value: 'Ulern' }, { label: 'Industria', value: 'Edtech' }, { label: 'Año', value: '2025' }]
+    },
     label: 'Ucap: Dashboard',
     title: 'Ucap: Dashboard',
     desc: 'Diseño end-to-end de una plataforma B2B de aprendizaje corporativo con IA. Dashboards complejos, visualización de datos y colaboración interdisciplinar.',
@@ -88,6 +119,13 @@ export const projects = [
   },
   {
     slug: 'ulern',
+    // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
+    // subtítulo, chips y datos clave. Sin resumen, la fila usa desc.
+    ficha: {
+      subtitle: 'Pantalla de cierre',
+      chips: ['Edtech', 'Animación', 'Datos'],
+      datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Empresa', value: 'Ulern' }, { label: 'Industria', value: 'Edtech' }, { label: 'Año', value: '2025' }]
+    },
     label: 'Ulern: Study Session',
     title: 'Ulern: Study Session End Screen',
     desc: 'Diseño de la pantalla de cierre de sesión de estudio para Ulern. UX, animaciones con datos y fundamentos pedagógicos.',
@@ -104,6 +142,15 @@ export const projects = [
   },
   {
     slug: 'aurora',
+    image: '/images/proyectos/aurora/dashboard.png',
+    // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
+    // subtítulo, chips y datos clave. Sin resumen, la fila usa desc.
+    ficha: {
+      resumen: 'Wiki Casiopea, la wiki académica más grande de Chile, exigía conocimiento técnico para editarla. Lideré el diseño de una interfaz más simple y su sistema de diseño, desde la investigación hasta la implementación en código.',
+      subtitle: 'Sistema de diseño',
+      chips: ['Design System', 'Front-end', 'Research'],
+      datos: [{ label: 'Mi rol', value: 'Lead Designer' }, { label: 'Contexto', value: 'Tesis PUCV' }, { label: 'Research', value: '60 encuestas · 12 entrevistas' }, { label: 'Estado', value: 'Entregado' }]
+    },
     label: 'Aurora Design System',
     title: 'Aurora Design System',
     desc: 'Sistema de diseño completo para una plataforma académica: investigación, diseño en Figma e implementación en código.',
@@ -173,6 +220,13 @@ Este proyecto me permitió entender en profundidad el puente entre diseño y des
   },
   {
     slug: 'glukko',
+    // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
+    // subtítulo, chips y datos clave. Sin resumen, la fila usa desc.
+    ficha: {
+      subtitle: 'App mobile',
+      chips: ['Salud', 'Research', 'Usabilidad'],
+      datos: [{ label: 'Mi rol', value: 'UX Designer' }, { label: 'Contexto', value: 'Académico' }, { label: 'Año', value: '2024' }]
+    },
     label: 'Glukko App',
     title: 'Glukko App',
     desc: 'Aplicación de soporte para personas con diabetes. Research, prototipado y testing de usabilidad.',
@@ -188,6 +242,13 @@ Este proyecto me permitió entender en profundidad el puente entre diseño y des
   },
   {
     slug: 'otros',
+    // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
+    // subtítulo, chips y datos clave. Sin resumen, la fila usa desc.
+    ficha: {
+      subtitle: 'Trabajos varios',
+      chips: ['Gráfico', 'Editorial', 'Email'],
+      datos: [{ label: 'Mi rol', value: 'Diseñadora' }, { label: 'Contexto', value: 'Freelance' }, { label: 'Período', value: '2023–2025' }]
+    },
     label: 'Otros proyectos',
     title: 'Otros proyectos',
     desc: 'Piezas gráficas, email marketing, presentaciones, diseño editorial y más.',
