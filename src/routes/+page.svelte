@@ -96,11 +96,13 @@
     max-width: var(--col);
     margin-left: auto;
     margin-right: auto;
+    margin-bottom: var(--spacing-stack-2xl); /* 48px en web: más aire antes de la primera imagen */
   }
 
   @media (max-width: 700px) {
     .projects-col, .projects-title--col { max-width: none; }
     .projects-col { gap: var(--spacing-section-md); } /* 80px en mobile */
+    .projects-title--col { margin-bottom: var(--spacing-stack-lg); }
   }
 
   @media (max-width: 900px) {
