@@ -144,6 +144,8 @@
     .row-body { padding: 0 0 18px; }
     .row-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .row-sub { display: block; }
+    /* En mobile el título baja un nivel (h2 → h3) */
+    .row-title { font-size: var(--font-size-h3); line-height: var(--lh-snug); }
     /* En mobile la descripción y los datos van en tamaño regular (en desktop, large) */
     .row-desc, .row-datos dt, .row-datos dd { font-size: var(--size-base); }
     .row-dot { display: none; }
