@@ -29,7 +29,7 @@
       {title}{#if subtitle}<span class="row-sub">&nbsp;· {subtitle}</span>{/if}
       <span class="row-arrow"><Icon icon={ArrowUpRight} size="md" /></span>
     </p>
-    <p class="row-desc type-body">{desc}</p>
+    <p class="row-desc type-body-lg">{desc}</p>
 
     {#if chips.length}
       <div class="row-chips">
@@ -103,8 +103,6 @@
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: 16px;
     margin: 24px 0 0;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-neutral-primary);
   }
   .row-datos dt { color: var(--text-secondary); margin-bottom: 4px; }
   .row-datos dd {
