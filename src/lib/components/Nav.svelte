@@ -3,10 +3,11 @@
   import { page } from '$app/stores';
   import { theme, toggleTheme } from '$lib/stores/theme.js';
   import { projects } from '$lib/data/projects.js';
+  import { heroVersion, HERO_VERSIONS } from '$lib/stores/heroVersion.js';
   import { ChevronDown, House, LayoutGrid, User, Palette, Sun, Moon } from '@lucide/svelte';
   import Icon from './Icon.svelte';
 
-  let openDropdown = $state(null); // 'proyectos' | 'mas' | null
+  let openDropdown = $state(null); // 'inicio' | 'proyectos' | null
 
   // Ruta actual sin el base path, para comparar estados activos
   let path = $derived($page.url.pathname.replace(base, '') || '/');
@@ -14,6 +15,11 @@
 
   function toggle(name) {
     openDropdown = openDropdown === name ? null : name;
+  }
+
+  function pickHero(id) {
+    heroVersion.set(id);
+    closeAll();
   }
 
   function closeAll() {
@@ -35,6 +41,26 @@
   <a href="{base}/" class="nav-logo type-body">Fran Ortega</a>
 
   <div class="nav-left">
+    <div class="nav-dropdown-wrap">
+      <button
+        class="nav-btn"
+        class:active={path === '/'}
+        aria-expanded={openDropdown === 'inicio'}
+        onclick={() => toggle('inicio')}
+      >
+        Inicio <Icon icon={ChevronDown} size="sm" class="chevron" />
+      </button>
+      <div class="nav-dropdown" class:open={openDropdown === 'inicio'}>
+        {#each HERO_VERSIONS as v}
+          <a
+            href="{base}/"
+            class:selected={$heroVersion === v.id}
+            onclick={() => pickHero(v.id)}
+          >{v.label} <span class="dd-note">{v.note}</span></a>
+        {/each}
+      </div>
+    </div>
+
     <div class="nav-dropdown-wrap">
       <button
         class="nav-btn"
@@ -67,10 +93,26 @@
 
 <!-- ── Nav mobile ── -->
 <nav class="mobile-nav">
-  <a href="{base}/" class="mobile-nav-item" class:active={path === '/'}>
-    <Icon icon={House} size="md" />
-    <span>Inicio</span>
-  </a>
+  <div class="nav-dropdown-wrap mobile-wrap">
+    <button
+      class="mobile-nav-item"
+      class:active={path === '/'}
+      aria-expanded={openDropdown === 'inicio'}
+      onclick={() => toggle('inicio')}
+    >
+      <Icon icon={House} size="md" />
+      <span>Inicio</span>
+    </button>
+    <div class="nav-dropdown nav-dropdown--up mobile-dd mobile-dd--start" class:open={openDropdown === 'inicio'}>
+      {#each HERO_VERSIONS as v}
+        <a
+          href="{base}/"
+          class:selected={$heroVersion === v.id}
+          onclick={() => pickHero(v.id)}
+        >{v.label} <span class="dd-note">{v.note}</span></a>
+      {/each}
+    </div>
+  </div>
 
   <div class="nav-dropdown-wrap mobile-wrap">
     <button
@@ -248,6 +290,13 @@
     background: var(--bg-accent-subtle);
   }
 
+  .dd-note {
+    margin-left: auto;
+    font-size: var(--size-xs);
+    color: var(--text-disabled);
+  }
+  .nav-dropdown a.selected .dd-note { color: var(--text-accent); }
+
   /* ── Nav mobile ── */
   .mobile-nav {
     display: none;
@@ -306,6 +355,9 @@
     min-width: 180px;
   }
   .mobile-dd.open { transform: translateX(-50%) translateY(0); }
+  /* Inicio es el primer ítem: el menú se alinea a la izquierda para no salirse de la pantalla */
+  .mobile-dd--start { left: 0; transform: translateY(4px); }
+  .mobile-dd--start.open { transform: translateY(0); }
 
   /* ── Responsive ── */
   @media (max-width: 900px) {

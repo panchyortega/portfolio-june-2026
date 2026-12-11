@@ -4,6 +4,8 @@
   import { readingTime } from '$lib/markdown.js';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import HeroDesk from '$lib/components/HeroDesk.svelte';
+  import HeroClasico from '$lib/components/HeroClasico.svelte';
+  import { heroVersion } from '$lib/stores/heroVersion.js';
 </script>
 
 <svelte:head>
@@ -11,7 +13,11 @@
   <meta name="description" content="Portfolio de Fran Ortega, Product Designer en Santiago, Chile." />
 </svelte:head>
 
-<HeroDesk />
+{#if $heroVersion === 'clasico'}
+  <HeroClasico />
+{:else}
+  <HeroDesk />
+{/if}
 
 <main>
   <section class="projects">
