@@ -1,6 +1,8 @@
 <script>
-  // Ancho compartido de la propuesta 'columna': el texto del hero y la columna de proyectos miden lo mismo
+  // Propuesta 'columna': ancho del texto del hero y de la columna de proyectos.
+  // El texto del hero no puede pasar de ~640px sin chocar con los objetos del escritorio.
   const COL = '640px';
+  const COL_PROYECTOS = '880px';
   import { base } from '$app/paths';
   import { projects } from '$lib/data/projects.js';
   import { readingTime } from '$lib/markdown.js';
@@ -26,9 +28,9 @@
 
 <main>
   <section class="projects">
-    <h2 class="projects-title type-h1" class:projects-title--col={$heroVersion === 'columna'} style={$heroVersion === 'columna' ? `--col:${COL}` : undefined}>Proyectos</h2>
+    <h2 class="projects-title type-h1" class:projects-title--col={$heroVersion === 'columna'} style={$heroVersion === 'columna' ? `--col:${COL_PROYECTOS}` : undefined}>Proyectos</h2>
     {#if $heroVersion === 'columna'}
-      <div class="projects-col" style="--col:{COL}">
+      <div class="projects-col" style="--col:{COL_PROYECTOS}">
         {#each projects as p}
           <ProjectRow
             href="/proyectos/{p.slug}"
@@ -84,16 +86,15 @@
   }
 
   /* Propuesta 'columna' */
-  /* Mismo cálculo que el texto del hero: hasta --col o la mitad de la pantalla; en mobile, todo el ancho */
   .projects-col {
-    max-width: min(var(--col), 50vw);
+    max-width: var(--col);
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 72px;
   }
   .projects-title--col {
-    max-width: min(var(--col), 50vw);
+    max-width: var(--col);
     margin-left: auto;
     margin-right: auto;
   }

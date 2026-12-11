@@ -59,25 +59,18 @@
 </a>
 
 <style>
+  /* Sin card: el texto va suelto y solo la imagen lleva marco */
   .row {
     display: block;
     text-decoration: none;
     color: var(--text-primary);
-    background: var(--bg-neutral-primary);
-    border: 1px solid var(--border-neutral-primary);
-    border-radius: 20px;
-    overflow: hidden;
-    transition: border-color var(--duration-normal) var(--ease-default), transform var(--duration-normal) var(--ease-default);
-  }
-  .row:hover {
-    border-color: var(--border-accent);
-    transform: translateY(-2px);
   }
 
-  .row-body { padding: 28px 28px 24px; }
+  .row-body { padding: 0 0 24px; }
 
   .row-title {
     color: var(--text-primary);
+    transition: color var(--duration-fast) var(--ease-default);
     margin-bottom: 12px;
     padding-right: 32px;
     position: relative;
@@ -90,6 +83,7 @@
     --icon-color: var(--icon-secondary);
     transition: transform var(--duration-fast) var(--ease-default);
   }
+  .row:hover .row-title { color: var(--text-accent); }
   .row:hover .row-arrow {
     --icon-color: var(--icon-accent);
     transform: translate(2px, -2px);
@@ -123,7 +117,14 @@
   .row-media {
     aspect-ratio: 16 / 10;
     background: var(--bg-neutral-secondary);
-    border-top: 1px solid var(--border-neutral-primary);
+    border: 1px solid var(--border-neutral-primary);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: border-color var(--duration-normal) var(--ease-default), transform var(--duration-normal) var(--ease-default);
+  }
+  .row:hover .row-media {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
   }
   .row-media img {
     width: 100%;
@@ -133,7 +134,7 @@
   }
 
   @media (max-width: 600px) {
-    .row-body { padding: 20px 20px 18px; }
+    .row-body { padding: 0 0 18px; }
     .row-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
