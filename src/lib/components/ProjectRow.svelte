@@ -6,7 +6,7 @@
 -->
 <script>
   import { base } from '$app/paths';
-  import { ArrowUpRight } from '@lucide/svelte';
+  import { ArrowUpRight, Clock } from '@lucide/svelte';
   import Icon from './Icon.svelte';
   import Tag from './Tag.svelte';
   import ImagePlaceholder from './ImagePlaceholder.svelte';
@@ -17,6 +17,7 @@
     desc = '',
     chips = [],
     datos = [],
+    readingTime = undefined,
     image = undefined,
     imageLabel = ''
   } = $props();
@@ -46,6 +47,12 @@
       <div class="row-chips">
         {#each chips as c}<Tag>{c}</Tag>{/each}
       </div>
+    {/if}
+
+    {#if readingTime}
+      <p class="row-reading type-small">
+        <Icon icon={Clock} size="sm" /> {readingTime}
+      </p>
     {/if}
 
     {#if datos.length}
@@ -113,6 +120,15 @@
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 16px;
+  }
+
+  .row-reading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    color: var(--text-secondary);
+    --icon-color: var(--icon-secondary);
   }
 
   .row-datos {
