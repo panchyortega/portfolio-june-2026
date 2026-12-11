@@ -1,6 +1,6 @@
 <!--
-  Proyecto en formato fila (home en columna): título · subtítulo, bajada,
-  chips, datos clave (rol, etapa, impacto…) e imagen grande abajo.
+  Proyecto en formato fila (home en columna): título, bajada,
+  chips, datos clave (rol, etapa, impacto…) con la imagen grande arriba.
   Toda la fila es un link al caso. El ancho lo define quien la usa.
   Excepción de tokens: el home puede usar valores propios (ver AGENTS.md).
 -->
@@ -14,7 +14,6 @@
   let {
     href = '#',
     title = '',
-    subtitle = '',
     desc = '',
     chips = [],
     datos = [],
@@ -27,9 +26,18 @@
 </script>
 
 <a class="row" href="{base}{href}">
+  <div class="row-media">
+    {#if image && isVideo}
+      <video src={image} autoplay muted loop playsinline preload="metadata" aria-label={title}></video>
+    {:else if image}
+      <img src={image} alt={title} loading="lazy" />
+    {:else}
+      <ImagePlaceholder label={imageLabel} height="100%" />
+    {/if}
+  </div>
   <div class="row-body">
     <p class="row-title type-h2">
-      {title}{#if subtitle}<span class="row-sub"><span class="row-dot">&nbsp;·</span> {subtitle}</span>{/if}
+      {title}
       <span class="row-arrow"><Icon icon={ArrowUpRight} size="md" /></span>
     </p>
     <p class="row-desc type-body-lg">{desc}</p>
@@ -52,15 +60,6 @@
     {/if}
   </div>
 
-  <div class="row-media">
-    {#if image && isVideo}
-      <video src={image} autoplay muted loop playsinline preload="metadata" aria-label={title}></video>
-    {:else if image}
-      <img src={image} alt={title} loading="lazy" />
-    {:else}
-      <ImagePlaceholder label={imageLabel} height="100%" />
-    {/if}
-  </div>
 </a>
 
 <style>
@@ -69,9 +68,16 @@
     display: block;
     text-decoration: none;
     color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent; /* sin el resaltado azul al tocar en mobile */
+  }
+  .row:focus:not(:focus-visible) { outline: none; }
+  .row:focus-visible {
+    outline: var(--border-width-lg) solid var(--border-accent);
+    outline-offset: 8px;
+    border-radius: 20px;
   }
 
-  .row-body { padding: 0 0 24px; }
+  .row-body { padding: 24px 0 0; }
 
   .row-title {
     color: var(--text-primary);
@@ -80,7 +86,6 @@
     padding-right: 32px;
     position: relative;
   }
-  .row-sub { color: var(--text-secondary); }
   .row-arrow {
     position: absolute;
     top: 4px;
@@ -141,14 +146,12 @@
   }
 
   @media (max-width: 600px) {
-    .row-body { padding: 0 0 18px; }
+    .row-body { padding: 16px 0 0; }
     .row-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .row-sub { display: block; }
     /* En mobile el título baja un nivel (h2 → h3) */
     .row-title { font-size: var(--font-size-h3); line-height: var(--lh-snug); }
     /* En mobile la descripción y los datos van en tamaño regular (en desktop, large) */
     .row-desc, .row-datos dt, .row-datos dd { font-size: var(--size-base); }
-    .row-dot { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .row-media img, .row-media video { transition: none; }

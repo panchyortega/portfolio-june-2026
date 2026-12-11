@@ -35,7 +35,6 @@
           <ProjectRow
             href="/proyectos/{p.slug}"
             title={p.title}
-            subtitle={p.ficha?.subtitle}
             desc={p.ficha?.resumen ?? p.desc}
             chips={p.ficha?.chips ?? []}
             datos={p.ficha?.datos ?? []}
