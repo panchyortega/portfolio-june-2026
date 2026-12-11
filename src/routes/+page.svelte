@@ -66,7 +66,7 @@
   main {
     max-width: var(--site-max);
     margin: 0 auto;
-    padding: 0 var(--space-32);
+    padding: 0 var(--spacing-gutter); /* 32px en web, 24px en mobile: igual que los casos */
   }
 
   /* Proyectos */

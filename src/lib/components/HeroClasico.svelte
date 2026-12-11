@@ -25,7 +25,7 @@
   .hero {
     max-width: var(--site-max);
     margin: 0 auto;
-    padding: var(--spacing-section-md) var(--space-32) var(--spacing-section-sm);
+    padding: var(--spacing-section-md) var(--spacing-gutter) var(--spacing-section-sm);
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     align-items: center;
