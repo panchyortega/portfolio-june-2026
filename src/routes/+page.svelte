@@ -102,7 +102,11 @@
   @media (max-width: 700px) {
     .projects-col, .projects-title--col { max-width: none; }
     .projects-col { gap: var(--spacing-section-md); } /* 80px en mobile */
-    .projects-title--col { margin-bottom: var(--spacing-stack-lg); }
+    /* Mobile: el espacio del hero al título es el mayor; título → primer proyecto y entre proyectos, iguales */
+    .projects-title--col {
+      margin-bottom: var(--spacing-section-md); /* 80px, igual que entre proyectos */
+      padding-top: var(--spacing-section-lg);   /* 128px desde el hero */
+    }
   }
 
   @media (max-width: 900px) {
