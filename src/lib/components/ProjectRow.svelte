@@ -89,7 +89,7 @@
     transition: transform var(--duration-fast) var(--ease-default);
   }
   /* Hover solo con mouse: en táctil el estado quedaba pegado después de un toque */
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .row:hover .row-title { color: var(--text-accent); }
     .row:hover .row-arrow {
       --icon-color: var(--icon-accent);
