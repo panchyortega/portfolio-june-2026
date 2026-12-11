@@ -90,7 +90,7 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 72px;
+    gap: var(--spacing-section-lg); /* 128px en web */
   }
   .projects-title--col {
     max-width: var(--col);
@@ -100,6 +100,7 @@
 
   @media (max-width: 700px) {
     .projects-col, .projects-title--col { max-width: none; }
+    .projects-col { gap: var(--spacing-section-md); } /* 80px en mobile */
   }
 
   @media (max-width: 900px) {
