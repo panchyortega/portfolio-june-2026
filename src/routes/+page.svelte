@@ -98,7 +98,7 @@
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 80px; /* título → primer proyecto en web */
-    padding-top: 14px;    /* + ~118px de aire al final del hero = ~132px desde el último objeto */
+    padding-top: 62px;    /* + ~70px de aire al final del hero = ~132px desde el último objeto */
   }
 
   @media (max-width: 700px) {
@@ -107,7 +107,7 @@
     /* Mobile: el espacio del hero al título es el mayor; título → primer proyecto y entre proyectos, iguales */
     .projects-title--col {
       margin-bottom: 64px; /* título → primer proyecto, igual que entre proyectos */
-      padding-top: 42px;   /* + ~38px de aire al final del hero = ~80px desde el último objeto */
+      padding-top: 29px;   /* + ~51px de aire al final del hero = ~80px desde el último objeto */
     }
   }
 
