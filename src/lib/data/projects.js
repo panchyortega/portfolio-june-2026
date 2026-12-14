@@ -83,7 +83,7 @@ export const projects = [
     label: 'Racional: Resumen pre-inversión',
     title: 'Resumen pre-confirmación de depósito',
     desc: 'Pantalla que se muestra antes de confirmar un depósito en Portafolios de Racional: la persona ve cómo se repartirá su plata y por qué una parte podría quedar sin invertir.',
-    image: '/videos/proyectos/racional-resumen-deposito/portada-v5.mp4',
+    image: '/videos/proyectos/racional-resumen-deposito/portada-v6.mp4',
     imageLabel: 'imagen — Racional: resumen pre-confirmación',
     tags: [{ label: 'Racional', variant: 'primary' }, { label: '2026' }],
     meta: [
