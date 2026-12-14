@@ -16,7 +16,7 @@
   // stickers de destello, en diagonal: foto + destello arriba a la izquierda, estrella + cursor abajo a la derecha. Los proyectos van igual que en 'columna'.
   const MIN_OBJS = ['photo', 'pxcur', 'n2', 'n9'];
   const MIN_LAYOUT = {
-    web: { photo: [0.2, 0.22, -6], n9: [0.255, 0.12, 12], n2: [0.8, 0.66, 10], pxcur: [0.73, 0.79, -14] },
+    web: { photo: [0.18, 0.2, -6, 1.35], n9: [0.258, 0.075, 12], n2: [0.8, 0.66, 10], pxcur: [0.73, 0.79, -14] },
     mobile: { photo: [0.3, 0.13, -6], n9: [0.44, 0.065, 12], n2: [0.8, 0.78, 10], pxcur: [0.66, 0.85, -14] }
   };
   const MIN_H = 'clamp(620px, calc(100svh - var(--nav-height)), 700px)';

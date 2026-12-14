@@ -22,7 +22,7 @@
   let stage;
   let ink;
 
-  // [x, y, giro] — x/y como fracción del ancho/alto del hero
+  // [x, y, giro, escala opcional] — x/y como fracción del ancho/alto del hero; la escala multiplica el tamaño del objeto (1 por defecto)
   const LAYOUT = {
     web:{photo:[.12,.25,-5],n9:[.178,.155,14],pencil1:[.225,.37,-8],pencil2:[.258,.33,6],chat:[.17,.73,-3],n11:[.3,.85,6],pxcur:[.69,.86,-12],cd:[.83,.24,0],lamp:[.945,.31,4],hallo:[.875,.72,5],n2:[.825,.615,-10]},
     mobile:{pencil1:[.07,.15,-6],pencil2:[.14,.17,8],photo:[.33,.14,-6],n9:[.42,.065,14],chat:[.7,.2,4],n11:[.8,.085,-6],pxcur:[.52,.885,-12],lamp:[.08,.82,-4],cd:[.3,.845,0],hallo:[.77,.8,6],n2:[.68,.735,-10]}
@@ -39,7 +39,7 @@
       const o = st[id], e = els[id];
       e.style.left = o.fx * W + 'px';
       e.style.top = o.fy * H + 'px';
-      e.style.transform = `translate(-50%,-50%) rotate(${o.r}deg) scale(${S})`;
+      e.style.transform = `translate(-50%,-50%) rotate(${o.r}deg) scale(${S * o.k})`;
     };
     const placeAll = () => ids.forEach(place);
 
@@ -56,7 +56,7 @@
         st = {};
         ids.forEach((id) => {
           const v = (layout || LAYOUT)[mode][id] || [0.5, 0.5, 0];
-          st[id] = { fx: v[0], fy: v[1], r: v[2] };
+          st[id] = { fx: v[0], fy: v[1], r: v[2], k: v[3] ?? 1 };
         });
       }
       placeAll();
