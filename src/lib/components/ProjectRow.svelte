@@ -27,7 +27,7 @@
 </script>
 
 <a class="row" href="{base}{href}">
-  <div class="row-media">
+  <div class="row-media" class:row-media-natural={!!image}>
     {#if image && isVideo}
       <video src={image} autoplay muted loop playsinline preload="metadata" aria-label={title}></video>
     {:else if image}
@@ -143,6 +143,8 @@
     font-weight: var(--weight-medium);
   }
 
+  /* Sin portada (placeholder) se reserva un 16:10; con portada, el marco
+     toma la proporción real de la imagen o video (cualquier tamaño) */
   .row-media {
     aspect-ratio: 16 / 10;
     background: var(--bg-neutral-secondary);
@@ -160,6 +162,9 @@
     pointer-events: none; /* el clic lo recibe el link de la fila */
     transition: transform var(--duration-slow) var(--ease-default);
   }
+  .row-media-natural { aspect-ratio: auto; }
+  .row-media-natural img,
+  .row-media-natural video { height: auto; }
 
   @media (max-width: 600px) {
     .row-body { padding: 16px 0 0; }
