@@ -3,6 +3,8 @@
   Imágenes en static/images/proyectos/otros/.
 -->
 
+![Piezas gráficas de Ulern para Instagram en un celular y en una pantalla](/images/proyectos/otros/portada.png)
+
 :::titulo 01. Calculadora PAES
 Un producto inbound que hizo crecer un 47% los usuarios diarios de Ulern
 :::
@@ -16,9 +18,7 @@ A diferencia de otras calculadoras, es dinámica y personalizada: calcula autom�
 Usuarios activos diarios de la app de Ulern la semana del lanzamiento, respecto a la semana anterior.
 :::
 
-![Calculadora PAES: inicio, selección de carreras, búsqueda por palabras clave y filtro por universidad](/images/proyectos/otros/calculadora-paes-1.png)
-
-![Calculadora PAES: carreras seleccionadas, simulación de puntajes y resultados](/images/proyectos/otros/calculadora-paes-2.png "[Ir a la calculadora PAES](https://calculadorapaes.ulern.app/)")
+![Calculadora PAES: inicio, selección de carreras, palabras clave, filtro por universidad, carreras seleccionadas, simulación de puntajes y resultados](/images/proyectos/otros/calculadora-paes.png "[Ir a la calculadora PAES](https://calculadorapaes.ulern.app/)")
 
 :::titulo 02. Piezas gráficas
 Una misma identidad en redes, eventos, tiendas de apps y merch
@@ -44,7 +44,7 @@ Para Ulern diseñé piezas para redes sociales, campañas y eventos: banners, fl
 :::
 ::::
 
-![Ficha de Ulern en Play Store con las gráficas de la tienda](/images/proyectos/otros/graficas-tiendas.png)
+![Ficha de Ulern en Play Store con las gráficas de la tienda](/images/proyectos/otros/graficas-tiendas.png "**Gráficas para App Store y Play Store**")
 
 <!-- PENDIENTE: en el sitio antiguo había tres videos de animaciones en Figma para pitch decks (Google Drive). Si los descargas como MP4, súbelos a static/videos/proyectos/otros/ y agrégalos aquí. -->
 
