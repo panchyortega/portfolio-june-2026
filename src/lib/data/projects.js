@@ -147,7 +147,7 @@ export const projects = [
   },
   {
     slug: 'aurora',
-    image: '/images/proyectos/aurora/dashboard.png',
+    image: '/images/proyectos/aurora/portada.png',
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {

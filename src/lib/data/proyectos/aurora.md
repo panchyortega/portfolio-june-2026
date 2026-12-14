@@ -39,11 +39,17 @@ Creé un sistema con todos los componentes base y estilos, desde el que luego se
 
 ![Índice del sistema de diseño Aurora con fundamentos y componentes](/images/proyectos/aurora/indice-sistema.png)
 
-![Documentación de los componentes de pestañas y radio button](/images/proyectos/aurora/componentes-tabs-radio.png)
+![Documentación del componente de pestañas](/images/proyectos/aurora/componente-tabs.png)
+
+![Documentación del componente de tabla de contenidos](/images/proyectos/aurora/componente-tabla-de-contenidos.png)
 
 ![Documentación del componente de botones con todas sus variantes y estados](/images/proyectos/aurora/componente-botones.png)
 
-![Documentación de la tabla de contenidos y del infobox](/images/proyectos/aurora/componentes-tabla-contenidos.png)
+![Documentación del componente de radio button](/images/proyectos/aurora/componente-radio-button.png)
+
+![Documentación del componente de input](/images/proyectos/aurora/componente-input.png)
+
+![Documentación del componente de infobox](/images/proyectos/aurora/componente-infobox.png)
 
 ::::columnas 2
 :::figura
@@ -69,8 +75,6 @@ De una página densa a una lectura ordenada con navegación lateral
 ![Recorrido por la misma página con la nueva skin Aurora](/videos/proyectos/aurora/skin-nueva.mp4 "**Nueva skin Aurora**")
 
 ![Pantallas móviles de la nueva skin: página, menú y tabla de contenidos](/images/proyectos/aurora/pantallas-movil.png "**Pantallas móviles**")
-
-![Dashboard del sistema Aurora con componentes y visualización de datos](/images/proyectos/aurora/dashboard.png "Vista general del sistema Aurora aplicado a un dashboard")
 
 :::titulo 06. Código
 De componentes en Figma a plantillas en Mustache y LESS
