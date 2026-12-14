@@ -7,6 +7,7 @@ import { writable } from 'svelte/store';
 */
 export const HERO_VERSIONS = [
   { id: 'columna', label: 'Escritorio + columna', note: 'Actual' },
+  { id: 'minimo', label: 'Foto + stickers', note: 'Nueva' },
   { id: 'escritorio', label: 'Escritorio + grilla', note: 'Anterior' },
   { id: 'clasico', label: 'Texto + fotos', note: 'Antigua' }
 ];

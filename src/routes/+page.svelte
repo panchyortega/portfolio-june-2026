@@ -11,6 +11,16 @@
   import ProjectRow from '$lib/components/ProjectRow.svelte';
   import HeroClasico from '$lib/components/HeroClasico.svelte';
   import { heroVersion } from '$lib/stores/heroVersion.js';
+
+  // Propuesta 'minimo': el hero deja solo la foto, el cursor y los dos stickers de destello,
+  // agrupados al centro. Los proyectos van igual que en 'columna'.
+  const MIN_OBJS = ['photo', 'pxcur', 'n2', 'n9'];
+  const MIN_LAYOUT = {
+    web: { photo: [0.5, 0.51, -4], n9: [0.565, 0.33, 12], n2: [0.44, 0.67, -10], pxcur: [0.575, 0.73, -14] },
+    mobile: { photo: [0.5, 0.475, -4], n9: [0.66, 0.29, 12], n2: [0.36, 0.64, -10], pxcur: [0.69, 0.735, -14] }
+  };
+  const MIN_H = 'clamp(320px, 42vw, 440px)';
+  let enColumna = $derived($heroVersion === 'columna' || $heroVersion === 'minimo');
 </script>
 
 <svelte:head>
@@ -20,6 +30,8 @@
 
 {#if $heroVersion === 'clasico'}
   <HeroClasico />
+{:else if $heroVersion === 'minimo'}
+  <HeroDesk only={MIN_OBJS} layout={MIN_LAYOUT} showText={false} height={MIN_H} minScale={0.8} />
 {:else if $heroVersion === 'columna'}
   <HeroDesk textWidth={COL} />
 {:else}
@@ -28,8 +40,8 @@
 
 <main>
   <section class="projects">
-    <h2 class="projects-title type-h1" class:projects-title--col={$heroVersion === 'columna'} style={$heroVersion === 'columna' ? `--col:${COL_PROYECTOS}` : undefined}>Proyectos</h2>
-    {#if $heroVersion === 'columna'}
+    <h2 class="projects-title type-h1" class:projects-title--col={enColumna} style={enColumna ? `--col:${COL_PROYECTOS}` : undefined}>Proyectos</h2>
+    {#if enColumna}
       <div class="projects-col" style="--col:{COL_PROYECTOS}">
         {#each projects as p}
           <ProjectRow
