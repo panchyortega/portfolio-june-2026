@@ -10,6 +10,11 @@
 import racionalResumenDeposito from './proyectos/racional-resumen-deposito.md?raw';
 import racionalMovimientos from './proyectos/racional-movimientos.md?raw';
 import racionalReferidos from './proyectos/racional-referidos.md?raw';
+import ucapMd from './proyectos/ucap.md?raw';
+import ulernMd from './proyectos/ulern.md?raw';
+import auroraMd from './proyectos/aurora.md?raw';
+import glukkoMd from './proyectos/glukko.md?raw';
+import otrosMd from './proyectos/otros.md?raw';
 
 export const projects = [
   {
@@ -94,9 +99,11 @@ export const projects = [
   },
   {
     slug: 'ucap',
+    image: '/images/proyectos/ucap/portada.png',
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
+      resumen: 'RRHH invertía en capacitaciones sin saber si estaban funcionando. Diseñé de punta a punta el dashboard de Ucap, que convierte la participación y los resultados de microprácticas en señales claras para decidir.',
       chips: ['Edtech', 'B2B', 'IA', 'Dashboards'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Empresa', value: 'Ulern' }, { label: 'Industria', value: 'Edtech' }, { label: 'Año', value: '2025' }]
     },
@@ -110,20 +117,22 @@ export const projects = [
       { label: 'Año', value: '2025' },
       { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
       { label: 'Mi rol', value: 'Product Designer' },
-      { label: 'Herramientas', value: 'Figma · Notion' }
+      { label: 'Herramientas', value: 'Figma · Notion · PrimeVue · Tailwind' }
     ],
-    content: `## Contexto\n\nContenido en preparación. Este caso de estudio se completará pronto.\n\n## El problema\n\nPróximamente.`
+    content: ucapMd
   },
   {
     slug: 'ulern',
+    image: '/images/proyectos/ulern/portada.png',
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
+      resumen: 'Las sesiones de estudio terminaban sin sensación de logro ni una ruta para seguir. Diseñé un cierre con resultados claros, continuidad personalizada según el desempeño y exportación en tres formatos.',
       chips: ['Edtech', 'Animación', 'Datos'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Empresa', value: 'Ulern' }, { label: 'Industria', value: 'Edtech' }, { label: 'Año', value: '2025' }]
     },
-    label: 'Ulern: Study Session',
-    title: 'Ulern: Study Session End Screen',
+    label: 'Ulern: Cierre de sesión',
+    title: 'Ulern: Cierre de sesión de estudio',
     desc: 'Diseño de la pantalla de cierre de sesión de estudio para Ulern. UX, animaciones con datos y fundamentos pedagógicos.',
     imageLabel: 'imagen — Ulern',
     tags: [{ label: 'Ulern', variant: 'primary' }, { label: '2025' }],
@@ -132,9 +141,9 @@ export const projects = [
       { label: 'Año', value: '2025' },
       { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
       { label: 'Mi rol', value: 'Product Designer' },
-      { label: 'Herramientas', value: 'Figma' }
+      { label: 'Herramientas', value: 'Figma · Notion · Whimsical' }
     ],
-    content: `## Contexto\n\nContenido en preparación. Este caso de estudio se completará pronto.\n\n## El problema\n\nPróximamente.`
+    content: ulernMd
   },
   {
     slug: 'aurora',
@@ -159,65 +168,15 @@ export const projects = [
       { label: 'Estado', tags: [{ label: 'Entregado', variant: 'primary' }] },
       { label: 'Herramientas', value: 'Figma · GitHub · VS Code' }
     ],
-    content: `## Contexto
-
-Este proyecto corresponde a mi tesis de pregrado, desarrollada entre marzo y diciembre de 2024. Junto a dos compañeros y con la guía de nuestra profesora, trabajamos en el rediseño de la plataforma Wiki Casiopea.
-
-Mi foco personal fue crear una nueva skin visual que modernizara la apariencia de la plataforma y mejorara significativamente la experiencia de usuario. Durante el primer semestre realizamos investigación con usuarios y propusimos una dirección de diseño inicial. Desde ahí, tomé la responsabilidad de diseñar un sistema de diseño completo en Figma, para luego implementarlo en código.
-
-## El problema
-
-Wiki Casiopea es la wiki académica más grande de Chile. Estudiantes y profesores de la Escuela de Arquitectura y Diseño de la PUCV la usan para documentar cursos, proyectos y eventos. Sin embargo, la investigación reveló que la interfaz compleja y poco intuitiva era la principal barrera para su uso efectivo.
-
-### Hallazgos de investigación
-
-Realizamos encuestas con 60 participantes y entrevistas con 12 usuarios — profesores y estudiantes de Diseño y Arquitectura. Los hallazgos fueron consistentes: la plataforma requería conocimiento técnico para editar contenido, la curva de aprendizaje era demasiado empinada, y los estudiantes de Arquitectura la percibían como inaccesible y desorganizada.
-
-> La complejidad de la interfaz y la falta de intuitividad son las principales barreras para la adopción efectiva de Wiki Casiopea.
-
-## Propuesta
-
-El proyecto apuntaba a mejorar la usabilidad y accesibilidad de Wiki Casiopea rediseñando su interfaz para hacerla más moderna, intuitiva y amigable, mientras se reforzaba su filosofía abierta y colaborativa.
-
-La propuesta incluía: una sidebar fija para navegación interna en una misma página, modificaciones al menú para encontrar información más fácilmente, un diseño limpio y accesible compatible con dispositivos móviles, y un sistema de diseño modular con documentación clara.
-
-## Sistema de diseño en Figma
-
-Creé un sistema de diseño que contiene todos los componentes base y estilos, lo que permitirá el desarrollo posterior de templates en Mustache y LESS para la nueva skin. La documentación clara fue clave: necesitaba ser comprensible tanto para desarrolladores avanzados como para estudiantes de diseño desde tercer año en adelante. Cada componente fue documentado con convenciones de nombres claras, variantes y estados.
-
-![Dashboard del sistema Aurora con componentes y visualización de datos](/images/proyectos/aurora/dashboard.png "Vista general del sistema Aurora aplicado a un dashboard")
-
-## Implementación en código
-
-Una vez estructurado el sistema de diseño y definido el diseño visual, se crearon templates usando Mustache, que luego se renderizaron como páginas HTML. Para el manejo de estilos se usó LESS, un preprocesador CSS que permite mejor organización de variables y estilos, de manera similar a cómo se gestionan en Figma. Todo el proceso se llevó a cabo usando Visual Studio Code y GitHub.
-
-\`\`\`mermaid
-flowchart TD
-    A((Inicio)) --> B[Definir componente en Figma]
-    B --> C{¿Cumple con los tokens?}
-    C -- No --> D[Ajustar variables y estilos]
-    D --> C
-    C -- Sí --> E[Crear template en Mustache]
-    E --> F[Aplicar estilos en LESS]
-    F --> G{¿Pasa revisión visual?}
-    G -- No --> D
-    G -- Sí --> H[Renderizar a HTML]
-    H --> I((Fin))
-\`\`\`
-
-## Entregable final
-
-Se creó una página de documentación de componentes usando el mismo sistema de diseño desarrollado para el proyecto. Esta documentación está disponible públicamente y el repositorio del proyecto se puede encontrar en GitHub.
-
-## Aprendizajes
-
-Este proyecto me permitió entender en profundidad el puente entre diseño y desarrollo — crear documentación que funciona tanto para diseñadores como para desarrolladores, llevar un sistema de diseño desde Figma hasta producción, y trabajar con las restricciones reales de un stack tecnológico preexistente.`
+    content: auroraMd
   },
   {
     slug: 'glukko',
+    image: '/images/proyectos/glukko/portada.png',
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
+      resumen: 'Manejar la diabetes es agotador aunque tengas tratamiento. Lideré el diseño de una app que recuerda rutinas, medicamentos y citas, desde entrevistas hasta pruebas de usabilidad en Maze.',
       chips: ['Salud', 'Research', 'Usabilidad'],
       datos: [{ label: 'Mi rol', value: 'UX Designer' }, { label: 'Contexto', value: 'Académico' }, { label: 'Año', value: '2024' }]
     },
@@ -230,15 +189,17 @@ Este proyecto me permitió entender en profundidad el puente entre diseño y des
       { label: 'Tipo', tags: [{ label: 'Académico' }] },
       { label: 'Año', value: '2024' },
       { label: 'Mi rol', value: 'UX Designer' },
-      { label: 'Herramientas', value: 'Figma' }
+      { label: 'Herramientas', value: 'Figma · Maze' }
     ],
-    content: `## Contexto\n\nContenido en preparación. Este caso de estudio se completará pronto.\n\n## El problema\n\nPróximamente.`
+    content: glukkoMd
   },
   {
     slug: 'otros',
+    image: '/images/proyectos/otros/portada.png',
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
+      resumen: 'Piezas gráficas, plantillas, mailing y editorial, más la Calculadora PAES de Ulern, que hizo crecer un 47% los usuarios activos diarios de la app la semana de su lanzamiento.',
       chips: ['Gráfico', 'Editorial', 'Email'],
       datos: [{ label: 'Mi rol', value: 'Diseñadora' }, { label: 'Contexto', value: 'Freelance' }, { label: 'Período', value: '2023–2025' }]
     },
@@ -251,7 +212,7 @@ Este proyecto me permitió entender en profundidad el puente entre diseño y des
       { label: 'Tipo', tags: [{ label: 'Varios' }] },
       { label: 'Período', value: '2023–2025' }
     ],
-    content: `## Trabajos varios\n\nContenido en preparación. Esta sección reunirá piezas gráficas, email marketing, presentaciones y diseño editorial.`
+    content: otrosMd
   }
 ];
 
