@@ -74,7 +74,7 @@ A partir de esos resultados, diseñé e iteré el resumen y el desglose de compr
 
 ![Resumen, desglose, depósito creado y detalle del depósito](/images/proyectos/racional-resumen-deposito/pantallas-finales-v2.png "Pantallas principales")
 
-![Flujo completo: monto, resumen, desglose, confirmación y detalle del depósito](/videos/proyectos/racional-resumen-deposito/flujo-solucion-v3.mp4 "Experiencia completa")
+![Flujo completo: monto, resumen, desglose, confirmación y detalle del depósito](/videos/proyectos/racional-resumen-deposito/flujo-solucion-v4.mp4 "Experiencia completa")
 
 :::anotada /images/proyectos/racional-resumen-deposito/resumen-detallado-pantalla.png | Resumen detallado con anotaciones
 izq 3.5 42.6 | Monto estimado a comprar
