@@ -26,7 +26,23 @@ Una misma identidad en redes, eventos, tiendas de apps y merch
 
 Para Ulern diseñé piezas para redes sociales, campañas y eventos: banners, flyers, pendón, gráficas para App Store y Play Store, posts para LinkedIn e Instagram, correos y material impreso. También diseñé presentaciones para charlas y pitch decks con animaciones en Figma, y gestioné la producción de stickers, totebags, poleras y jockeys.
 
-![Lanyards, totebags y lámina de stickers de Ulern](/images/proyectos/otros/merch-ulern.webp)
+::::columnas 3
+:::figura
+![Lanyards de Ulern](/images/proyectos/otros/merch-lanyards.webp)
+
+**Lanyards**
+:::
+:::figura
+![Totebags de Ulern](/images/proyectos/otros/merch-totebags.webp)
+
+**Totebags**
+:::
+:::figura
+![Lámina de stickers de Ulern](/images/proyectos/otros/merch-stickers.webp)
+
+**Lámina de stickers**
+:::
+::::
 
 ![Ficha de Ulern en Play Store con las gráficas de la tienda](/images/proyectos/otros/graficas-tiendas.png)
 
@@ -64,11 +80,32 @@ Diferenciar la convocatoria del programa anual sin perder coherencia
 
 La Dirección de Innovación y Emprendimiento de la PUCV me pidió las piezas gráficas para la convocatoria y el programa anual de Emprende Voluntariado, donde estudiantes ayudan a emprendimientos de la misma universidad. El desafío era diferenciar la convocatoria de las actividades del año para evitar confusión en redes sociales.
 
-![Banner de la convocatoria Emprende Voluntariado PUCV 2024](/images/proyectos/otros/voluntariado-banner.jpg)
+![Banner de la convocatoria Emprende Voluntariado PUCV 2024](/images/proyectos/otros/voluntariado-banner.webp)
 
-![Flyer de la convocatoria](/images/proyectos/otros/voluntariado-flyer.jpg)
+![Flyer de la convocatoria](/images/proyectos/otros/voluntariado-flyer.webp)
 
-![Carrusel de Instagram con preguntas frecuentes sobre el programa](/images/proyectos/otros/voluntariado-carrusel.webp)
+::::columnas 2
+:::figura
+![Carrusel de Instagram, lámina 1: ¿Qué es Emprende Voluntariado PUCV?](/images/proyectos/otros/voluntariado-carrusel-1.webp)
+
+**Carrusel de Instagram** · 1/4
+:::
+:::figura
+![Carrusel de Instagram, lámina 2: en qué consiste el programa](/images/proyectos/otros/voluntariado-carrusel-2.webp)
+
+2/4
+:::
+:::figura
+![Carrusel de Instagram, lámina 3: ¿Cuánto dura?](/images/proyectos/otros/voluntariado-carrusel-3.webp)
+
+3/4
+:::
+:::figura
+![Carrusel de Instagram, lámina 4: requisitos para participar](/images/proyectos/otros/voluntariado-carrusel-4.webp)
+
+4/4
+:::
+::::
 
 :::titulo 06. Editorial
 Un portafolio para postular a un concurso internacional de arquitectura
@@ -76,6 +113,10 @@ Un portafolio para postular a un concurso internacional de arquitectura
 
 Diseñé el portafolio digital del arquitecto Felipe Correa con sus obras entre 2005 y 2022, con foco en los proyectos hechos junto a la Fundación Cosmos. Como era para postular a un concurso internacional, tenía que resaltar el carácter humano y social de esas obras.
 
-![Páginas interiores del portafolio del arquitecto Felipe Correa](/images/proyectos/otros/portafolio-felipe-correa.webp)
+![Páginas interiores del portafolio del arquitecto Felipe Correa, spread 1](/images/proyectos/otros/portafolio-felipe-correa-1.webp)
+
+![Páginas interiores del portafolio del arquitecto Felipe Correa, spread 2](/images/proyectos/otros/portafolio-felipe-correa-2.webp)
+
+![Páginas interiores del portafolio del arquitecto Felipe Correa, spread 3](/images/proyectos/otros/portafolio-felipe-correa-3.webp)
 
 <!-- PENDIENTE: en el sitio antiguo estaba embebida la edición completa (Google Slides). -->

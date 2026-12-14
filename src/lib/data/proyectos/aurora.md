@@ -29,7 +29,7 @@ Una interfaz más simple que refuerce la filosofía abierta de la wiki
 
 La propuesta buscaba mejorar la usabilidad y accesibilidad de la wiki con una interfaz más moderna, intuitiva y amigable: una barra de contenidos fija para navegar dentro de una misma página, un menú más fácil de recorrer, un diseño limpio y compatible con móviles, herramientas de edición más visibles y un sistema de diseño modular con documentación clara.
 
-![Bocetos a mano de la distribución de la nueva skin](/images/proyectos/aurora/bocetos-propuesta.jpg "Primeros bocetos de la distribución")
+![Bocetos a mano de la distribución de la nueva skin](/images/proyectos/aurora/bocetos-propuesta.webp "Primeros bocetos de la distribución")
 
 :::titulo 04. Sistema de diseño
 Documentación pensada para que estudiantes de tercer año puedan colaborar

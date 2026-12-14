@@ -128,7 +128,7 @@ Diseñar productos completos, no solo pantallas
 
 Ucap fue mi primer proyecto en Ulern y, en la práctica, lo primero que diseñé al entrar al mundo laboral. El mayor desafío fue ponerme en los zapatos de personas de RRHH, un rol completamente ajeno para mí. Para lograrlo me apoyé mucho en mi equipo, en mi jefe y en entrevistas con potenciales usuarios.
 
-![Foto del dashboard en producción junto al diseño en Figma](/images/proyectos/ucap/produccion-vs-figma.jpg "El dashboard en producción y su diseño en Figma")
+![Foto del dashboard en producción junto al diseño en Figma](/images/proyectos/ucap/produccion-vs-figma.webp "El dashboard en producción y su diseño en Figma")
 
 Si pudiera hacerlo de nuevo, pondría más énfasis desde el inicio en los textos, el naming y el testeo temprano. Hubo momentos en que los conceptos no estaban alineados (por ejemplo, cómo llamábamos a programas, prácticas o sesiones), lo que generó confusión interna y pequeños reprocesos.
 
