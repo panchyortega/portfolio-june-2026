@@ -12,14 +12,14 @@
   import HeroClasico from '$lib/components/HeroClasico.svelte';
   import { heroVersion } from '$lib/stores/heroVersion.js';
 
-  // Propuesta 'minimo': el hero deja solo la foto, el cursor y los dos stickers de destello,
-  // agrupados al centro. Los proyectos van igual que en 'columna'.
+  // Propuesta 'minimo': el hero mantiene el texto y deja solo la foto, el cursor y los dos
+  // stickers de destello alrededor. Los proyectos van igual que en 'columna'.
   const MIN_OBJS = ['photo', 'pxcur', 'n2', 'n9'];
   const MIN_LAYOUT = {
-    web: { photo: [0.5, 0.51, -4], n9: [0.565, 0.33, 12], n2: [0.44, 0.67, -10], pxcur: [0.575, 0.73, -14] },
-    mobile: { photo: [0.5, 0.475, -4], n9: [0.66, 0.29, 12], n2: [0.36, 0.64, -10], pxcur: [0.69, 0.735, -14] }
+    web: { photo: [0.5, 0.18, -5], n9: [0.555, 0.085, 12], n2: [0.24, 0.71, -10], pxcur: [0.73, 0.78, -14] },
+    mobile: { photo: [0.5, 0.17, -5], n9: [0.645, 0.105, 12], n2: [0.28, 0.82, -10], pxcur: [0.66, 0.8, -14] }
   };
-  const MIN_H = 'clamp(320px, 42vw, 440px)';
+  const MIN_H = 'clamp(620px, calc(100svh - var(--nav-height)), 700px)';
   let enColumna = $derived($heroVersion === 'columna' || $heroVersion === 'minimo');
 </script>
 
@@ -31,7 +31,7 @@
 {#if $heroVersion === 'clasico'}
   <HeroClasico />
 {:else if $heroVersion === 'minimo'}
-  <HeroDesk only={MIN_OBJS} layout={MIN_LAYOUT} showText={false} height={MIN_H} minScale={0.8} />
+  <HeroDesk textWidth={COL} only={MIN_OBJS} layout={MIN_LAYOUT} height={MIN_H} textTop="55%" minScale={0.8} />
 {:else if $heroVersion === 'columna'}
   <HeroDesk textWidth={COL} />
 {:else}

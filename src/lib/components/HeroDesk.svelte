@@ -15,8 +15,8 @@
 
   // textWidth: ancho del bloque de texto central (ej. para calzar con la columna de proyectos)
   // Propuesta 'minimo': only (ids de objetos que se muestran), layout (posiciones propias),
-  // showText (texto del hero), height (alto del hero) y minScale (tamaño mínimo de los objetos en pantallas chicas).
-  let { textWidth = undefined, only = undefined, layout = undefined, showText = true, height = undefined, minScale = 0.5 } = $props();
+  // showText (texto del hero), textTop (altura del centro del texto, ej. '55%'), height (alto del hero) y minScale (tamaño mínimo de los objetos en pantallas chicas).
+  let { textWidth = undefined, only = undefined, layout = undefined, showText = true, height = undefined, minScale = 0.5, textTop = undefined } = $props();
   const show = (id) => !only || only.includes(id);
 
   let stage;
@@ -152,7 +152,7 @@
 
 <section class="desk" bind:this={stage} aria-label="Escritorio interactivo" style={height ? `--desk-h:${height}` : undefined}>
   {#if showText}
-  <div class="hello" class:hello-wide={textWidth} style={textWidth ? `--hello-w:${textWidth}` : undefined}>
+  <div class="hello" class:hello-wide={textWidth} style={[textWidth && `--hello-w:${textWidth}`, textTop && `--hello-top:${textTop}`].filter(Boolean).join(';') || undefined}>
     <h1>Panchi Ortega</h1>
     <p class="role">Product Designer<span>en Racional, Santiago</span></p>
     <p class="bio">Diseño productos que se entienden a la primera. Parto investigando antes de dibujar, ordeno lo complejo hasta que se vuelve simple y uso IA donde de verdad ahorra pasos.</p>
@@ -211,7 +211,7 @@
     color: var(--text-primary);
   }
   .obj :global(svg) { display: block; }
-.hello{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:min(560px,86%);text-align:center;z-index:1;pointer-events:none}
+.hello{position:absolute;left:50%;top:var(--hello-top,47%);transform:translate(-50%,-50%);width:min(560px,86%);text-align:center;z-index:1;pointer-events:none}
 .hello h1{margin:0;font:italic 400 clamp(52px,8vw,92px)/1 var(--font-display);letter-spacing:-.01em}
 .role{margin:14px 0 0;font-size:15px;font-weight:600}
 .role span{display:block;font-weight:400;font-size:13px;color:var(--text-secondary);font-style:italic}
