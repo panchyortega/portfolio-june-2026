@@ -38,6 +38,19 @@ Tanto el referido como quien lo invita reciben directamente una acción, sin ten
 
 Validamos esta idea conversando con 20 personas en la calle.
 
+::::columnas 2
+:::tarjeta
+**14/20**
+
+No habrían sabido en qué invertir al comenzar.
+:::
+:::tarjeta
+**18/20**
+
+Veían bien recibir una acción al azar como premio.
+:::
+::::
+
 Para saber si funcionaba, luego de lanzar lo mediríamos con funnels que siguen al referido desde la invitación hasta su primera inversión, comparando los números con los del programa anterior.
 
 :::titulo 02. Animación del premio
