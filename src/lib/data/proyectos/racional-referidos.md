@@ -22,14 +22,10 @@ Racional es una plataforma de inversiones y su programa de referidos es uno de s
 
 ::::columnas 2
 :::tarjeta
-<small>Antes</small>
-
-**Dinero para invertir**
+Antes, dinero para invertir.
 :::
 :::tarjeta
-<small>Después</small>
-
-**Una acción al azar**
+Después, una acción al azar.
 :::
 ::::
 
@@ -37,14 +33,10 @@ Validamos esta idea conversando con 20 personas en la calle.
 
 ::::columnas 2
 :::tarjeta
-**14/20**
-
-No habrían sabido en qué invertir al comenzar.
+14 de 20 no habrían sabido en qué invertir al comenzar.
 :::
 :::tarjeta
-**18/20**
-
-Veían bien recibir una acción al azar como premio.
+18 de 20 veían bien recibir una acción al azar como premio.
 :::
 ::::
 

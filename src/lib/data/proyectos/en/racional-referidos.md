@@ -13,14 +13,10 @@ Racional is an investing platform, and its referral program is one of its main a
 
 ::::columnas 2
 :::tarjeta
-<small>Before</small>
-
-**Money to invest**
+Before, money to invest.
 :::
 :::tarjeta
-<small>After</small>
-
-**A random stock**
+After, a random stock.
 :::
 ::::
 
@@ -28,14 +24,10 @@ We validated the idea by talking to 20 people on the street.
 
 ::::columnas 2
 :::tarjeta
-**14/20**
-
-Wouldn't have known what to invest in when starting out.
+14 out of 20 wouldn't have known what to invest in when starting out.
 :::
 :::tarjeta
-**18/20**
-
-Liked the idea of getting a random stock as a reward.
+18 out of 20 liked the idea of getting a random stock as a reward.
 :::
 ::::
 
