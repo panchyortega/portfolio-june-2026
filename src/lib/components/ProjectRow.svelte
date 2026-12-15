@@ -1,6 +1,6 @@
 <!--
   Proyecto en formato fila (home en columna): título, bajada,
-  chips, datos clave (rol, etapa, impacto…) con la imagen grande arriba.
+  chips (empresa y año de color, luego plataforma e industria), datos clave (rol, etapa, impacto…) con la imagen grande arriba.
   Toda la fila es un link al caso. El ancho lo define quien la usa.
   Excepción de tokens: el home puede usar valores propios (ver AGENTS.md).
 -->
@@ -15,6 +15,7 @@
     href = '#',
     title = '',
     desc = '',
+    tags = [],
     chips = [],
     datos = [],
     readingTime = undefined,
@@ -43,8 +44,10 @@
     </p>
     <p class="row-desc type-body-lg">{desc}</p>
 
-    {#if chips.length}
+    {#if tags.length || chips.length}
+      <!-- Empresa y año van de color; plataforma e industria en neutro -->
       <div class="row-chips">
+        {#each tags as tg}<Tag variant={tg.variant ?? 'primary'}>{tg.label}</Tag>{/each}
         {#each chips as c}<Tag>{c}</Tag>{/each}
       </div>
     {/if}

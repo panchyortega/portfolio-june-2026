@@ -51,6 +51,7 @@
             href="/proyectos/{p.slug}"
             title={p.title}
             desc={p.ficha?.resumen ?? p.desc}
+            tags={p.tags ?? []}
             chips={p.ficha?.chips ?? []}
             readingTime={readingTime(p.content, p, $lang)}
             image={p.image ? `${base}${p.image}` : undefined}
