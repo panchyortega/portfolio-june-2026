@@ -16,8 +16,8 @@ Los usuarios más activos no tenían cómo encontrar ni exportar sus movimientos
 
 Racional es una aplicación de inversiones que permite invertir en Chile y Estados Unidos. Algunos de sus usuarios más activos realizan múltiples transacciones al día.
 
-:::anotada /images/proyectos/racional-movimientos/experiencia-anterior-pantalla.png | Historial de movimientos antes de la mejora, con filtros por tipo de movimiento
-izq 38 27.6 | Único filtro existente: por tipo de movimiento
+:::anotada /images/proyectos/racional-movimientos/experiencia-anterior.png | Historial de movimientos antes de la mejora, con filtros por tipo de movimiento
+izq 40 38.1 | Único filtro existente: por tipo de movimiento
 pie | Experiencia anterior
 :::
 
