@@ -28,7 +28,6 @@
   <meta name="description" content="Portfolio de Fran Ortega, Product Designer en Santiago, Chile." />
 </svelte:head>
 
-<div class="home-w">
 {#if $heroVersion === 'clasico'}
   <HeroClasico />
 {:else if $heroVersion === 'minimo'}
@@ -38,7 +37,6 @@
 {:else}
   <HeroDesk />
 {/if}
-</div>
 
 <main>
   <section class="projects">
@@ -77,16 +75,9 @@
 </main>
 
 <style>
-  /* Ancho máximo del home (hero y proyectos): 1024px, un 20 % menos que --site-max (1280px) */
-  .home-w, main {
-    --home-max: 1024px;
-  }
-  .home-w {
-    max-width: var(--home-max);
-    margin: 0 auto;
-  }
+  /* Ancho máximo de los proyectos del home: 1024px, un 20 % menos que --site-max (1280px). El hero conserva su ancho. */
   main {
-    max-width: var(--home-max);
+    max-width: 1024px;
     margin: 0 auto;
     padding: 0 var(--spacing-gutter); /* 32px en web, 24px en mobile: igual que los casos */
   }
