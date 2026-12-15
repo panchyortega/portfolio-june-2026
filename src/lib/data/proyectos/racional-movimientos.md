@@ -16,10 +16,7 @@ Los usuarios más activos no tenían cómo encontrar ni exportar sus movimientos
 
 Racional es una aplicación de inversiones que permite invertir en Chile y Estados Unidos. Algunos de sus usuarios más activos realizan múltiples transacciones al día.
 
-:::anotada /images/proyectos/racional-movimientos/experiencia-anterior.png | Historial de movimientos antes de la mejora, con filtros por tipo de movimiento
-izq 40 38.1 | Único filtro existente: por tipo de movimiento
-pie | Experiencia anterior
-:::
+![Historial de movimientos antes de la mejora, con filtros por tipo de movimiento](/images/proyectos/racional-movimientos/experiencia-anterior.png "Experiencia anterior")
 
 Durante una entrevista, un usuario mencionó la necesidad de filtrar y exportar sus movimientos. Decidí explorar una propuesta y compartirla con el equipo de soporte, que confirmó que era una necesidad conocida entre los usuarios, con entre 5 y 27 consultas semanales durante los últimos 3 meses.
 
