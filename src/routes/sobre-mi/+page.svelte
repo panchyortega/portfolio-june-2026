@@ -16,7 +16,7 @@
 </script>
 
 <svelte:head>
-  <title>{$t('about.titulo')} — Francisca Ortega</title>
+  <title>{$t('about.titulo')} — {$t('site.fullName')}</title>
   <meta name="description" content={intro.bio} />
 </svelte:head>
 

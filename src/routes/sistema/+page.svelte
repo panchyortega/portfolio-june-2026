@@ -16,7 +16,8 @@
   import Icon from '$lib/components/Icon.svelte';
   import ListItem from '$lib/components/ListItem.svelte';
   import SectionTitle from '$lib/components/SectionTitle.svelte';
-  import { Search, ArrowRight, Headset } from '@lucide/svelte';
+  import ContactAction from '$lib/components/ContactAction.svelte';
+  import { Search, ArrowRight, Headset, Mail, MessageCircle } from '@lucide/svelte';
   import { base } from '$app/paths';
 
   let diagramaEl;
@@ -28,7 +29,7 @@
     .map((p) => p.split('/').pop().replace('.svelte', ''))
     .sort();
 
-  const documented = ['Icon', 'Tag', 'Button', 'Callout', 'ImagePlaceholder', 'ProjectCard', 'MetaCard', 'ExperienceItem', 'Columns', 'DataCard', 'ListItem', 'VideoFrame', 'SectionTitle'];
+  const documented = ['Icon', 'Tag', 'Button', 'Callout', 'ImagePlaceholder', 'ProjectCard', 'MetaCard', 'ExperienceItem', 'Columns', 'DataCard', 'ListItem', 'VideoFrame', 'SectionTitle', 'ContactAction'];
   const inContext = ['Nav', 'PasswordGate', 'Footer', 'TableOfContents', 'ContentLayout', 'PageHeader', 'HeroPhotos', 'HeroDesk', 'HeroClasico', 'ProjectRow', 'ProjectCardTicket', 'ProjectCardSobre', 'ProjectCardClip', 'ProjectCardText', 'ProjectCardPhoto'];
   const missing = allComponents.filter((c) => !documented.includes(c) && !inContext.includes(c));
 
@@ -192,6 +193,13 @@
       <p class="comp-name type-label">Button</p>
       <div class="comp-demo">
         <Button variant="primary">Primary</Button><Button variant="ghost">Ghost</Button><Button variant="link">Link</Button><Button variant="primary" disabled>Disabled</Button>
+      </div>
+    </div>
+    <div class="comp-block">
+      <p class="comp-name type-label">ContactAction</p>
+      <div class="comp-demo full" style="flex-direction:column;align-items:stretch">
+        <ContactAction icon={Mail} title="Copiar mi correo" detail="correo@ejemplo.com" copy="correo@ejemplo.com" copiedLabel="¡Copiado!" />
+        <ContactAction icon={MessageCircle} title="Escríbeme por WhatsApp" detail="+56 9 0000 0000" href="#" />
       </div>
     </div>
     <div class="comp-block">

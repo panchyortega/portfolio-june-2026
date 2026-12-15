@@ -5,12 +5,11 @@
   import { localizedProjects } from '$lib/data/projects.js';
   import { lang, toggleLang } from '$lib/stores/lang.js';
   import { t } from '$lib/i18n/ui.js';
-  import { heroVersion, HERO_VERSIONS } from '$lib/stores/heroVersion.js';
-  import { ChevronDown, House, LayoutGrid, User, Palette, Sun, Moon, Languages } from '@lucide/svelte';
+  import { ChevronDown, House, LayoutGrid, User, Mail, Sun, Moon, Languages } from '@lucide/svelte';
   import Icon from './Icon.svelte';
 
   let projects = $derived(localizedProjects($lang));
-  let openDropdown = $state(null); // 'inicio' | 'proyectos' | null
+  let openDropdown = $state(null); // 'proyectos' | null
 
   // Ruta actual sin el base path, para comparar estados activos
   let path = $derived($page.url.pathname.replace(base, '') || '/');
@@ -18,11 +17,6 @@
 
   function toggle(name) {
     openDropdown = openDropdown === name ? null : name;
-  }
-
-  function pickHero(id) {
-    heroVersion.set(id);
-    closeAll();
   }
 
   function closeAll() {
@@ -41,28 +35,10 @@
 
 <!-- ── Nav desktop ── -->
 <nav class="nav">
-  <a href="{base}/" class="nav-logo type-body">{$t('site.name')}</a>
+  <a href="{base}/" class="nav-logo">{$t('site.name')}</a>
 
   <div class="nav-left">
-    <div class="nav-dropdown-wrap">
-      <button
-        class="nav-btn"
-        class:active={path === '/'}
-        aria-expanded={openDropdown === 'inicio'}
-        onclick={() => toggle('inicio')}
-      >
-        {$t('nav.inicio')} <Icon icon={ChevronDown} size="sm" class="chevron" />
-      </button>
-      <div class="nav-dropdown" class:open={openDropdown === 'inicio'}>
-        {#each HERO_VERSIONS as v}
-          <a
-            href="{base}/"
-            class:selected={$heroVersion === v.id}
-            onclick={() => pickHero(v.id)}
-          >{$lang === 'en' ? v.labelEn : v.label} <span class="dd-note">{$lang === 'en' ? v.noteEn : v.note}</span></a>
-        {/each}
-      </div>
-    </div>
+    <a href="{base}/" class="nav-btn" class:active={path === '/'}>{$t('nav.inicio')}</a>
 
     <div class="nav-dropdown-wrap">
       <button
@@ -84,7 +60,7 @@
     </div>
 
     <a href="{base}/sobre-mi" class="nav-btn" class:active={path === '/sobre-mi'}>{$t('nav.sobreMi')}</a>
-    <a href="{base}/sistema" class="nav-btn" class:active={path === '/sistema'}>DS</a>
+    <a href="{base}/contacto" class="nav-btn" class:active={path === '/contacto'}>{$t('nav.contacto')}</a>
   </div>
 
   <div class="nav-right">
@@ -99,26 +75,10 @@
 
 <!-- ── Nav mobile ── -->
 <nav class="mobile-nav">
-  <div class="nav-dropdown-wrap mobile-wrap">
-    <button
-      class="mobile-nav-item"
-      class:active={path === '/'}
-      aria-expanded={openDropdown === 'inicio'}
-      onclick={() => toggle('inicio')}
-    >
-      <Icon icon={House} size="md" />
-      <span>{$t('nav.inicio')}</span>
-    </button>
-    <div class="nav-dropdown nav-dropdown--up mobile-dd mobile-dd--start" class:open={openDropdown === 'inicio'}>
-      {#each HERO_VERSIONS as v}
-        <a
-          href="{base}/"
-          class:selected={$heroVersion === v.id}
-          onclick={() => pickHero(v.id)}
-        >{$lang === 'en' ? v.labelEn : v.label} <span class="dd-note">{$lang === 'en' ? v.noteEn : v.note}</span></a>
-      {/each}
-    </div>
-  </div>
+  <a href="{base}/" class="mobile-nav-item" class:active={path === '/'}>
+    <Icon icon={House} size="md" />
+    <span>{$t('nav.inicio')}</span>
+  </a>
 
   <div class="nav-dropdown-wrap mobile-wrap">
     <button
@@ -145,9 +105,9 @@
     <span>{$t('nav.sobreMi')}</span>
   </a>
 
-  <a href="{base}/sistema" class="mobile-nav-item" class:active={path === '/sistema'}>
-    <Icon icon={Palette} size="md" />
-    <span>DS</span>
+  <a href="{base}/contacto" class="mobile-nav-item" class:active={path === '/contacto'}>
+    <Icon icon={Mail} size="md" />
+    <span>{$t('nav.contacto')}</span>
   </a>
 
   <button class="mobile-nav-item" onclick={toggleLang} aria-label={$t('nav.cambiarIdioma')} lang={$lang === 'es' ? 'en' : 'es'}>
@@ -176,10 +136,14 @@
     padding: 0 var(--spacing-gutter);
     gap: var(--spacing-gap-lg);
   }
+  /* Logo: "Panchi" en cursiva, la misma tipografía del nombre en el hero */
   .nav-logo {
-    font-weight: var(--weight-medium);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: var(--weight-regular);
+    font-size: var(--size-2xl);
+    line-height: 1;
     color: var(--text-primary);
-    letter-spacing: var(--tracking-snug);
     white-space: nowrap;
     flex-shrink: 0;
   }

@@ -10,12 +10,21 @@ import { lang } from '$lib/stores/lang.js';
 */
 export const ui = {
   es: {
-    'site.name': 'Fran Ortega',
-    'site.description': 'Portfolio de Fran Ortega, Product Designer en Santiago, Chile.',
+    'site.name': 'Panchi',
+    'site.fullName': 'Panchi Ortega',
+    'site.description': 'Portafolio de Panchi Ortega, Product Designer en Santiago, Chile.',
     'nav.inicio': 'Inicio',
     'nav.proyectos': 'Proyectos',
     'nav.sobreMi': 'Sobre mí',
     'nav.ds': 'DS',
+    'nav.contacto': 'Contacto',
+    'contacto.titulo': 'Hablemos',
+    'contacto.bajada': '¿Tienes un proyecto, una vacante o quieres conversar de diseño? Escríbeme por donde te acomode.',
+    'contacto.mail': 'Copiar mi correo',
+    'contacto.copiado': '¡Copiado! Pégalo en tu correo',
+    'contacto.whatsapp': 'Escríbeme por WhatsApp',
+    'contacto.waMensaje': 'Hola Panchi, vi tu portafolio y ',
+    'contacto.linkedin': 'Ver mi LinkedIn',
     'nav.tema': 'Tema',
     'nav.cambiarTema': 'Cambiar tema',
     'nav.idioma': 'English',
@@ -59,14 +68,22 @@ export const ui = {
     'clasico.titulo': 'Diseño de productos que tienen sentido.',
     'clasico.bio': 'Trabajo en el espacio entre UX y sistemas de diseño, con interés en cómo la IA puede integrarse de forma significativa en la experiencia.',
     'clasico.paisaje': 'Paisaje de dunas y humedal',
-    'clasico.retrato': 'Retrato de Fran Ortega'
+    'clasico.retrato': 'Retrato de Panchi Ortega'
   },
   en: {
-    'site.description': 'Portfolio of Fran Ortega, Product Designer based in Santiago, Chile.',
+    'site.description': 'Portfolio of Panchi Ortega, Product Designer based in Santiago, Chile.',
     'nav.inicio': 'Home',
     'nav.proyectos': 'Projects',
     'nav.sobreMi': 'About me',
     'nav.tema': 'Theme',
+    'nav.contacto': 'Contact',
+    'contacto.titulo': "Let's talk",
+    'contacto.bajada': 'Have a project, an open role or just want to talk design? Reach out wherever works best for you.',
+    'contacto.mail': 'Copy my email',
+    'contacto.copiado': 'Copied! Paste it in your email',
+    'contacto.whatsapp': 'Message me on WhatsApp',
+    'contacto.waMensaje': 'Hi Panchi, I saw your portfolio and ',
+    'contacto.linkedin': 'See my LinkedIn',
     'nav.cambiarTema': 'Change theme',
     'nav.idioma': 'Español',
     'nav.idiomaCorto': 'ES',
@@ -109,7 +126,7 @@ export const ui = {
     'clasico.titulo': 'Designing products that make sense.',
     'clasico.bio': 'I work between UX and design systems, with a focus on how AI can fit into the experience in a meaningful way.',
     'clasico.paisaje': 'Landscape of dunes and wetland',
-    'clasico.retrato': 'Portrait of Fran Ortega'
+    'clasico.retrato': 'Portrait of Panchi Ortega'
   }
 };
 

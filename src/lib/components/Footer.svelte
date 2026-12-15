@@ -8,21 +8,30 @@
 <footer>
   <div class="footer-inner">
     <div>
-      <p class="footer-name type-h3">{$t('site.name')}</p>
+      <p class="footer-name type-h3">{$t('site.fullName')}</p>
       <p class="footer-tagline type-small">Product Designer</p>
     </div>
     <nav class="footer-links">
       <a class="footer-link type-small" href="{base}/">{$t('nav.inicio')}</a>
       <a class="footer-link type-small" href="{base}/sobre-mi">{$t('nav.sobreMi')}</a>
-      <a class="footer-link type-small" href="{base}/sistema">{$t('footer.sistema')}</a>
+      <a class="footer-link type-small" href="{base}/contacto">{$t('nav.contacto')}</a>
     </nav>
   </div>
   <div class="footer-bottom type-caption">
-    © {year} {$t('site.name')} — {$t('footer.hecho')}
+    © {year} {$t('site.fullName')} — {$t('footer.hecho')}
+    <a class="footer-ds" href="{base}/sistema" title={$t('footer.sistema')}>DS</a>
   </div>
 </footer>
 
 <style>
+  /* Acceso discreto a la página del sistema de diseño (fuera de la nav) */
+  .footer-ds {
+    margin-left: var(--spacing-inset-xs);
+    color: var(--text-disabled);
+    text-decoration: none;
+  }
+  .footer-ds:hover { color: var(--text-secondary); }
+
   footer {
     border-top: var(--border-width-sm) solid var(--border-neutral-primary);
     padding: var(--spacing-inset-2xl) 0 var(--spacing-inset-xl);

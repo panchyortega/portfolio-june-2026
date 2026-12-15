@@ -15,7 +15,9 @@ const config = {
       strict: true
     }),
     paths: {
-      base: '/portfolio-june-2026'
+      // En GitHub Actions el base path sale del nombre del repo (deploy.yml),
+      // así renombrar el repo no rompe el sitio. Local: el nombre actual.
+      base: process.env.BASE_PATH ?? '/portfolio-june-2026'
     },
     prerender: {
       handleHttpError: ({ path, message }) => {

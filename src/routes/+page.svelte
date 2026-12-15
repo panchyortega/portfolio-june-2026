@@ -27,7 +27,7 @@
 </script>
 
 <svelte:head>
-  <title>{$t('site.name')} — Product Designer</title>
+  <title>{$t('site.fullName')} — Product Designer</title>
   <meta name="description" content={$t('site.description')} />
 </svelte:head>
 

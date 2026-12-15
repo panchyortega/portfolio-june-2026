@@ -38,7 +38,7 @@
 </script>
 
 <svelte:head>
-  <title>{project.title} — {$t('site.name')}</title>
+  <title>{project.title} — {$t('site.fullName')}</title>
   <meta name="description" content={project.desc} />
 </svelte:head>
 
