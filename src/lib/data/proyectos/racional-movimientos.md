@@ -18,13 +18,11 @@ Racional es una aplicación de inversiones que permite invertir en Chile y Estad
 
 ![Historial de movimientos antes de la mejora, con filtros por tipo de movimiento](/images/proyectos/racional-movimientos/experiencia-anterior.png "Experiencia anterior")
 
-Durante una entrevista, un usuario mencionó la necesidad de filtrar y exportar sus movimientos. Decidí explorar una propuesta y compartirla con el equipo de soporte, que confirmó que era una necesidad conocida entre los usuarios.
+Durante una entrevista, un usuario mencionó la necesidad de filtrar y exportar sus movimientos. Decidí explorar una propuesta y compartirla con el equipo de soporte, que confirmó que era una necesidad conocida entre los usuarios, con entre 5 y 27 consultas semanales durante los últimos 3 meses.
 
-Como era una iniciativa fuera del sprint, opté por incorporar estas funcionalidades sin modificar la estructura del historial ni sus flujos existentes.
+### Necesidades
 
-:::titulo 02. Necesidades
-Registraban sus movimientos manualmente para llevar su propio registro
-:::
+Registraban sus movimientos manualmente para llevar su propio registro. Estas eran las necesidades que encontré:
 
 :::item numero-1
 Los inversionistas más activos copiaban sus movimientos uno a uno para llevar su propio registro fuera de Racional.
@@ -38,7 +36,9 @@ Encontrar una operación antigua obligaba a recorrer el historial completo, porq
 Quienes invierten en más de un producto no podían ver solo los movimientos de uno, porque todo se mezclaba en el mismo historial.
 :::
 
-:::titulo 03. Exploración
+Como era una iniciativa fuera del sprint, decidí incorporar estas funcionalidades sin modificar la estructura del historial ni sus flujos existentes, para llegar a una solución rápida.
+
+:::titulo 02. Exploración
 Prototipar con IA para probar múltiples propuestas rápidamente
 :::
 
@@ -56,27 +56,27 @@ Referencias: algunos de los selectores de fecha que revisamos en Mobbin.
 Exploraciones de mediana fidelidad: propuestas de selector de fecha en un prototipo navegable hecho con Claude.
 :::
 
+El prototipo estuvo listo en un par de horas y lo probé en el celular, también con otras personas. Así aparecen detalles que en Figma no se notan, como el scroll al seleccionar o qué tan claras quedan las fechas elegidas.
+
 ### Evaluación de alternativas
 
-Después de varias iteraciones y revisiones con el equipo de diseño, llegué a dos propuestas finalistas.
+Después de varias iteraciones y revisiones con el equipo de diseño, llegué a dos propuestas finalistas, las que se sentían más intuitivas al usarlas.
 
 :::figura
 ![Alternativa A: hoja de filtros única con producto, tipo, estado y fecha](/videos/proyectos/racional-movimientos/alternativa-a-hoja-filtros.mp4)
 
-**Alternativa A · Elegida**
-
-Todos los filtros juntos en una sola hoja, para aplicarlos de una vez.
+**Propuesta A (elegida)**
 :::
 
 :::figura
 ![Alternativa B: barra de chips con una hoja por filtro y filtros aplicados como chips](/videos/proyectos/racional-movimientos/alternativa-b-barra-chips.mp4)
 
-**Alternativa B · Descartada**
-
-Cada filtro se aplica por separado y se quita más rápido, pero suma más botones a la vista.
+**Propuesta B (descartada)**
 :::
 
-:::titulo 04. Solución
+La A reúne todos los filtros en una sola hoja y la B los deja a la vista, con cada filtro aplicado por separado. Aunque la B hacía más fácil quitar los que ya estaban aplicados, elegimos la A porque la pantalla se veía más limpia y tenía todos los filtros juntos, para aplicarlos de una vez.
+
+:::titulo 03. Solución
 Filtros por fecha y producto, y exportación en CSV
 :::
 
@@ -88,13 +88,11 @@ Filtros por fecha y producto, y exportación en CSV
 
 ![Pantallas principales: rango de fechas, filtros por producto y tipo, lista filtrada y exportación](/images/proyectos/racional-movimientos/pantallas-principales.png "Pantallas principales")
 
-:::titulo 05. Conclusiones
+:::titulo 04. Conclusiones
 Mejoras pequeñas de alto impacto para los usuarios más activos
 :::
 
-No siempre es necesario desarrollar grandes funcionalidades para mejorar la experiencia de un producto. Para quienes utilizan Racional a diario, poder exportar sus movimientos significa dedicar menos tiempo a tareas manuales y repetitivas que forman parte de la gestión de sus inversiones.
-
-Simplificar estas tareas cotidianas también es una forma de cuidar la experiencia de nuestros usuarios más activos y darles razones para seguir utilizando el producto.
+No siempre es necesario desarrollar grandes funcionalidades para mejorar la experiencia de un producto. Para quienes utilizan Racional a diario, poder exportar sus movimientos significa dedicar menos tiempo a tareas manuales y repetitivas que forman parte de la gestión de sus inversiones. Simplificar estas tareas cotidianas también es una forma de cuidar la experiencia de nuestros usuarios más activos y darles razones para seguir utilizando el producto.
 
 Una vez implementada la solución, propondría evaluar:
 
