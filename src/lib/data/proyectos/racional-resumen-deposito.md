@@ -31,40 +31,62 @@ Queríamos que antes de confirmar el depósito, los usuarios supieran cuánto se
 A los principiantes el desglose no les servía, pero los avanzados lo pedían
 :::
 
-En pruebas de usabilidad con 111 usuarios, vimos que el desglose por acción aportaba poco a principiantes, pero algunos usuarios avanzados necesitaban verlo. Por eso, dejamos la información básica del depósito a primera vista y el desglose a un clic.
-
 ### Pruebas en Useberry
 
-Se testearon 3 pantallas, cada una con sus datos por separado.
+Hicimos una prueba no moderada en Useberry con 111 personas. Cada una vio una de las tres propuestas, así que cada pantalla la evaluaron unas 37 personas. Con esa muestra, los resultados sirven para ver tendencias y priorizar, no para afirmar diferencias exactas entre propuestas.
+
+Primero se mostraba el flujo y después el detalle de la pantalla, con un efecto blur. Con eso a la vista, les preguntábamos qué datos les servirían y cuáles les sobrarían. Para separar a principiantes de avanzados usamos una pregunta de autopercepción al comienzo de la encuesta, donde cada persona se definía a sí misma.
 
 ![Las tres propuestas de resumen que se testearon](/images/proyectos/racional-resumen-deposito/pantallas-testeadas.png "Propuestas A, B y C")
 
 ![Recorrido de la prueba en Useberry](/videos/proyectos/racional-resumen-deposito/prueba-useberry-v2.mp4 "Recorrido de la prueba en Useberry")
 
+### Qué encontramos y qué decidimos
+
+La pantalla es un momento de verificación: la persona ya decidió cuánto depositar y solo quiere confirmar que todo está bien. Por eso lo que más buscó fue el costo y el destino de su plata.
+
 ::::columnas 2
 :::tarjeta
-Quieren ver la comisión para quedarse tranquilos
+**Quieren ver la comisión para quedarse tranquilos**
 
 <small>7 de cada 10 la pidió.</small>
+
+La comisión quedó en la primera capa, porque para algunas personas ver CLP 0 es lo que las deja tranquilas.
 :::
 :::tarjeta
-Saber que son "5 ETFs" no les basta, quieren saber cuáles
+**Saber que son "5 ETFs" no les basta, quieren saber cuáles**
 
 <small>De quienes vieron solo "5 ETFs", 6 de cada 10 prefirió la pantalla con los nombres.</small>
+
+Saber en qué se invierte fue lo que más pesó al comparar pantallas, así que se priorizó mostrarlo.
 :::
 :::tarjeta
-Al avanzado le sobra el riesgo, al que recién empieza no
+**Al avanzado le sobra el riesgo, al que recién empieza no**
 
 <small>Lo pidió la mitad de los principiantes y 1 de cada 3 avanzados.</small>
+
+El riesgo se dejó visible aunque a los avanzados les sobre, porque quien recién empieza no sabe que existe si queda escondido.
 :::
 :::tarjeta
-Lo que no conocen hay que explicárselo
+**Lo que no conocen hay que explicárselo**
 
 <small>Cerca de 3 de cada 10 no entendió "Reinversión de caja" o le sobró.</small>
+
+"Reinversión de caja" pasó al desglose con un texto informativo, idea que propuso un usuario.
+:::
+:::tarjeta
+**Las cuotas y el precio les importan a quienes quieren calcular**
+
+Quedaron en el desglose, a un clic.
+:::
+:::tarjeta
+**Según los datos, la forma de pago saldría de la pantalla**
+
+Se mantiene en algunos estados por requerimiento de producto.
 :::
 ::::
 
-La pantalla es un momento de verificación: la persona ya decidió cuánto depositar y solo quiere confirmar que todo está bien. Por eso lo que más buscó fue el costo y el destino de su plata. La comisión quedó en la primera capa porque para algunas personas ver CLP 0 es lo que las deja tranquilas. Saber en qué se invierte fue lo que más pesó al comparar pantallas, así que se priorizó mostrarlo, y las cuotas y el precio quedaron en el desglose para quien quiera calcular. El riesgo se dejó visible aunque a los avanzados les sobre, porque quien recién empieza no sabe que existe si queda escondido. "Reinversión de caja" pasó al desglose con un texto informativo, idea que propuso un usuario. La forma de pago, que según los datos saldría de la pantalla, se mantiene en algunos estados por requerimiento de producto. Además, quienes se sintieron menos seguros pidieron más detalle y no menos, por eso la información se ordenó en capas en vez de quitarse.
+Además, quienes se sintieron menos seguros pidieron más detalle y no menos. Por eso la información se ordenó en capas en vez de quitarse: lo básico a primera vista y el desglose a un clic.
 
 :::titulo 04. Solución
 Información por capas: lo básico a primera vista y el detalle para quien lo busca
