@@ -79,7 +79,7 @@ Reglas:
 
 El sitio está en español y en inglés. El botón de idioma (ícono `Languages` + "EN"/"ES") va en la nav junto al del tema, en desktop y mobile.
 
-- **Store**: `src/lib/stores/lang.js` (`lang`, `toggleLang`, `initLang`). El HTML se prerenderiza en español; `initLang()` (en `onMount` de `+layout.svelte`) aplica el idioma guardado en `localStorage` (`lang`) y actualiza `<html lang>`. El store parte siempre en `'es'` para que la hidratación calce con el HTML estático.
+- **Store**: `src/lib/stores/lang.js` (`lang`, `toggleLang`, `initLang`). El HTML se prerenderiza en español; `initLang()` (en `onMount` de `+layout.svelte`) aplica el idioma guardado en `localStorage` (`lang`) y actualiza `<html lang>`. Un link con `?lang=en` (o `?lang=es`) manda sobre lo guardado, para compartir el sitio ya en inglés (ej. `/portfolio-june-2026/?lang=en`, o un caso: `/proyectos/{slug}?lang=en#k=CLAVE`). El store parte siempre en `'es'` para que la hidratación calce con el HTML estático.
 - **Textos de interfaz** (nav, footer, botones, hero, PasswordGate…): diccionario en `src/lib/i18n/ui.js`. En componentes: `import { t } from '$lib/i18n/ui.js'` y `{$t('clave')}`. Nunca escribas texto visible suelto en un componente: agrégalo al diccionario en ambos idiomas. Si falta la clave en inglés se muestra la española.
 - **Proyectos**: `src/lib/data/projects.en.js` tiene, por slug, los campos de texto en inglés (`label`, `title`, `desc`, `ficha`, `meta`, `imageLabel`, `tags`, `content`) y pisa a `projects.js` con `localizeProject()` / `localizedProjects(lang)`. El cuerpo en inglés de cada caso vive en `src/lib/data/proyectos/en/{slug}.md` (mismas imágenes y bloques; se traduce el texto, los alt, los pies y las etiquetas de `:::anotada`). **Si cambias un caso en español, actualiza también su versión en inglés.** La página de proyecto (`+page.js`) renderiza ambos idiomas y el `.svelte` elige según `$lang`.
 - **Sobre mí**: `src/lib/data/about.en.js`, misma forma que `about.js` (`aboutFor(lang)`).
@@ -88,7 +88,7 @@ El sitio está en español y en inglés. El botón de idioma (ícono `Languages`
 
 ## Navegación y contacto
 
-- Nav: logo "Panchi" en cursiva (`--font-display`, como el nombre del hero), Inicio, Proyectos (desplegable), Sobre mí y Contacto, más los botones de idioma y tema. El DS **no** va en la nav: se llega desde un link discreto "DS" al final del footer.
+- Nav: logo "Panchi" en cursiva (`--font-display`, como el nombre del hero), Inicio, Proyectos (desplegable), Sobre mí y Contacto, más los botones de idioma y tema. En mobile, idioma y tema van juntos en un menú "Ajustes" (último ítem de la barra, se abre hacia arriba alineado a la derecha). El DS **no** va en la nav: se llega desde un link discreto "DS" al final del footer.
 - **Contacto** (`routes/contacto/+page.svelte`): filas `ContactAction` para copiar el correo, abrir WhatsApp (`wa.me` con un mensaje inicial) y abrir LinkedIn. Los datos viven en `src/lib/data/contact.js`.
 
 ## Página de sistema de diseño

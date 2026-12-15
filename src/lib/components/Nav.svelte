@@ -5,11 +5,11 @@
   import { localizedProjects } from '$lib/data/projects.js';
   import { lang, toggleLang } from '$lib/stores/lang.js';
   import { t } from '$lib/i18n/ui.js';
-  import { ChevronDown, House, LayoutGrid, User, Mail, Sun, Moon, Languages } from '@lucide/svelte';
+  import { ChevronDown, House, LayoutGrid, User, Mail, Sun, Moon, Languages, Settings2 } from '@lucide/svelte';
   import Icon from './Icon.svelte';
 
   let projects = $derived(localizedProjects($lang));
-  let openDropdown = $state(null); // 'proyectos' | null
+  let openDropdown = $state(null); // 'proyectos' | 'ajustes' | null
 
   // Ruta actual sin el base path, para comparar estados activos
   let path = $derived($page.url.pathname.replace(base, '') || '/');
@@ -110,15 +110,27 @@
     <span>{$t('nav.contacto')}</span>
   </a>
 
-  <button class="mobile-nav-item" onclick={toggleLang} aria-label={$t('nav.cambiarIdioma')} lang={$lang === 'es' ? 'en' : 'es'}>
-    <Icon icon={Languages} size="md" />
-    <span>{$t('nav.idioma')}</span>
-  </button>
-
-  <button class="mobile-nav-item" onclick={toggleTheme} aria-label={$t('nav.cambiarTema')}>
-    {#if $theme === 'dark'}<Icon icon={Sun} size="md" />{:else}<Icon icon={Moon} size="md" />{/if}
-    <span>{$t('nav.tema')}</span>
-  </button>
+  <!-- Idioma y tema van juntos en un menú, para no ocupar dos lugares de la barra -->
+  <div class="nav-dropdown-wrap mobile-wrap">
+    <button
+      class="mobile-nav-item"
+      aria-expanded={openDropdown === 'ajustes'}
+      aria-haspopup="menu"
+      onclick={() => toggle('ajustes')}
+    >
+      <Icon icon={Settings2} size="md" />
+      <span>{$t('nav.ajustes')}</span>
+    </button>
+    <div class="nav-dropdown nav-dropdown--up mobile-dd mobile-dd--end" class:open={openDropdown === 'ajustes'} role="menu">
+      <button class="dd-btn" role="menuitem" onclick={() => { toggleLang(); closeAll(); }} lang={$lang === 'es' ? 'en' : 'es'}>
+        <Icon icon={Languages} size="md" />
+        {$t('nav.idioma')}
+      </button>
+      <button class="dd-btn" role="menuitem" onclick={() => { toggleTheme(); closeAll(); }}>
+        {#if $theme === 'dark'}<Icon icon={Sun} size="md" />{$t('nav.modoClaro')}{:else}<Icon icon={Moon} size="md" />{$t('nav.modoOscuro')}{/if}
+      </button>
+    </div>
+  </div>
 </nav>
 
 <style>
@@ -265,6 +277,26 @@
     cursor: pointer;
     transition: background var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default);
   }
+  /* Opciones-botón del menú de ajustes (mobile): mismo aspecto que los links */
+  .dd-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-gap-xs);
+    width: 100%;
+    padding: var(--spacing-inset-xs) var(--spacing-inset-md);
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    font-size: var(--size-sm);
+    color: var(--text-secondary);
+    text-align: left;
+    cursor: pointer;
+    --icon-color: var(--icon-secondary);
+  }
+  .dd-btn:hover {
+    background: var(--bg-neutral-secondary);
+    color: var(--text-primary);
+  }
   .nav-dropdown a:hover {
     background: var(--bg-neutral-secondary);
     color: var(--text-primary);
@@ -343,6 +375,9 @@
   /* Inicio es el primer ítem: el menú se alinea a la izquierda para no salirse de la pantalla */
   .mobile-dd--start { left: 0; transform: translateY(4px); }
   .mobile-dd--start.open { transform: translateY(0); }
+  /* Ajustes es el último ítem: el menú se alinea a la derecha */
+  .mobile-dd--end { left: auto; right: 0; transform: translateY(4px); }
+  .mobile-dd--end.open { transform: translateY(0); }
 
   /* ── Responsive ── */
   @media (max-width: 900px) {

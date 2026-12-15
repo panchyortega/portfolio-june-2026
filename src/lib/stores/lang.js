@@ -15,9 +15,13 @@ let ready = false;
 export function initLang() {
   if (!browser || ready) return;
   ready = true;
+  // Un link con ?lang=en (o ?lang=es) manda sobre lo guardado: sirve para
+  // compartir el portafolio ya en inglés. Queda guardado para el resto de la visita.
+  const fromUrl = new URLSearchParams(location.search).get('lang');
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
-  if (saved === 'en') lang.set('en');
+  const initial = LANGS.includes(fromUrl) ? fromUrl : saved;
+  if (initial === 'en') lang.set('en');
   lang.subscribe((value) => {
     try { localStorage.setItem('lang', value); } catch (e) {}
     document.documentElement.lang = value;
