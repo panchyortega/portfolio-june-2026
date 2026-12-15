@@ -10,9 +10,11 @@
   import Button from '$lib/components/Button.svelte';
   import { ArrowLeft, ArrowRight } from '@lucide/svelte';
   import Icon from '$lib/components/Icon.svelte';
+  import { lang } from '$lib/stores/lang.js';
+  import { t } from '$lib/i18n/ui.js';
 
   let { data } = $props();
-  let { project, html, toc, readingTime, prev, next } = $derived(data);
+  let { project, html, toc, readingTime, prev, next } = $derived(data[$lang] ?? data.es);
 
   let proseEl;
 
@@ -36,7 +38,7 @@
 </script>
 
 <svelte:head>
-  <title>{project.title} — Fran Ortega</title>
+  <title>{project.title} — {$t('site.name')}</title>
   <meta name="description" content={project.desc} />
 </svelte:head>
 
@@ -57,8 +59,8 @@
   </article>
 
   <nav class="project-nav">
-    <Button variant="ghost" href={`${base}/proyectos/${prev.slug}`}><Icon icon={ArrowLeft} size="md" /> Anterior</Button>
-    <Button variant="primary" href={`${base}/proyectos/${next.slug}`}>Siguiente <Icon icon={ArrowRight} size="md" /></Button>
+    <Button variant="ghost" href={`${base}/proyectos/${prev.slug}`}><Icon icon={ArrowLeft} size="md" /> {$t('proyecto.anterior')}</Button>
+    <Button variant="primary" href={`${base}/proyectos/${next.slug}`}>{$t('proyecto.siguiente')} <Icon icon={ArrowRight} size="md" /></Button>
   </nav>
 </ContentLayout>
 

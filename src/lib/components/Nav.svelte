@@ -2,11 +2,14 @@
   import { base } from '$app/paths';
   import { page } from '$app/stores';
   import { theme, toggleTheme } from '$lib/stores/theme.js';
-  import { projects } from '$lib/data/projects.js';
+  import { localizedProjects } from '$lib/data/projects.js';
+  import { lang, toggleLang } from '$lib/stores/lang.js';
+  import { t } from '$lib/i18n/ui.js';
   import { heroVersion, HERO_VERSIONS } from '$lib/stores/heroVersion.js';
-  import { ChevronDown, House, LayoutGrid, User, Palette, Sun, Moon } from '@lucide/svelte';
+  import { ChevronDown, House, LayoutGrid, User, Palette, Sun, Moon, Languages } from '@lucide/svelte';
   import Icon from './Icon.svelte';
 
+  let projects = $derived(localizedProjects($lang));
   let openDropdown = $state(null); // 'inicio' | 'proyectos' | null
 
   // Ruta actual sin el base path, para comparar estados activos
@@ -38,7 +41,7 @@
 
 <!-- ── Nav desktop ── -->
 <nav class="nav">
-  <a href="{base}/" class="nav-logo type-body">Fran Ortega</a>
+  <a href="{base}/" class="nav-logo type-body">{$t('site.name')}</a>
 
   <div class="nav-left">
     <div class="nav-dropdown-wrap">
@@ -48,7 +51,7 @@
         aria-expanded={openDropdown === 'inicio'}
         onclick={() => toggle('inicio')}
       >
-        Inicio <Icon icon={ChevronDown} size="sm" class="chevron" />
+        {$t('nav.inicio')} <Icon icon={ChevronDown} size="sm" class="chevron" />
       </button>
       <div class="nav-dropdown" class:open={openDropdown === 'inicio'}>
         {#each HERO_VERSIONS as v}
@@ -56,7 +59,7 @@
             href="{base}/"
             class:selected={$heroVersion === v.id}
             onclick={() => pickHero(v.id)}
-          >{v.label} <span class="dd-note">{v.note}</span></a>
+          >{$lang === 'en' ? v.labelEn : v.label} <span class="dd-note">{$lang === 'en' ? v.noteEn : v.note}</span></a>
         {/each}
       </div>
     </div>
@@ -68,7 +71,7 @@
         aria-expanded={openDropdown === 'proyectos'}
         onclick={() => toggle('proyectos')}
       >
-        Proyectos <Icon icon={ChevronDown} size="sm" class="chevron" />
+        {$t('nav.proyectos')} <Icon icon={ChevronDown} size="sm" class="chevron" />
       </button>
       <div class="nav-dropdown" class:open={openDropdown === 'proyectos'}>
         {#each projects as p}
@@ -80,12 +83,15 @@
       </div>
     </div>
 
-    <a href="{base}/sobre-mi" class="nav-btn" class:active={path === '/sobre-mi'}>Sobre mí</a>
+    <a href="{base}/sobre-mi" class="nav-btn" class:active={path === '/sobre-mi'}>{$t('nav.sobreMi')}</a>
     <a href="{base}/sistema" class="nav-btn" class:active={path === '/sistema'}>DS</a>
   </div>
 
   <div class="nav-right">
-    <button class="nav-btn nav-btn-icon" onclick={toggleTheme} title="Cambiar tema" aria-label="Cambiar tema">
+    <button class="nav-btn nav-btn-lang" onclick={toggleLang} title={$t('nav.cambiarIdioma')} aria-label={$t('nav.cambiarIdioma')} lang={$lang === 'es' ? 'en' : 'es'}>
+      <Icon icon={Languages} size="md" /><span>{$t('nav.idiomaCorto')}</span>
+    </button>
+    <button class="nav-btn nav-btn-icon" onclick={toggleTheme} title={$t('nav.cambiarTema')} aria-label={$t('nav.cambiarTema')}>
       {#if $theme === 'dark'}<Icon icon={Sun} size="md" />{:else}<Icon icon={Moon} size="md" />{/if}
     </button>
   </div>
@@ -101,7 +107,7 @@
       onclick={() => toggle('inicio')}
     >
       <Icon icon={House} size="md" />
-      <span>Inicio</span>
+      <span>{$t('nav.inicio')}</span>
     </button>
     <div class="nav-dropdown nav-dropdown--up mobile-dd mobile-dd--start" class:open={openDropdown === 'inicio'}>
       {#each HERO_VERSIONS as v}
@@ -109,7 +115,7 @@
           href="{base}/"
           class:selected={$heroVersion === v.id}
           onclick={() => pickHero(v.id)}
-        >{v.label} <span class="dd-note">{v.note}</span></a>
+        >{$lang === 'en' ? v.labelEn : v.label} <span class="dd-note">{$lang === 'en' ? v.noteEn : v.note}</span></a>
       {/each}
     </div>
   </div>
@@ -122,7 +128,7 @@
       onclick={() => toggle('proyectos')}
     >
       <Icon icon={LayoutGrid} size="md" />
-      <span>Proyectos</span>
+      <span>{$t('nav.proyectos')}</span>
     </button>
     <div class="nav-dropdown nav-dropdown--up mobile-dd" class:open={openDropdown === 'proyectos'}>
       {#each projects as p}
@@ -136,7 +142,7 @@
 
   <a href="{base}/sobre-mi" class="mobile-nav-item" class:active={path === '/sobre-mi'}>
     <Icon icon={User} size="md" />
-    <span>Sobre mí</span>
+    <span>{$t('nav.sobreMi')}</span>
   </a>
 
   <a href="{base}/sistema" class="mobile-nav-item" class:active={path === '/sistema'}>
@@ -144,9 +150,14 @@
     <span>DS</span>
   </a>
 
-  <button class="mobile-nav-item" onclick={toggleTheme} aria-label="Cambiar tema">
+  <button class="mobile-nav-item" onclick={toggleLang} aria-label={$t('nav.cambiarIdioma')} lang={$lang === 'es' ? 'en' : 'es'}>
+    <Icon icon={Languages} size="md" />
+    <span>{$t('nav.idioma')}</span>
+  </button>
+
+  <button class="mobile-nav-item" onclick={toggleTheme} aria-label={$t('nav.cambiarTema')}>
     {#if $theme === 'dark'}<Icon icon={Sun} size="md" />{:else}<Icon icon={Moon} size="md" />{/if}
-    <span>Tema</span>
+    <span>{$t('nav.tema')}</span>
   </button>
 </nav>
 
@@ -228,6 +239,16 @@
     --icon-color: var(--icon-primary);
   }
   .nav-btn[aria-expanded='true'] :global(.chevron) { transform: rotate(180deg); }
+
+  /* Idioma: ícono + código del idioma al que se cambia (EN / ES) */
+  .nav-btn-lang {
+    height: 36px;
+    padding: 0 var(--spacing-inset-sm) 0 var(--spacing-inset-xs);
+    gap: var(--spacing-gap-2xs);
+    font-size: var(--size-sm);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-snug);
+  }
 
   .nav-btn-icon {
     width: 36px;

@@ -1,4 +1,5 @@
 <script>
+  import { t } from '$lib/i18n/ui.js';
   import { base } from '$app/paths';
   import { onMount } from 'svelte';
 
@@ -153,10 +154,10 @@
 
 <div class="duo" bind:this={duo}>
   <div class="ph back" bind:this={phBack}>
-    <img src="{base}/images/home/paisaje.jpg" alt="Paisaje de dunas y humedal" width="960" height="720" loading="eager" />
+    <img src="{base}/images/home/paisaje.jpg" alt={$t('clasico.paisaje')} width="960" height="720" loading="eager" />
   </div>
   <div class="ph front" bind:this={phFront}>
-    <img src="{base}/images/home/foto-fran.jpg" alt="Retrato de Fran Ortega" width="720" height="1126" loading="eager" />
+    <img src="{base}/images/home/foto-fran.jpg" alt={$t('clasico.retrato')} width="720" height="1126" loading="eager" />
   </div>
   <span class="clip" aria-hidden="true"></span>
   <div class="fx" bind:this={fxLayer} aria-hidden="true"></div>

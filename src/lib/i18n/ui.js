@@ -1,0 +1,120 @@
+import { derived } from 'svelte/store';
+import { lang } from '$lib/stores/lang.js';
+
+/*
+  Textos de interfaz (nav, footer, botones, etiquetas fijas) en ambos idiomas.
+  En componentes: `import { t } from '$lib/i18n/ui.js'` y `{$t('nav.inicio')}`.
+  Si falta una clave en inglés, se muestra la versión en español.
+  El contenido (proyectos, Sobre mí) no va acá: vive en src/lib/data/*.en.js
+  y en src/lib/data/proyectos/en/.
+*/
+export const ui = {
+  es: {
+    'site.name': 'Fran Ortega',
+    'site.description': 'Portfolio de Fran Ortega, Product Designer en Santiago, Chile.',
+    'nav.inicio': 'Inicio',
+    'nav.proyectos': 'Proyectos',
+    'nav.sobreMi': 'Sobre mí',
+    'nav.ds': 'DS',
+    'nav.tema': 'Tema',
+    'nav.cambiarTema': 'Cambiar tema',
+    'nav.idioma': 'English',
+    'nav.idiomaCorto': 'EN',
+    'nav.cambiarIdioma': 'Switch to English',
+    'footer.sistema': 'Sistema de diseño',
+    'footer.hecho': 'Hecho con SvelteKit',
+    'home.proyectos': 'Proyectos',
+    'layout.enEstaPagina': 'En esta página',
+    'toc.aria': 'Tabla de contenidos',
+    'header.volver': 'Volver',
+    'proyecto.anterior': 'Anterior',
+    'proyecto.siguiente': 'Siguiente',
+    'about.experiencia': 'Experiencia',
+    'about.educacion': 'Educación',
+    'about.habilidades': 'Habilidades',
+    'about.titulo': 'Sobre mí',
+    'exp.como': 'Cómo trabajé',
+    'exp.logro': 'Qué se logró',
+    'exp.aprendi': 'Qué aprendí',
+    'gate.titulo': 'Casos de estudio privados',
+    'gate.texto': 'Algunos proyectos tienen información confidencial. Ingresa la clave para verlos.',
+    'gate.clave': 'Clave',
+    'gate.error': 'Esa no es la clave, intenta de nuevo.',
+    'gate.ayuda': '¿No tienes la clave? Pídemela y te la comparto.',
+    'hero.role': 'en Racional, Santiago',
+    'hero.bio': 'Diseño productos que se entienden a la primera. Parto investigando antes de dibujar, ordeno lo complejo hasta que se vuelve simple y uso IA donde de verdad ahorra pasos.',
+    'hero.aria': 'Escritorio interactivo',
+    'hero.chat': 'Claudio, ayúdame!!',
+    'hero.pilot': 'Portaminas Pilot azul',
+    'hero.gel': 'Lápiz gel negro',
+    'hero.lampara': 'Lámpara',
+    'hero.halloween': 'Yo disfrazada de bruja, Halloween 2005',
+    'hero.cursor': 'Sticker cursor pixel',
+    'hero.estrella': 'Sticker estrella',
+    'hero.destello': 'Sticker destello',
+    'hero.ia': 'Sticker hecho con IA, revisado por mí',
+    'hero.ia1': 'HECHO CON IA',
+    'hero.ia2': 'REVISADO POR MÍ',
+    'clasico.eyebrow': 'UX/UI Designer — Santiago, Chile',
+    'clasico.titulo': 'Diseño de productos que tienen sentido.',
+    'clasico.bio': 'Trabajo en el espacio entre UX y sistemas de diseño, con interés en cómo la IA puede integrarse de forma significativa en la experiencia.',
+    'clasico.paisaje': 'Paisaje de dunas y humedal',
+    'clasico.retrato': 'Retrato de Fran Ortega'
+  },
+  en: {
+    'site.description': 'Portfolio of Fran Ortega, Product Designer based in Santiago, Chile.',
+    'nav.inicio': 'Home',
+    'nav.proyectos': 'Projects',
+    'nav.sobreMi': 'About me',
+    'nav.tema': 'Theme',
+    'nav.cambiarTema': 'Change theme',
+    'nav.idioma': 'Español',
+    'nav.idiomaCorto': 'ES',
+    'nav.cambiarIdioma': 'Cambiar a español',
+    'footer.sistema': 'Design system',
+    'footer.hecho': 'Made with SvelteKit',
+    'home.proyectos': 'Projects',
+    'layout.enEstaPagina': 'On this page',
+    'toc.aria': 'Table of contents',
+    'header.volver': 'Back',
+    'proyecto.anterior': 'Previous',
+    'proyecto.siguiente': 'Next',
+    'about.experiencia': 'Experience',
+    'about.educacion': 'Education',
+    'about.habilidades': 'Skills',
+    'about.titulo': 'About me',
+    'exp.como': 'How I worked',
+    'exp.logro': 'What we achieved',
+    'exp.aprendi': 'What I learned',
+    'gate.titulo': 'Private case studies',
+    'gate.texto': 'Some projects include confidential information. Enter the code to see them.',
+    'gate.clave': 'Code',
+    'gate.error': "That's not the code, please try again.",
+    'gate.ayuda': "Don't have the code? Ask me and I'll share it.",
+    'hero.role': 'at Racional, Santiago',
+    'hero.bio': 'I design products that make sense the first time. I start with research before drawing, I untangle complex things until they feel simple, and I use AI where it actually saves steps.',
+    'hero.aria': 'Interactive desk',
+    'hero.chat': 'Claude, help me!!',
+    'hero.pilot': 'Blue Pilot mechanical pencil',
+    'hero.gel': 'Black gel pen',
+    'hero.lampara': 'Lamp',
+    'hero.halloween': 'Me dressed as a witch, Halloween 2005',
+    'hero.cursor': 'Pixel cursor sticker',
+    'hero.estrella': 'Star sticker',
+    'hero.destello': 'Sparkle sticker',
+    'hero.ia': 'Sticker: made with AI, reviewed by me',
+    'hero.ia1': 'MADE WITH AI',
+    'hero.ia2': 'REVIEWED BY ME',
+    'clasico.eyebrow': 'UX/UI Designer — Santiago, Chile',
+    'clasico.titulo': 'Designing products that make sense.',
+    'clasico.bio': 'I work between UX and design systems, with a focus on how AI can fit into the experience in a meaningful way.',
+    'clasico.paisaje': 'Landscape of dunes and wetland',
+    'clasico.retrato': 'Portrait of Fran Ortega'
+  }
+};
+
+export function tr(l, key) {
+  return ui[l]?.[key] ?? ui.es[key] ?? key;
+}
+
+export const t = derived(lang, ($lang) => (key) => tr($lang, key));

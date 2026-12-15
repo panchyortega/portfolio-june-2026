@@ -1,4 +1,5 @@
 <script>
+  import { t } from '$lib/i18n/ui.js';
   /**
    * Table of Contents con scroll-spy.
    * @prop {Array<{text: string, id: string, depth: number}>} items
@@ -114,7 +115,7 @@
   }
 </script>
 
-<nav class="toc" aria-label="Tabla de contenidos">
+<nav class="toc" aria-label={$t('toc.aria')}>
   <ul class="toc-list">
     {#each items as item}
       <li>

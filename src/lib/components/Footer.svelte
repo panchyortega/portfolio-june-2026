@@ -1,5 +1,6 @@
 <script>
   import { base } from '$app/paths';
+  import { t } from '$lib/i18n/ui.js';
 
   const year = new Date().getFullYear();
 </script>
@@ -7,17 +8,17 @@
 <footer>
   <div class="footer-inner">
     <div>
-      <p class="footer-name type-h3">Fran Ortega</p>
+      <p class="footer-name type-h3">{$t('site.name')}</p>
       <p class="footer-tagline type-small">Product Designer</p>
     </div>
     <nav class="footer-links">
-      <a class="footer-link type-small" href="{base}/">Inicio</a>
-      <a class="footer-link type-small" href="{base}/sobre-mi">Sobre mí</a>
-      <a class="footer-link type-small" href="{base}/sistema">Sistema de diseño</a>
+      <a class="footer-link type-small" href="{base}/">{$t('nav.inicio')}</a>
+      <a class="footer-link type-small" href="{base}/sobre-mi">{$t('nav.sobreMi')}</a>
+      <a class="footer-link type-small" href="{base}/sistema">{$t('footer.sistema')}</a>
     </nav>
   </div>
   <div class="footer-bottom type-caption">
-    © {year} Fran Ortega — Hecho con SvelteKit
+    © {year} {$t('site.name')} — {$t('footer.hecho')}
   </div>
 </footer>
 

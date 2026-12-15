@@ -1,19 +1,22 @@
 <script>
-  import { intro, experience, education, skills } from '$lib/data/about.js';
+  import { aboutFor } from '$lib/data/about.js';
+  import { lang } from '$lib/stores/lang.js';
+  import { t } from '$lib/i18n/ui.js';
   import ContentLayout from '$lib/components/ContentLayout.svelte';
   import PageHeader from '$lib/components/PageHeader.svelte';
   import ExperienceItem from '$lib/components/ExperienceItem.svelte';
   import Tag from '$lib/components/Tag.svelte';
 
-  const toc = [
-    { text: 'Experiencia', id: 'experiencia', depth: 2 },
-    { text: 'Educación', id: 'educacion', depth: 2 },
-    { text: 'Habilidades', id: 'habilidades', depth: 2 }
-  ];
+  let { intro, experience, education, skills } = $derived(aboutFor($lang));
+  let toc = $derived([
+    { text: $t('about.experiencia'), id: 'experiencia', depth: 2 },
+    { text: $t('about.educacion'), id: 'educacion', depth: 2 },
+    { text: $t('about.habilidades'), id: 'habilidades', depth: 2 }
+  ]);
 </script>
 
 <svelte:head>
-  <title>Sobre mí — Francisca Ortega</title>
+  <title>{$t('about.titulo')} — Francisca Ortega</title>
   <meta name="description" content={intro.bio} />
 </svelte:head>
 
@@ -21,7 +24,7 @@
   <PageHeader title={intro.name} subtitle={intro.bio} />
 
   <section class="section" id="experiencia">
-    <h2 class="section-title type-h2">Experiencia</h2>
+    <h2 class="section-title type-h2">{$t('about.experiencia')}</h2>
     <div class="exp-list">
       {#each experience as exp}
         <ExperienceItem {exp} />
@@ -30,7 +33,7 @@
   </section>
 
   <section class="section" id="educacion">
-    <h2 class="section-title type-h2">Educación</h2>
+    <h2 class="section-title type-h2">{$t('about.educacion')}</h2>
     <div class="edu-list">
       {#each education as edu}
         <div class="edu-item">
@@ -43,7 +46,7 @@
   </section>
 
   <section class="section" id="habilidades">
-    <h2 class="section-title type-h2">Habilidades</h2>
+    <h2 class="section-title type-h2">{$t('about.habilidades')}</h2>
     <div class="skills-grid">
       {#each skills as group}
         <div class="skill-group">

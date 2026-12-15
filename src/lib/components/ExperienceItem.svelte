@@ -1,5 +1,6 @@
 <script>
   import Tag from './Tag.svelte';
+  import { t } from '$lib/i18n/ui.js';
 
   /**
    * Experience Item — una experiencia laboral
@@ -25,15 +26,15 @@
 
   <div class="exp-blocks">
     <div class="exp-block">
-      <p class="exp-block-title type-label">Cómo trabajé</p>
+      <p class="exp-block-title type-label">{$t('exp.como')}</p>
       <p class="exp-block-text type-body">{exp.como}</p>
     </div>
     <div class="exp-block">
-      <p class="exp-block-title type-label">Qué se logró</p>
+      <p class="exp-block-title type-label">{$t('exp.logro')}</p>
       <p class="exp-block-text type-body">{exp.logro}</p>
     </div>
     <div class="exp-block">
-      <p class="exp-block-title type-label">Qué aprendí</p>
+      <p class="exp-block-title type-label">{$t('exp.aprendi')}</p>
       <p class="exp-block-text type-body">
         <strong class="exp-lead">{exp.aprendi.lead}</strong>
         {exp.aprendi.rest}

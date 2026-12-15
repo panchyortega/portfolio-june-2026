@@ -1,6 +1,7 @@
 <script>
   import { ArrowLeft, Clock } from '@lucide/svelte';
   import Icon from './Icon.svelte';
+  import { t } from '$lib/i18n/ui.js';
 
   /**
    * Page Header — encabezado consistente de páginas internas.
@@ -16,7 +17,7 @@
 <header class="page-header">
   {#if backHref}
     <a href={backHref} class="back-link type-label">
-      <Icon icon={ArrowLeft} size="sm" /> Volver
+      <Icon icon={ArrowLeft} size="sm" /> {$t('header.volver')}
     </a>
   {/if}
 

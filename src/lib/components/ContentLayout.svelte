@@ -1,5 +1,6 @@
 <script>
   import TableOfContents from './TableOfContents.svelte';
+  import { t } from '$lib/i18n/ui.js';
 
   /**
    * Layout de 3 columnas: sidebar izq | contenido | TOC der.
@@ -25,7 +26,7 @@
   <aside class="col col-right">
     {#if tocItems.length}
       <div class="sticky">
-        <p class="toc-title type-label">En esta página</p>
+        <p class="toc-title type-label">{$t('layout.enEstaPagina')}</p>
         <TableOfContents items={tocItems} />
       </div>
     {/if}

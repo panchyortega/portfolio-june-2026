@@ -6,10 +6,10 @@ import { writable } from 'svelte/store';
   Para sumar una propuesta: agrégala a HERO_VERSIONS y a la home (+page.svelte).
 */
 export const HERO_VERSIONS = [
-  { id: 'minimo', label: 'Foto + stickers', note: 'Actual' },
-  { id: 'columna', label: 'Escritorio + columna', note: 'Anterior' },
-  { id: 'escritorio', label: 'Escritorio + grilla', note: 'Grilla' },
-  { id: 'clasico', label: 'Texto + fotos', note: 'Antigua' }
+  { id: 'minimo', label: 'Foto + stickers', note: 'Actual', labelEn: 'Photo + stickers', noteEn: 'Current' },
+  { id: 'columna', label: 'Escritorio + columna', note: 'Anterior', labelEn: 'Desk + column', noteEn: 'Previous' },
+  { id: 'escritorio', label: 'Escritorio + grilla', note: 'Grilla', labelEn: 'Desk + grid', noteEn: 'Grid' },
+  { id: 'clasico', label: 'Texto + fotos', note: 'Antigua', labelEn: 'Text + photos', noteEn: 'Oldest' }
 ];
 
 export const heroVersion = writable(HERO_VERSIONS[0].id);

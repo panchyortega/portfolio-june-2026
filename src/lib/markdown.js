@@ -235,6 +235,13 @@ function flujoHtml(tokens, parser) {
  * Desde 560px de ancho las etiquetas se ven a los lados; bajo eso quedan solo
  * los puntos, que se tocan para abrir su etiqueta (todo dentro del marco).
  */
+let currentLang = 'es'; // idioma de la página que se está renderizando (lo fija renderMarkdown)
+// Textos accesibles que emite el markdown (aria-label de controles)
+const A11Y = {
+  es: { anotada: 'Imagen con anotaciones', imagen: 'Imagen', zoomHelp: 'Usa scroll o los controles para hacer zoom, arrastra para mover.', alejar: 'Alejar', acercar: 'Acercar', restablecer: 'Restablecer' },
+  en: { anotada: 'Annotated image', imagen: 'Image', zoomHelp: 'Scroll or use the controls to zoom, drag to move.', alejar: 'Zoom out', acercar: 'Zoom in', restablecer: 'Reset' }
+};
+const a11y = (k) => A11Y[currentLang]?.[k] ?? A11Y.es[k];
 let currentBase = ''; // base path de la página que se está renderizando (lo fija renderMarkdown)
 const ANNOT_FRAME = 3 / 2; // proporción fija del marco
 const ANNOT_PHONE_H = 82.8; // alto de la imagen, en % del alto del marco
@@ -270,7 +277,7 @@ function annotadaHtml(token) {
 
   const figure = (
     `<figure class="content-image">` +
-      `<div class="annot" role="group" aria-label="Imagen con anotaciones${alt ? ': ' + alt : ''}">` +
+      `<div class="annot" role="group" aria-label="${a11y('anotada')}${alt ? ': ' + alt : ''}">` +
         `<div class="annot-frame zoom-image" data-fixed-ratio style="aspect-ratio: 3 / 2">` +
           `<div class="zoom-dots"></div>` +
           `<div class="zoom-canvas">` +
@@ -281,9 +288,9 @@ function annotadaHtml(token) {
           `</div>` +
           `<span class="zoom-level">100%</span>` +
           `<div class="zoom-controls">` +
-            `<button type="button" data-act="out" aria-label="Alejar">${lucideSvg('minus')}</button>` +
-            `<button type="button" data-act="in" aria-label="Acercar">${lucideSvg('plus')}</button>` +
-            `<button type="button" data-act="reset" aria-label="Restablecer">${lucideSvg('rotate-ccw')}</button>` +
+            `<button type="button" data-act="out" aria-label="${a11y('alejar')}">${lucideSvg('minus')}</button>` +
+            `<button type="button" data-act="in" aria-label="${a11y('acercar')}">${lucideSvg('plus')}</button>` +
+            `<button type="button" data-act="reset" aria-label="${a11y('restablecer')}">${lucideSvg('rotate-ccw')}</button>` +
           `</div>` +
         `</div>` +
       `</div>` +
@@ -372,9 +379,10 @@ function escapeHtml(str = '') {
  * Si ambos dan lo mismo, muestra un solo número.
  * @param {string} md - contenido markdown
  * @param {{ title?: string, desc?: string }} [opts] - título y bajada del proyecto
+ * @param {'es'|'en'} [lang] - idioma del texto ("min de lectura" / "min read")
  * @returns {string} ej: "2–4 min de lectura"
  */
-export function readingTime(md, { title = '', desc = '' } = {}) {
+export function readingTime(md, { title = '', desc = '' } = {}, lang = 'es') {
   // Los comentarios HTML (huecos pendientes) no se ven, así que no cuentan
   const src = (md || '').replace(/<!--[\s\S]*?-->/g, '');
   // Solo cuentan palabras de verdad (no flechas, viñetas ni símbolos sueltos)
@@ -417,7 +425,8 @@ export function readingTime(md, { title = '', desc = '' } = {}) {
   const minutes = (text) => Math.max(1, Math.round(count(text) / 200 + mediaSeconds / 60));
   const min = minutes([title, desc, ...headings, ...captions].join(' '));
   const max = minutes([title, desc, visible].join(' '));
-  return min >= max ? `${max} min de lectura` : `${min}–${max} min de lectura`;
+  const suffix = lang === 'en' ? 'min read' : 'min de lectura';
+  return min >= max ? `${max} ${suffix}` : `${min}–${max} ${suffix}`;
 }
 
 /**
@@ -428,9 +437,10 @@ export function readingTime(md, { title = '', desc = '' } = {}) {
  * - Antepone `base` a las rutas de imagen que empiezan con "/".
  *
  * @param {string} md
- * @param {{ base?: string }} [opts]
+ * @param {{ base?: string, lang?: 'es'|'en' }} [opts]
  */
-export function renderMarkdown(md, { base = '' } = {}) {
+export function renderMarkdown(md, { base = '', lang = 'es' } = {}) {
+  currentLang = lang;
   if (!md) return { html: '', toc: [] };
   currentBase = base;
 
@@ -458,16 +468,16 @@ export function renderMarkdown(md, { base = '' } = {}) {
     const imgSize = size ? ` width="${size[0]}" height="${size[1]}"` : '';
     const figure = (
       `<figure class="content-image">` +
-        `<div class="zoom-image"${frameStyle} role="group" aria-label="Imagen${alt ? ': ' + alt : ''}. Usa scroll o los controles para hacer zoom, arrastra para mover.">` +
+        `<div class="zoom-image"${frameStyle} role="group" aria-label="${a11y('imagen')}${alt ? ': ' + alt : ''}. ${a11y('zoomHelp')}">` +
           `<div class="zoom-dots"></div>` +
           `<div class="zoom-canvas">` +
             `<img src="${href}" alt="${alt}"${imgSize} loading="lazy" />` +
           `</div>` +
           `<span class="zoom-level">100%</span>` +
           `<div class="zoom-controls">` +
-            `<button type="button" data-act="out" aria-label="Alejar">${lucideSvg('minus')}</button>` +
-            `<button type="button" data-act="in" aria-label="Acercar">${lucideSvg('plus')}</button>` +
-            `<button type="button" data-act="reset" aria-label="Restablecer">${lucideSvg('rotate-ccw')}</button>` +
+            `<button type="button" data-act="out" aria-label="${a11y('alejar')}">${lucideSvg('minus')}</button>` +
+            `<button type="button" data-act="in" aria-label="${a11y('acercar')}">${lucideSvg('plus')}</button>` +
+            `<button type="button" data-act="reset" aria-label="${a11y('restablecer')}">${lucideSvg('rotate-ccw')}</button>` +
           `</div>` +
         `</div>` +
       `</figure>`
@@ -482,7 +492,7 @@ export function renderMarkdown(md, { base = '' } = {}) {
   function renderVideo(token) {
     const raw = token.href || '';
     const src = raw.startsWith('/') ? base + raw : raw;
-    return withCaption(videoMarkup({ src, alt: token.text || '' }), inlineCaption(token.title));
+    return withCaption(videoMarkup({ src, alt: token.text || '', lang: currentLang }), inlineCaption(token.title));
   }
 
   // ![texto](placeholder), ![texto](placeholder "4/3"), ![texto](placeholder "Pie")

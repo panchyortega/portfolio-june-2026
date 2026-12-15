@@ -5,15 +5,15 @@
 -->
 <script>
   import HeroPhotos from './HeroPhotos.svelte';
+  import { t } from '$lib/i18n/ui.js';
 </script>
 
 <section class="hero">
   <div class="hero-text">
-    <p class="eyebrow type-label">UX/UI Designer — Santiago, Chile</p>
-    <h1 class="hero-title">Diseño de productos que tienen sentido.</h1>
+    <p class="eyebrow type-label">{$t('clasico.eyebrow')}</p>
+    <h1 class="hero-title">{$t('clasico.titulo')}</h1>
     <p class="hero-bio type-body-lg">
-      Trabajo en el espacio entre UX y sistemas de diseño, con interés en cómo la
-      IA puede integrarse de forma significativa en la experiencia.
+      {$t('clasico.bio')}
     </p>
   </div>
   <div class="hero-photos">

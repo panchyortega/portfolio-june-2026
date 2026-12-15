@@ -80,3 +80,10 @@ export const skills = [
   { group: 'Herramientas', items: ['Figma', 'Adobe CC', 'Notion', 'HTML/CSS'] },
   { group: 'Metodologías', items: ['Agile / Scrum', 'Kanban', 'Design thinking'] }
 ];
+
+// ── Idiomas ── la versión en inglés vive en about.en.js
+import * as en from './about.en.js';
+
+export function aboutFor(lang = 'es') {
+  return lang === 'en' ? en : { intro, experience, education, skills };
+}

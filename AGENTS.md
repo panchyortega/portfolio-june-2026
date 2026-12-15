@@ -75,6 +75,17 @@ Reglas:
 - **Videos**: se suben a `static/videos/proyectos/{slug}/` (MP4 H.264, idealmente 5–15 MB; GitHub rechaza archivos de más de 100 MB) y se escriben igual que una imagen: `![alt](/videos/proyectos/{slug}/archivo.mp4 "Caption opcional")` (también `.webm`, `.mov`, `.m4v`). `markdown.js` los detecta por la extensión y renderiza un marco propio `.video-frame` (mismo radio que las imágenes, sin el fondo punteado ni el zoom). Siempre en loop y silenciados, sin controles nativos: clic o Espacio pausa/reanuda, y en hover aparece una línea de progreso superpuesta que se arrastra para saltar. Solo se reproducen mientras se ven, y con `prefers-reduced-motion` parten en pausa. El comportamiento y el HTML (`videoMarkup()`) viven en `src/lib/videoFrame.js` (`setupVideos()`, llamado en `onMount` de la página de proyecto); el componente `VideoFrame.svelte` usa ese mismo markup, y los estilos son globales en `src/styles/blocks.css`. Un GIF no se puede pausar ni recorrer: conviértelo a MP4 (`ffmpeg -i in.gif -movflags +faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" out.mp4`).
 - **Diagramas**: bloques ` ```mermaid ` en el markdown se renderizan como diagramas de flujo. Se estilizan con tokens (borde y líneas `--border-accent`, relleno `--bg-neutral-primary`, texto `--text-primary` en `--size-sm` con `--font-body`) vía `themeVariables` leídos en `proyectos/[slug]/+page.svelte`, y se re-renderizan al cambiar de tema. No agregues otros colores ni una sección de simbología.
 
+## Idiomas (español / inglés)
+
+El sitio está en español y en inglés. El botón de idioma (ícono `Languages` + "EN"/"ES") va en la nav junto al del tema, en desktop y mobile.
+
+- **Store**: `src/lib/stores/lang.js` (`lang`, `toggleLang`, `initLang`). El HTML se prerenderiza en español; `initLang()` (en `onMount` de `+layout.svelte`) aplica el idioma guardado en `localStorage` (`lang`) y actualiza `<html lang>`. El store parte siempre en `'es'` para que la hidratación calce con el HTML estático.
+- **Textos de interfaz** (nav, footer, botones, hero, PasswordGate…): diccionario en `src/lib/i18n/ui.js`. En componentes: `import { t } from '$lib/i18n/ui.js'` y `{$t('clave')}`. Nunca escribas texto visible suelto en un componente: agrégalo al diccionario en ambos idiomas. Si falta la clave en inglés se muestra la española.
+- **Proyectos**: `src/lib/data/projects.en.js` tiene, por slug, los campos de texto en inglés (`label`, `title`, `desc`, `ficha`, `meta`, `imageLabel`, `tags`, `content`) y pisa a `projects.js` con `localizeProject()` / `localizedProjects(lang)`. El cuerpo en inglés de cada caso vive en `src/lib/data/proyectos/en/{slug}.md` (mismas imágenes y bloques; se traduce el texto, los alt, los pies y las etiquetas de `:::anotada`). **Si cambias un caso en español, actualiza también su versión en inglés.** La página de proyecto (`+page.js`) renderiza ambos idiomas y el `.svelte` elige según `$lang`.
+- **Sobre mí**: `src/lib/data/about.en.js`, misma forma que `about.js` (`aboutFor(lang)`).
+- `readingTime(md, project, lang)` y `renderMarkdown(md, { base, lang })` reciben el idioma (textos accesibles y "min read").
+- La página `/sistema` (documentación interna del DS) queda solo en español, salvo la nav y el footer.
+
 ## Página de sistema de diseño
 
 `src/routes/sistema/+page.svelte` detecta automáticamente los componentes vía `import.meta.glob`. Si creas un componente nuevo, agrégalo a la lista `documented` (con un ejemplo en el showcase) o a `inContext` (si es estructural como Nav/Footer/ContentLayout). Si no, la página lo marcará en amarillo como "sin documentar".
@@ -140,6 +151,6 @@ borrarlo (queda como registro de por qué se hizo así).
 ## Límites
 
 - No reintroduzcas el sitio viejo (HTML/CSS/JS estáticos): se eliminó, el sitio es 100% SvelteKit en `src/`.
-- No uses `localStorage`/`sessionStorage` salvo el store de tema y el acceso de `PasswordGate`, y siempre con guarda de `browser`.
+- No uses `localStorage`/`sessionStorage` salvo el store de tema, el de idioma y el acceso de `PasswordGate`, y siempre con guarda de `browser`.
 - No agregues dependencias pesadas sin necesidad real.
 - Si algo no calza con la arquitectura de tokens o el flujo de contenido, pregunta antes de improvisar.

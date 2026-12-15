@@ -4,7 +4,9 @@
   const COL = '640px';
   const COL_PROYECTOS = '880px';
   import { base } from '$app/paths';
-  import { projects } from '$lib/data/projects.js';
+  import { localizedProjects } from '$lib/data/projects.js';
+  import { lang } from '$lib/stores/lang.js';
+  import { t } from '$lib/i18n/ui.js';
   import { readingTime } from '$lib/markdown.js';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import HeroDesk from '$lib/components/HeroDesk.svelte';
@@ -20,12 +22,13 @@
     mobile: { photo: [0.3, 0.13, -6], n9: [0.44, 0.065, 12], n2: [0.8, 0.78, 10], pxcur: [0.66, 0.85, -14] }
   };
   const MIN_H = 'clamp(620px, calc(100svh - var(--nav-height)), 700px)';
+  let projects = $derived(localizedProjects($lang));
   let enColumna = $derived($heroVersion === 'columna' || $heroVersion === 'minimo');
 </script>
 
 <svelte:head>
-  <title>Fran Ortega — Product Designer</title>
-  <meta name="description" content="Portfolio de Fran Ortega, Product Designer en Santiago, Chile." />
+  <title>{$t('site.name')} — Product Designer</title>
+  <meta name="description" content={$t('site.description')} />
 </svelte:head>
 
 {#if $heroVersion === 'clasico'}
@@ -40,7 +43,7 @@
 
 <main>
   <section class="projects">
-    <h2 class="projects-title type-h1" class:projects-title--col={enColumna} style={enColumna ? `--col:${COL_PROYECTOS}` : undefined}>Proyectos</h2>
+    <h2 class="projects-title type-h1" class:projects-title--col={enColumna} style={enColumna ? `--col:${COL_PROYECTOS}` : undefined}>{$t('home.proyectos')}</h2>
     {#if enColumna}
       <div class="projects-col" style="--col:{COL_PROYECTOS}">
         {#each projects as p}
@@ -49,7 +52,7 @@
             title={p.title}
             desc={p.ficha?.resumen ?? p.desc}
             chips={p.ficha?.chips ?? []}
-            readingTime={readingTime(p.content, p)}
+            readingTime={readingTime(p.content, p, $lang)}
             image={p.image ? `${base}${p.image}` : undefined}
             imageLabel={p.imageLabel}
           />
@@ -66,7 +69,7 @@
             image={p.image ? `${base}${p.image}` : undefined}
             imageLabel={p.imageLabel}
             tags={p.tags}
-            readingTime={readingTime(p.content, p)}
+            readingTime={readingTime(p.content, p, $lang)}
           />
         {/each}
       </div>

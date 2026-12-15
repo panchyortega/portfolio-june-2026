@@ -26,15 +26,15 @@ function esc(str = '') {
 /**
  * HTML del marco de video. Lo usan markdown.js y VideoFrame.svelte, para que
  * ambos rendericen exactamente lo mismo.
- * @param {{ src: string, alt?: string, caption?: string }} opts - src ya con base
+ * @param {{ src: string, alt?: string, caption?: string, lang?: 'es'|'en' }} opts - src ya con base
  */
-export function videoMarkup({ src, alt = '', caption = '' }) {
+export function videoMarkup({ src, alt = '', caption = '', lang = 'es' }) {
   const a = esc(alt);
   // #t=0.001 hace que se vea el primer cuadro antes de reproducir (también en iOS)
   const url = src.includes('#') ? src : `${src}#t=0.001`;
   return (
     `<figure class="content-video">` +
-      `<div class="video-frame" tabindex="0" role="group" aria-label="Video${a ? ': ' + a : ''}. Clic o Espacio para pausar y reanudar; flechas para avanzar o retroceder.">` +
+      `<div class="video-frame" tabindex="0" role="group" aria-label="Video${a ? ': ' + a : ''}. ${lang === 'en' ? 'Click or press Space to pause and resume; arrow keys to skip forward or back.' : 'Clic o Espacio para pausar y reanudar; flechas para avanzar o retroceder.'}">` +
         `<video src="${esc(url)}" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-label="${a}"></video>` +
         `<span class="video-play" aria-hidden="true">${lucideSvg('play', { fill: true })}</span>` +
         `<div class="video-scrub" aria-hidden="true">` +

@@ -1,4 +1,5 @@
 <script>
+  import { t } from '$lib/i18n/ui.js';
   /**
    * PasswordGate
    * Modal con clave que envuelve los casos de estudio.
@@ -91,9 +92,9 @@
       }}
     >
       <span class="gate-icon"><Icon icon={Lock} size="lg" /></span>
-      <h2 id="gate-title" class="type-h3">Casos de estudio privados</h2>
+      <h2 id="gate-title" class="type-h3">{$t('gate.titulo')}</h2>
       <p class="type-body gate-text">
-        Algunos proyectos tienen información confidencial. Ingresa la clave para verlos.
+        {$t('gate.texto')}
       </p>
       <input
         bind:this={input}
@@ -104,12 +105,12 @@
         inputmode="numeric"
         autocomplete="off"
         maxlength={LENGTH}
-        aria-label="Clave"
+        aria-label={$t('gate.clave')}
         aria-invalid={error}
         aria-describedby="gate-hint"
       />
       <p id="gate-hint" class="type-small gate-hint" aria-live="polite">
-        {error ? 'Esa no es la clave, intenta de nuevo.' : '¿No tienes la clave? Pídemela y te la comparto.'}
+        {error ? $t('gate.error') : $t('gate.ayuda')}
       </p>
     </form>
   </div>

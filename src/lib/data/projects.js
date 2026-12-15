@@ -15,6 +15,7 @@ import ulernMd from './proyectos/ulern.md?raw';
 import auroraMd from './proyectos/aurora.md?raw';
 import glukkoMd from './proyectos/glukko.md?raw';
 import otrosMd from './proyectos/otros.md?raw';
+import { projectsEn } from './projects.en.js';
 
 export const projects = [
   {
@@ -98,30 +99,6 @@ export const projects = [
     content: racionalResumenDeposito
   },
   {
-    slug: 'ucap',
-    image: '/images/proyectos/ucap/portada.png',
-    // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
-    // chips y datos clave. Sin resumen, la fila usa desc.
-    ficha: {
-      resumen: 'RRHH invertía en capacitaciones sin saber si estaban funcionando. Diseñé de punta a punta el dashboard de Ucap, que convierte la participación y los resultados de microprácticas en señales claras para decidir.',
-      chips: ['Edtech', 'B2B', 'IA', 'Dashboards'],
-      datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Empresa', value: 'Ulern' }, { label: 'Industria', value: 'Edtech' }, { label: 'Año', value: '2025' }]
-    },
-    label: 'Ucap: Dashboard',
-    title: 'Ucap: Dashboard',
-    desc: 'Diseño end-to-end de una plataforma B2B de aprendizaje corporativo con IA. Dashboards complejos, visualización de datos y colaboración interdisciplinar.',
-    imageLabel: 'imagen — Ucap Dashboard',
-    tags: [{ label: 'Ulern', variant: 'primary' }, { label: '2025' }],
-    meta: [
-      { label: 'Empresa', value: 'Ulern / Edtech' },
-      { label: 'Año', value: '2025' },
-      { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
-      { label: 'Mi rol', value: 'Product Designer' },
-      { label: 'Herramientas', value: 'Figma · Notion · PrimeVue · Tailwind' }
-    ],
-    content: ucapMd
-  },
-  {
     slug: 'ulern',
     image: '/images/proyectos/ulern/portada.png',
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
@@ -144,6 +121,30 @@ export const projects = [
       { label: 'Herramientas', value: 'Figma · Notion · Whimsical' }
     ],
     content: ulernMd
+  },
+  {
+    slug: 'ucap',
+    image: '/images/proyectos/ucap/portada.png',
+    // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
+    // chips y datos clave. Sin resumen, la fila usa desc.
+    ficha: {
+      resumen: 'RRHH invertía en capacitaciones sin saber si estaban funcionando. Diseñé de punta a punta el dashboard de Ucap, que convierte la participación y los resultados de microprácticas en señales claras para decidir.',
+      chips: ['Edtech', 'B2B', 'IA', 'Dashboards'],
+      datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Empresa', value: 'Ulern' }, { label: 'Industria', value: 'Edtech' }, { label: 'Año', value: '2025' }]
+    },
+    label: 'Ucap: Dashboard',
+    title: 'Ucap: Dashboard',
+    desc: 'Diseño end-to-end de una plataforma B2B de aprendizaje corporativo con IA. Dashboards complejos, visualización de datos y colaboración interdisciplinar.',
+    imageLabel: 'imagen — Ucap Dashboard',
+    tags: [{ label: 'Ulern', variant: 'primary' }, { label: '2025' }],
+    meta: [
+      { label: 'Empresa', value: 'Ulern / Edtech' },
+      { label: 'Año', value: '2025' },
+      { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
+      { label: 'Mi rol', value: 'Product Designer' },
+      { label: 'Herramientas', value: 'Figma · Notion · PrimeVue · Tailwind' }
+    ],
+    content: ucapMd
   },
   {
     slug: 'aurora',
@@ -218,4 +219,19 @@ export const projects = [
 
 export function getProject(slug) {
   return projects.find((p) => p.slug === slug);
+}
+
+// ── Idiomas ──
+// La versión en inglés de cada proyecto vive en projects.en.js (por slug) y
+// pisa solo los campos que define; lo que falte se ve en español.
+export function localizeProject(p, lang = 'es') {
+  const en = lang === 'en' ? projectsEn[p.slug] : null;
+  if (!en) return p;
+  return { ...p, ...en, ficha: p.ficha ? { ...p.ficha, ...(en.ficha || {}) } : en.ficha };
+}
+
+const projectsEnList = projects.map((p) => localizeProject(p, 'en'));
+
+export function localizedProjects(lang = 'es') {
+  return lang === 'en' ? projectsEnList : projects;
 }
