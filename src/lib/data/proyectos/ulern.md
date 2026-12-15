@@ -3,6 +3,8 @@
   Imágenes en static/images/proyectos/ulern/.
 -->
 
+![Tres pantallas de Ulern: resultados de la sesión, desempeño por objetivo y exportación](/images/proyectos/ulern/portada.png)
+
 :::titulo 01. Problema
 Las sesiones de estudio terminaban en un punto muerto
 :::

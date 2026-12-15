@@ -3,6 +3,8 @@
   Spanish version; if you change the case, update both files.
 -->
 
+![New Wiki Casiopea skin on a laptop, showing a course page](/images/proyectos/aurora/portada.png)
+
 :::titulo 01. Context
 A new skin for Chile's largest academic wiki
 :::
