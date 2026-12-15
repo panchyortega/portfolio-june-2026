@@ -79,15 +79,18 @@
 <!-- ── Nav mobile: logo a la izquierda y menú hamburguesa a la derecha ── -->
 <nav class="mobile-nav menu-wrap">
   <a href="{base}/" class="nav-logo" onclick={closeAll}>{$t('site.name')}</a>
-  <button
-    class="nav-btn nav-btn-icon"
-    aria-expanded={openDropdown === 'menu'}
-    aria-controls="menu-mobile"
-    aria-label={openDropdown === 'menu' ? $t('nav.cerrarMenu') : $t('nav.menu')}
-    onclick={() => toggle('menu')}
-  >
-    {#if openDropdown === 'menu'}<Icon icon={X} size="md" />{:else}<Icon icon={Menu} size="md" />{/if}
-  </button>
+  <div class="mobile-right">
+    <a href="{base}/contacto" class="nav-btn" class:active={path === '/contacto'} onclick={closeAll}>{$t('nav.contacto')}</a>
+    <button
+      class="nav-btn nav-btn-icon"
+      aria-expanded={openDropdown === 'menu'}
+      aria-controls="menu-mobile"
+      aria-label={openDropdown === 'menu' ? $t('nav.cerrarMenu') : $t('nav.menu')}
+      onclick={() => toggle('menu')}
+    >
+      {#if openDropdown === 'menu'}<Icon icon={X} size="md" />{:else}<Icon icon={Menu} size="md" />{/if}
+    </button>
+  </div>
 
   <div class="menu-panel" id="menu-mobile" class:open={openDropdown === 'menu'}>
     <a href="{base}/" class="menu-item" class:active={path === '/'} onclick={closeAll}>{$t('nav.inicio')}</a>
@@ -290,6 +293,8 @@
     justify-content: space-between;
     padding: 0 var(--spacing-gutter);
   }
+  /* Contacto pegado a la derecha, junto al menú */
+  .mobile-right { display: flex; align-items: center; gap: var(--spacing-gap-2xs); }
   .mobile-nav .nav-btn-icon { margin-right: calc(var(--spacing-inset-xs) * -1); }
 
   /* Panel que baja bajo la barra, a todo el ancho */

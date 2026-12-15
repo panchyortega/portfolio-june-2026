@@ -2,7 +2,7 @@
 
 export const intro = {
   name: 'Francisca Ortega',
-  bio: 'Diseñadora UX/UI titulada en Diseño con especialización en Interacción de la PUCV. Trabajo en el espacio entre visual design, sistemas de diseño e IA aplicada a experiencia de usuario. Me interesa hacer productos que tengan sentido — para quien los usa y para el negocio que los sostiene.',
+  bio: 'Diseñadora UX/UI de formación, titulada en experiencia de usuario en la PUCV. Trabajo en el espacio entre visual design, sistemas de diseño e IA aplicada a experiencia de usuario. Me interesa hacer productos que tengan sentido — para quien los usa y para el negocio que los sostiene.',
   tags: ['Product Design', 'Design Systems', 'Figma', 'Santiago, Chile', 'Español · English · Italiano']
 };
 
@@ -13,11 +13,11 @@ export const experience = [
     rol: 'Product Designer',
     fecha: '02/2026 — presente',
     tags: ['Fintech', 'Startup', 'Mobile', 'Inversiones', 'Figma', 'Agile'],
-    como: 'Equipo pequeño e interfuncional — diseño, producto y tecnología comparten la misma mesa. Sprints cortos, feedback constante y mucha autonomía. Todo en híbrido, con ritmos rápidos y decisiones que se toman con pocos pero buenos datos.',
-    logro: 'Diseño de flows de inversión, distribución de aportes y onboarding. Construcción del sistema de componentes y tokens en Figma, hoy en uso por el equipo. Colaboración en la definición de producto junto a CEO y Growth.',
+    como: 'Equipo chico donde diseño, producto y tecnología compartimos la misma mesa. Sprints cortos, feedback constante y harta autonomía. Trabajamos híbrido, a buen ritmo, nos basamos mucho en los datos para decidir e iteramos rápido con IA.',
+    logro: 'Lideré el rediseño del programa de referidos, y en los primeros días desde su lanzamiento las cuentas que invierten por primera vez gracias a un referido se multiplicaron por 4. También diseño flujos de inversión, distribución de depósitos y onboarding, y contribuyo al design system de Figma.',
     aprendi: {
-      lead: 'Que en una fintech, la confianza del usuario es el producto.',
-      rest: 'Cada decisión de diseño tiene peso legal, emocional y de negocio al mismo tiempo — y eso lo cambia todo. También aprendí que "simple" es el objetivo más difícil de alcanzar.'
+      lead: 'Que en una fintech la confianza del usuario es innegociable.',
+      rest: 'Cada decisión de diseño pesa a la vez en lo legal, lo emocional y el negocio. También aprendí que hacer algo "simple" es lo más difícil.'
     }
   },
   {
@@ -26,11 +26,11 @@ export const experience = [
     rol: 'UX/UI Designer',
     fecha: '02/2025 — 02/2026',
     tags: ['Edtech', 'Startup', 'Mobile & Web', 'IA', 'Tailwind', 'PrimeVue'],
-    como: 'Única diseñadora dedicada con apoyo ocasional de un senior. Ritmos ágiles, handoff directo con dev y mucha coordinación con perfiles técnicos y de datos. Tres productos en paralelo, cada uno con su propio contexto.',
-    logro: 'Diseño end-to-end de dos de los tres productos de la empresa — incluyendo dashboards de datos complejos y flows de aprendizaje adaptativo generados por IA. Desarrollo y mantención del design system en coordinación con el stack técnico.',
+    como: 'Era la diseñadora junior, con apoyo de una senior. Trabajaba ágil, con handoff directo a dev y mucha coordinación con perfiles técnicos y de datos. Eran tres productos en paralelo, cada uno con perfiles de usuario distintos.',
+    logro: 'Diseñé de punta a punta dos de los tres productos, incluyendo dashboards de datos complejos y flujos de aprendizaje adaptativo generados con IA. También desarrollé y mantuve el design system junto al equipo técnico.',
     aprendi: {
-      lead: 'Que diseñar dashboards sin entender los datos es como decorar una casa sin saber quién va a vivir en ella.',
-      rest: 'Aprendí a hacer las preguntas incómodas antes de abrir Figma — y a que el mejor wireframe a veces es una conversación.'
+      lead: 'Mi primera pega profesional me enseñó a trabajar en equipo.',
+      rest: 'Aprendí a gestionar mi tiempo y mis proyectos, a trabajar con metodologías ágiles, a comunicarme con el equipo y a defender mis ideas. Y absorbí todo lo que pude de la senior.'
     }
   },
   {
@@ -39,11 +39,11 @@ export const experience = [
     rol: 'Graphic & Web Designer',
     fecha: '2022 — 2024',
     tags: ['Web Design', 'Gráfica', 'Clientes directos'],
-    como: 'Empecé a freelancear mientras estudiaba porque la universidad no me daba suficiente y quería ir más lejos. Clientes directos, gestión propia, proyectos simultáneos y aprender haciendo.',
-    logro: 'Diseño de landing pages, sitios web, portafolios y piezas gráficas para clientes de distintas industrias. Proyectos de principio a fin: briefing, propuesta, ejecución y entrega.',
+    como: 'Empecé a freelancear mientras estudiaba porque quería enfrentarme a la práctica con clientes concretos, algo que el entorno controlado de la universidad no me daba. Trabajaba directo con ellos y me organizaba sola, a la par de mis estudios.',
+    logro: 'Diseñé landing pages, sitios web, portafolios y piezas gráficas para clientes de distintas industrias. Me hacía cargo de todo el proceso, desde el briefing y la propuesta hasta la ejecución y la entrega.',
     aprendi: {
-      lead: 'Que el cliente siempre tiene razón... hasta que no la tiene.',
-      rest: 'Aprendí a defender las decisiones de diseño con argumentos reales, y a saber cuándo ceder y cuándo no.'
+      lead: 'A defender mis decisiones de diseño con argumentos reales.',
+      rest: 'Y a saber cuándo ceder ante el cliente y cuándo no.'
     }
   },
   {
@@ -52,18 +52,18 @@ export const experience = [
     rol: 'UX/UI Design Intern',
     fecha: '12/2023 — 01/2024',
     tags: ['SaaS B2B', 'Web', 'Pasantía'],
-    como: 'Primera experiencia en un equipo de producto real. Dos meses cortos pero intensos, trabajando junto a diseñadores y desarrolladores senior en un entorno B2B.',
-    logro: 'Mejoras de navegación y UX en productos digitales. Wireframes, prototipos, testing de usabilidad y apoyo en la construcción del design system y dashboard.',
+    como: 'Fue mi primera experiencia en un equipo de producto real. Dos meses cortos pero intensos, trabajando con gente de marketing y desarrolladores senior en un entorno B2B.',
+    logro: 'Propuse mejoras de navegación y experiencia en un producto digital web. Hice wireframes, prototipos y testing de usabilidad, di los primeros pasos del design system y aporté en uno de los dashboards.',
     aprendi: {
-      lead: 'Que un buen proceso de diseño se nota en el producto, pero también en cómo trabaja el equipo.',
-      rest: 'Mi primera vez viendo un design system en acción — y fue lo que más me enganchó.'
+      lead: 'A perder el miedo a preguntar.',
+      rest: 'Consultaba constantemente a los equipos para comprender el producto. Además fue mi primer acercamiento a los design systems, y me interesaron tanto que desarrollé mi proyecto de título sobre ellos.'
     }
   }
 ];
 
 export const education = [
   {
-    titulo: 'Diseño con especialización en Interacción',
+    titulo: 'Diseñadora titulada con mención en Diseño de Interacción',
     institucion: 'Pontificia Universidad Católica de Valparaíso',
     periodo: '2020 — 2024'
   },
