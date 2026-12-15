@@ -18,7 +18,7 @@ export const projectsEn = {
     ficha: {
       resumen: 'Before, people invited to Racional got money to invest, but since they were new, they didn’t know what to invest in. Now the reward is a random stock that removes that decision, and the animation that reveals it makes the first contact with investing feel like opening a gift instead of filling out paperwork.',
       chips: ['Mobile', 'Fintech'],
-      datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Stage', value: 'Launched · Dec 2026' }, { label: 'First investments', value: '×4' }, { label: 'Sign-ups with code', value: '×2.4' }]
+      datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Stage', value: 'Launched · Dec 2026' }, { label: 'Referrals who deposit', value: 'almost ×3' }, { label: 'Codes used', value: '+70%' }]
     },
     label: 'Racional: Referrals',
     title: 'Referral program',

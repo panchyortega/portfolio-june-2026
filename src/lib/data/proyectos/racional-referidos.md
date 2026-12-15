@@ -186,26 +186,31 @@ Los flujos para invitar a un amigo y para canjear un código con la cuenta ya cr
 ![Ingresar un código con la cuenta ya creada](/videos/proyectos/racional-referidos/codigo-cuenta-creada.mp4 "Experiencia completa")
 
 :::titulo 07. Resultados
-Casi 4 veces más cuentas invirtiendo en los primeros días del lanzamiento
+Los referidos que depositan casi se triplicaron en los primeros días del lanzamiento
 :::
 
-El programa se lanzó en diciembre de 2026. Comparamos sus primeros 5 días, del 1 al 5 de diciembre, con los mismos días de septiembre, octubre y noviembre.
+El programa se lanzó en diciembre de 2026. Comparamos sus primeros días con los mismos días de septiembre, octubre y noviembre.
 
-::::columnas 3
-:::tarjeta dato
-#### ×4
+::::columnas 2
+:::tarjeta
+Los referidos que depositan casi se triplicaron
 
-Más cuentas que hicieron su primer depósito gracias a un referido
+<small>Compara los primeros 11 días de diciembre con los mismos días de septiembre a noviembre, sin contar el premio como depósito.</small>
 :::
-:::tarjeta dato
-#### ×2,4
+:::tarjeta
+Los referidos que hacen su primer depósito subieron cerca de 50%
 
-Más registros con código de referido
+<small>Compara los primeros 11 días de diciembre con los mismos días de septiembre a noviembre. Antes el premio se entregaba sin depósito, y ahora se entrega después del primer depósito.</small>
 :::
-:::tarjeta dato
-#### ×2
+:::tarjeta
+El peso de los referidos entre los clientes nuevos que depositan más que se duplicó
 
-Más códigos personales distintos en uso, señal de que se están sumando referidores nuevos
+<small>Pasó de 12 de cada 100 clientes nuevos a 28 de cada 100, comparando los primeros 9 días de diciembre con el promedio de septiembre a noviembre.</small>
+:::
+:::tarjeta
+Los códigos usados subieron cerca de 70%
+
+<small>Compara los primeros 11 días de diciembre con el promedio de septiembre a noviembre, en los mismos días de cada mes.</small>
 :::
 ::::
 

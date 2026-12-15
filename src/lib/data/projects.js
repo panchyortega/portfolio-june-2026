@@ -25,7 +25,7 @@ export const projects = [
     ficha: {
       resumen: 'Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo y no como un trámite.',
       chips: ['Mobile', 'Fintech'],
-      datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Etapa', value: 'Lanzado · dic 2026' }, { label: 'Primeras inversiones', value: '×4' }, { label: 'Registros con código', value: '×2,4' }]
+      datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Etapa', value: 'Lanzado · dic 2026' }, { label: 'Referidos que depositan', value: 'casi ×3' }, { label: 'Códigos usados', value: '+70%' }]
     },
     label: 'Racional: Referidos',
     title: 'Programa de referidos',

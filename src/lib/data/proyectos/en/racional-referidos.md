@@ -175,26 +175,31 @@ The flows to invite a friend and to redeem a code with an existing account
 ![Enter a code with an existing account](/videos/proyectos/racional-referidos/codigo-cuenta-creada.mp4 "Full experience")
 
 :::titulo 07. Results
-Almost 4 times more accounts investing in the first days after launch
+Referrals who deposit almost tripled in the first days after launch
 :::
 
-The program launched in December 2026. We compared its first 5 days, December 1 to 5, with the same days in September, October and November.
+The program launched in December 2026. We compared its first days with the same days in September, October and November.
 
-::::columnas 3
-:::tarjeta dato
-#### ×4
+::::columnas 2
+:::tarjeta
+Referrals who deposit almost tripled
 
-More accounts that made their first deposit thanks to a referral
+<small>Compares the first 11 days of December with the same days in September to November, without counting the reward as a deposit.</small>
 :::
-:::tarjeta dato
-#### ×2.4
+:::tarjeta
+Referrals who make a first deposit went up by about 50%
 
-More sign-ups with a referral code
+<small>Compares the first 11 days of December with the same days in September to November. Before, the reward was given without a deposit, and now it is given after the first deposit.</small>
 :::
-:::tarjeta dato
-#### ×2
+:::tarjeta
+The share of referrals among new customers who deposit more than doubled
 
-More distinct personal codes in use, a sign that new referrers are joining
+<small>It went from 12 out of every 100 new customers to 28 out of every 100, comparing the first 9 days of December with the September to November average.</small>
+:::
+:::tarjeta
+Codes used went up by about 70%
+
+<small>Compares the first 11 days of December with the September to November average, on the same days of each month.</small>
 :::
 ::::
 
