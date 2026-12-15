@@ -250,7 +250,22 @@
 .hd{position:absolute;width:8px;height:8px;background:#fff;border:1.5px solid #8b5cf6}
 .hd.a{top:-8px;left:-8px}.hd.b{top:-8px;right:-8px}.hd.c{bottom:-8px;left:-8px}.hd.d{bottom:-8px;right:-8px}
 @media(pointer:coarse){.ink{pointer-events:none}}
+/* Entrada muy sutil: el texto sube apenas y aparece; los objetos aparecen
+   escalonados con un mínimo de escala. Usa las propiedades translate/scale
+   (no transform) para no pisar el hover ni el arrastre. */
+.hello>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hello>:nth-child(2){animation-delay:.08s}
+.hello>:nth-child(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;translate:0 8px}}
+.obj .in{animation:appear 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:.25s}
+.obj:nth-of-type(3) .in{animation-delay:.33s}
+.obj:nth-of-type(4) .in{animation-delay:.41s}
+.obj:nth-of-type(5) .in{animation-delay:.49s}
+.obj:nth-of-type(6) .in{animation-delay:.57s}
+.obj:nth-of-type(n+7) .in{animation-delay:.65s}
+@keyframes appear{from{opacity:0;scale:.96}}
   @media (prefers-reduced-motion: reduce) {
     .rec, .ctx i { animation: none; }
+    .hello>*, .obj .in { animation: none; }
   }
 </style>
