@@ -3,7 +3,7 @@
   Spanish version; if you change the case, update both files.
 -->
 
-![New Wiki Casiopea skin on a laptop, showing a course page](/images/proyectos/aurora/portada.png)
+![Aurora design system components morphing into one another: button, search field, radio buttons, tabs, infobox and table of contents, until they assemble the course page on web and mobile](/videos/proyectos/aurora/morph-componentes.mp4)
 
 :::titulo 01. Context
 A new skin for Chile's largest academic wiki

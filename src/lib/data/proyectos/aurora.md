@@ -3,7 +3,7 @@
   Imágenes en static/images/proyectos/aurora/ y videos en static/videos/proyectos/aurora/.
 -->
 
-![Nueva skin de Wiki Casiopea en un computador, con una página de curso abierta](/images/proyectos/aurora/portada.png)
+![Componentes del sistema de diseño de Aurora transformándose uno en otro: botón, buscador, radio buttons, tabs, infobox y tabla de contenidos, hasta armar la página de curso en web y en celular](/videos/proyectos/aurora/morph-componentes.mp4)
 
 :::titulo 01. Contexto
 Una nueva skin para la wiki académica más grande de Chile
