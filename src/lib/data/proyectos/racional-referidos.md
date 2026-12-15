@@ -18,22 +18,18 @@
 El premio ya estaba decidido, mi trabajo fue hacer que funcionara
 :::
 
-Racional es una plataforma de inversiones y su programa de referidos es uno de sus principales canales de adquisición. Cuando llegué, el equipo ya había decidido cambiar el premio: en vez de entregar dinero para invertir, quien invita y quien llega invitado recibirían una acción al azar, para que la persona nueva no tuviera que elegir su primera inversión. También existía un prototipo de ruleta para revelar el premio.
+Racional es una plataforma de inversiones y su programa de referidos es uno de sus principales canales de adquisición. Cuando llegué, el equipo ya había decidido cambiar el premio para que la persona nueva no tuviera que elegir su primera inversión. También existía un prototipo de ruleta para revelar el premio.
 
 ::::columnas 2
 :::tarjeta
 <small>Antes</small>
 
-**Premio en dinero para invertir**
-
-El referido recibía dinero y debía decidir por su cuenta en dónde invertirlo.
+**Dinero para invertir**
 :::
 :::tarjeta
 <small>Después</small>
 
-**Premio de una acción al azar**
-
-Tanto el referido como quien lo invita reciben directamente una acción, sin tener que elegirla.
+**Una acción al azar**
 :::
 ::::
 
@@ -85,9 +81,7 @@ Cuando el flujo estaba casi listo, detecté que una misma persona podía crear v
 Cada punto del onboarding necesitaba su propia versión del programa
 :::
 
-No todas las personas llegan con una invitación ni terminan el onboarding de una vez. Pueden pausarlo, explorar la aplicación o terminarlo sin depositar, así que el programa tenía que funcionar en cualquiera de esos puntos.
-
-Junto a Growth y Desarrollo mapeé los estados en que podía estar una cuenta y qué debía pasar en cada uno. Si la persona está creando su cuenta, conoce los requisitos para descubrir y canjear el premio. Si la dejó incompleta, ve qué pasos le faltan. Si ya verificó su identidad, descubre el premio de inmediato. Y si tiene un premio sin canjear, recibe recordatorios para retomarlo.
+No todas las personas llegan con una invitación ni terminan el onboarding de una vez. Pueden pausarlo, explorar la aplicación o terminarlo sin depositar, así que el programa tenía que funcionar en cualquiera de esos puntos. Junto a Growth y Desarrollo mapeé los estados en que podía estar una cuenta y qué debía pasar en cada uno. Según dónde esté la persona, ve lo que le falta para descubrir y canjear su premio.
 
 ![Pantallas de cuatro estados de la cuenta: durante la creación, cuenta incompleta, identidad verificada y premio pendiente de canje](/images/proyectos/racional-referidos/recorrido-estados-cuenta.png)
 
