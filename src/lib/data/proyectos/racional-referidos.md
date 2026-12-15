@@ -203,15 +203,13 @@ Los flujos para invitar a un amigo y para canjear un código con la cuenta ya cr
 Casi 4 veces más cuentas invirtiendo en los primeros días del lanzamiento
 :::
 
-<!-- PENDIENTE · Precisar el período (cuántos días o semanas) y contra qué se compara (mes anterior o promedio de meses anteriores). -->
-
-El programa se lanzó en diciembre de 2026. Comparamos los primeros días desde el lanzamiento con el mismo período de los meses anteriores.
+El programa se lanzó en diciembre de 2026. Comparamos sus primeros 5 días, del 1 al 5 de diciembre, con los mismos días de septiembre, octubre y noviembre.
 
 ::::columnas 3
 :::tarjeta dato
 #### ×4
 
-Más cuentas que invirtieron por primera vez gracias a un referido
+Más cuentas que hicieron su primer depósito gracias a un referido
 :::
 :::tarjeta dato
 #### ×2,4
@@ -221,7 +219,7 @@ Más registros con código de referido
 :::tarjeta dato
 #### ×2
 
-Más personas compartiendo su código
+Más códigos personales distintos en uso, señal de que se están sumando referidores nuevos
 :::
 ::::
 
