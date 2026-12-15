@@ -105,7 +105,7 @@ El sitio está en español y en inglés. El botón de idioma (ícono `Languages`
 
 ## Layout de páginas internas
 
-Proyecto, Sobre mí y Sistema usan `ContentLayout` (grid de 3 columnas con divisores que llegan al footer) + `PageHeader`. El sidebar izquierdo es opcional (Sobre mí y Sistema lo dejan vacío a propósito). La TOC derecha hace scroll-spy sobre los `id` de los `<h2>`/`<h3>`.
+Proyecto, Sobre mí y Sistema usan `ContentLayout` (grid de 3 columnas con divisores que llegan al footer) + `PageHeader`. El sidebar izquierdo es opcional (Sobre mí y Sistema lo dejan vacío a propósito). La TOC derecha hace scroll-spy sobre los `id` de los `<h2>`/`<h3>`. En mobile esa columna se oculta, y en proyectos y Sobre mí (prop `floatingToc` de `ContentLayout`) el índice pasa a `TocFloating`: un botón redondo con el ícono `List` abajo a la derecha, que se puede arrastrar a cualquier parte (la posición queda solo en memoria) y abre un panel chico (máx. 280 px de ancho y la mitad de la pantalla de alto, con scroll interno) hacia el lado donde hay espacio; los títulos se cortan en una línea y elegir uno cierra el panel. Sistema no lo usa.
 
 ## Ideas futuras (no construidas aún)
 

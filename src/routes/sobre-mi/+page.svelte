@@ -20,7 +20,7 @@
   <meta name="description" content={intro.bio} />
 </svelte:head>
 
-<ContentLayout tocItems={toc}>
+<ContentLayout tocItems={toc} floatingToc>
   <PageHeader title={intro.name} subtitle={intro.bio} />
 
   <section class="section" id="experiencia">

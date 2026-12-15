@@ -42,7 +42,7 @@
   <meta name="description" content={project.desc} />
 </svelte:head>
 
-<ContentLayout tocItems={toc}>
+<ContentLayout tocItems={toc} floatingToc>
   {#snippet left()}
     <MetaCard items={project.meta} />
   {/snippet}
