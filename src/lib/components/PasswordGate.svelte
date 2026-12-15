@@ -11,12 +11,14 @@
    * - Se pide una sola vez: el acceso queda guardado 30 días en este navegador
    *   y se desbloquean todos los casos de estudio.
    * - Link directo para compartir sin modal: {base}/proyectos/slug#k=CLAVE
+   * - Link que SIEMPRE pide la clave: {base}/?privado (lo usa +layout.svelte con
+   *   `forzar`, que ignora el acceso guardado en el navegador)
    */
   import { browser } from '$app/environment';
   import { Lock } from '@lucide/svelte';
   import Icon from './Icon.svelte';
 
-  let { children } = $props();
+  let { children, forzar = false } = $props();
 
   const HASH = '36ab771eba23f49d7ae43af88c601f3de8fccb201250906a4085444ae765f2db'; // sha256 de la clave
   const STORAGE_KEY = 'portfolio-access';
@@ -57,10 +59,12 @@
         history.replaceState(history.state, '', location.pathname + location.search);
         if ((await sha256(decodeURIComponent(match[1]))) === HASH) grant();
       }
-      try {
-        const exp = Number(localStorage.getItem(STORAGE_KEY));
-        if (exp && exp > Date.now()) unlocked = true;
-      } catch {}
+      if (!forzar) {
+        try {
+          const exp = Number(localStorage.getItem(STORAGE_KEY));
+          if (exp && exp > Date.now()) unlocked = true;
+        } catch {}
+      }
       ready = true;
     })();
   });

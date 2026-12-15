@@ -2,22 +2,41 @@
   import '../app.css';
   import Nav from '$lib/components/Nav.svelte';
   import Footer from '$lib/components/Footer.svelte';
+  import PasswordGate from '$lib/components/PasswordGate.svelte';
   import { onMount } from 'svelte';
   import { initLang } from '$lib/stores/lang.js';
 
   let { children } = $props();
 
+  // Con `?privado` en el link, todo el sitio pide la clave (aunque ya se haya
+  // ingresado antes). El link normal queda abierto. El sitio es estático, así que
+  // se decide en el cliente después de hidratar.
+  let privado = $state(false);
+
   // Aplica el idioma guardado después de hidratar (ver stores/lang.js)
-  onMount(initLang);
+  onMount(() => {
+    privado = new URLSearchParams(location.search).has('privado');
+    initLang();
+  });
 </script>
 
-<Nav />
+{#snippet sitio()}
+  <Nav />
 
-<div class="page">
-  {@render children()}
-</div>
+  <div class="page">
+    {@render children()}
+  </div>
 
-<Footer />
+  <Footer />
+{/snippet}
+
+{#if privado}
+  <PasswordGate forzar>
+    {@render sitio()}
+  </PasswordGate>
+{:else}
+  {@render sitio()}
+{/if}
 
 <style>
   .page {

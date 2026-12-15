@@ -95,9 +95,13 @@ El sitio está en español y en inglés. El botón de idioma (ícono `Languages`
 
 `src/routes/sistema/+page.svelte` detecta automáticamente los componentes vía `import.meta.glob`. Si creas un componente nuevo, agrégalo a la lista `documented` (con un ejemplo en el showcase) o a `inContext` (si es estructural como Nav/Footer/ContentLayout). Si no, la página lo marcará en amarillo como "sin documentar".
 
-## Casos de estudio con clave
+## Clave (enlace `?privado`)
 
-`src/routes/proyectos/+layout.svelte` envuelve todos los casos en `PasswordGate`: un modal con clave numérica de 4 dígitos. **Es un gate de UX, no de seguridad**: el sitio es estático y el repo público, así que el contenido se puede leer igual en el código. Sirve para señalar que el trabajo es confidencial (NDA) y para que Google no lo indexe (`noindex`). La home y Sobre mí quedan abiertas.
+Desde dic 2026 el sitio es abierto: los casos ya no piden clave por defecto (`src/routes/proyectos/+layout.svelte` solo pone `noindex`). El componente `PasswordGate` se conserva y se activa **solo** con un link que lleve `?privado`: `src/routes/+layout.svelte` lo detecta en el cliente y envuelve todo el sitio (nav, páginas y footer) en `<PasswordGate forzar>`, que pide la clave siempre, aunque ya se haya ingresado antes (ignora el acceso guardado). Ejemplo: `https://panchyortega.github.io/portfolio-june-2026/?privado`. El link normal sigue sin clave. Funciona en cualquier página (ej. `/proyectos/{slug}?privado`).
+
+### Detalle del gate
+
+`PasswordGate` es un modal con clave numérica de 4 dígitos. **Es un gate de UX, no de seguridad**: el sitio es estático y el repo público, así que el contenido se puede leer igual en el código. Sirve para señalar que el trabajo es confidencial (NDA) y para que Google no lo indexe (`noindex`). La home y Sobre mí quedan abiertas.
 
 - Se pide una vez: al entrar queda guardado 30 días en el navegador y se abren todos los casos.
 - Link directo para compartir sin modal: `/portfolio-june-2026/proyectos/{slug}#k=CLAVE` (la clave se borra de la URL al entrar).
