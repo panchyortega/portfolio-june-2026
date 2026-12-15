@@ -16,7 +16,7 @@ const professional = { label: 'Professional', variant: 'primary' };
 export const projectsEn = {
   'racional-referidos': {
     ficha: {
-      resumen: 'People invited to Racional got money to invest, but didn’t know what to invest it in. I led the redesign so the reward became a random stock revealed with an animation, and accounts making their first investment thanks to a referral grew 4x.',
+      resumen: 'Before, people invited to Racional got money to invest, but since they were new, they didn’t know what to invest in. Now the reward is a random stock that removes that decision, and the animation that reveals it makes the first contact with investing feel like opening a gift instead of filling out paperwork.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Stage', value: 'Launched · Dec 2026' }, { label: 'First investments', value: '×4' }, { label: 'Sign-ups with code', value: '×2.4' }]
     },
@@ -38,7 +38,7 @@ export const projectsEn = {
   },
   'racional-movimientos': {
     ficha: {
-      resumen: 'The most active users copied their transactions by hand and scrolled through their whole history to find a single operation. I spotted the need in an interview, prototyped with AI and designed filters by date and product with CSV export, without touching the existing flows.',
+      resumen: 'An improvement to Racional’s transaction history that lets people find specific transactions and export them to make managing their investments easier.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Team', value: 'Design and Engineering' }, { label: 'Platform', value: 'Mobile' }, { label: 'Stage', value: 'In development' }]
     },
@@ -60,7 +60,7 @@ export const projectsEn = {
   },
   'racional-resumen-deposito': {
     ficha: {
-      resumen: 'When depositing into a portfolio, part of the money stayed uninvested and people only found out afterwards. I designed a summary before confirming, validated with 111 users, which is now being measured in an experiment with three variants.',
+      resumen: 'A screen shown before confirming a deposit in Racional Portfolios: people see how their money will be split and why part of it might stay uninvested.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Product', value: 'Portfolios' }, { label: 'Tests', value: '111 users' }, { label: 'Stage', value: 'Experiment running' }]
     },
@@ -80,7 +80,7 @@ export const projectsEn = {
   },
   ulern: {
     ficha: {
-      resumen: 'Study sessions ended with no sense of achievement and no path to keep going. I designed an ending with clear results, personalized next steps based on performance and export in three formats.',
+      resumen: 'Design of the study session ending screen for Ulern. UX, data-driven animations and learning principles.',
       chips: ['Mobile', 'Edtech'],
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Company', value: 'Ulern' }, { label: 'Industry', value: 'Edtech' }, { label: 'Year', value: '2025' }]
     },
@@ -99,7 +99,7 @@ export const projectsEn = {
   },
   ucap: {
     ficha: {
-      resumen: 'HR invested in training without knowing whether it was working. I designed Ucap’s dashboard end to end, turning participation and micro-practice results into clear signals to make decisions.',
+      resumen: 'End-to-end design of a B2B corporate learning platform powered by AI. Complex dashboards, data visualization and cross-functional collaboration.',
       chips: ['Web', 'Edtech'],
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Company', value: 'Ulern' }, { label: 'Industry', value: 'Edtech' }, { label: 'Year', value: '2025' }]
     },
@@ -118,7 +118,7 @@ export const projectsEn = {
   },
   aurora: {
     ficha: {
-      resumen: 'Wiki Casiopea, Chile’s largest academic wiki, required technical knowledge to edit. I led the design of a simpler interface and its design system, from research to implementation in code.',
+      resumen: 'A complete design system for an academic platform: research, design in Figma and implementation in code.',
       chips: ['Web', 'Design system'],
       datos: [{ label: 'My role', value: 'Lead Designer' }, { label: 'Context', value: 'PUCV thesis' }, { label: 'Research', value: '60 surveys · 12 interviews' }, { label: 'Status', value: 'Delivered' }]
     },
@@ -139,7 +139,7 @@ export const projectsEn = {
   },
   glukko: {
     ficha: {
-      resumen: 'Managing diabetes is exhausting even with treatment. I led the design of an app that reminds people of routines, medication and appointments, from interviews to usability tests in Maze.',
+      resumen: 'A support app for people with diabetes. Research, prototyping and usability testing.',
       chips: ['Mobile', 'Health'],
       datos: [{ label: 'My role', value: 'UX Designer' }, { label: 'Context', value: 'Academic' }, { label: 'Year', value: '2024' }]
     },
@@ -158,7 +158,7 @@ export const projectsEn = {
   },
   otros: {
     ficha: {
-      resumen: 'Graphic pieces, templates, mailing and editorial work, plus Ulern’s PAES Calculator, which grew the app’s daily active users by 47% in its launch week.',
+      resumen: 'Graphic pieces, email marketing, presentations, editorial design and more.',
       chips: [],
       datos: [{ label: 'My role', value: 'Designer' }, { label: 'Context', value: 'Freelance' }, { label: 'Period', value: '2023–2025' }]
     },

@@ -23,7 +23,7 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Quien llegaba invitado a Racional recibía plata para invertir, pero no sabía en qué. Lideré el rediseño para que el premio fuera una acción al azar que se revela con una animación, y las cuentas que hacen su primera inversión gracias a un referido se multiplicaron por 4.',
+      resumen: 'Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo y no como un trámite.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Etapa', value: 'Lanzado · dic 2026' }, { label: 'Primeras inversiones', value: '×4' }, { label: 'Registros con código', value: '×2,4' }]
     },
@@ -50,7 +50,7 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Los usuarios más activos copiaban sus movimientos a mano y recorrían todo el historial para encontrar una operación. Detecté la necesidad en una entrevista, prototipé con IA y diseñé filtros por fecha y producto con exportación a CSV, sin tocar los flujos existentes.',
+      resumen: 'Una mejora al historial de movimientos de Racional que permite encontrar transacciones específicas y exportarlas para facilitar la gestión de las inversiones.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Equipo', value: 'Diseño y Desarrollo' }, { label: 'Plataforma', value: 'Mobile' }, { label: 'Etapa', value: 'En implementación' }]
     },
@@ -77,7 +77,7 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Al depositar en un portafolio, parte de la plata quedaba sin invertir y la gente se enteraba después. Diseñé un resumen previo a confirmar, validado con 111 usuarios, que hoy se mide en un experimento con tres variantes.',
+      resumen: 'Pantalla que se muestra antes de confirmar un depósito en Portafolios de Racional: la persona ve cómo se repartirá su plata y por qué una parte podría quedar sin invertir.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Producto', value: 'Portafolios' }, { label: 'Pruebas', value: '111 usuarios' }, { label: 'Etapa', value: 'Experimento en curso' }]
     },
@@ -104,7 +104,7 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Las sesiones de estudio terminaban sin sensación de logro ni una ruta para seguir. Diseñé un cierre con resultados claros, continuidad personalizada según el desempeño y exportación en tres formatos.',
+      resumen: 'Diseño de la pantalla de cierre de sesión de estudio para Ulern. UX, animaciones con datos y fundamentos pedagógicos.',
       chips: ['Mobile', 'Edtech'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Empresa', value: 'Ulern' }, { label: 'Industria', value: 'Edtech' }, { label: 'Año', value: '2025' }]
     },
@@ -128,7 +128,7 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'RRHH invertía en capacitaciones sin saber si estaban funcionando. Diseñé de punta a punta el dashboard de Ucap, que convierte la participación y los resultados de microprácticas en señales claras para decidir.',
+      resumen: 'Diseño end-to-end de una plataforma B2B de aprendizaje corporativo con IA. Dashboards complejos, visualización de datos y colaboración interdisciplinar.',
       chips: ['Web', 'Edtech'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Empresa', value: 'Ulern' }, { label: 'Industria', value: 'Edtech' }, { label: 'Año', value: '2025' }]
     },
@@ -152,7 +152,7 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Wiki Casiopea, la wiki académica más grande de Chile, exigía conocimiento técnico para editarla. Lideré el diseño de una interfaz más simple y su sistema de diseño, desde la investigación hasta la implementación en código.',
+      resumen: 'Sistema de diseño completo para una plataforma académica: investigación, diseño en Figma e implementación en código.',
       chips: ['Web', 'Sistema de diseño'],
       datos: [{ label: 'Mi rol', value: 'Lead Designer' }, { label: 'Contexto', value: 'Tesis PUCV' }, { label: 'Research', value: '60 encuestas · 12 entrevistas' }, { label: 'Estado', value: 'Entregado' }]
     },
@@ -177,7 +177,7 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Manejar la diabetes es agotador aunque tengas tratamiento. Lideré el diseño de una app que recuerda rutinas, medicamentos y citas, desde entrevistas hasta pruebas de usabilidad en Maze.',
+      resumen: 'Aplicación de soporte para personas con diabetes. Research, prototipado y testing de usabilidad.',
       chips: ['Mobile', 'Salud'],
       datos: [{ label: 'Mi rol', value: 'UX Designer' }, { label: 'Contexto', value: 'Académico' }, { label: 'Año', value: '2024' }]
     },
@@ -200,7 +200,7 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Piezas gráficas, plantillas, mailing y editorial, más la Calculadora PAES de Ulern, que hizo crecer un 47% los usuarios activos diarios de la app la semana de su lanzamiento.',
+      resumen: 'Piezas gráficas, email marketing, presentaciones, diseño editorial y más.',
       chips: [],
       datos: [{ label: 'Mi rol', value: 'Diseñadora' }, { label: 'Contexto', value: 'Freelance' }, { label: 'Período', value: '2023–2025' }]
     },
