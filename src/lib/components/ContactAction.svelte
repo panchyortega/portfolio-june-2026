@@ -3,17 +3,17 @@
   import Icon from './Icon.svelte';
 
   /**
-   * Contact Action — fila de contacto: ícono, título y detalle.
-   * Con `href` es un link (abre en otra pestaña); con `copy` es un botón que
-   * copia ese texto y muestra `copiedLabel` un momento.
-   * @prop {import('svelte').Component} icon - ícono de @lucide/svelte
-   * @prop {string} title - acción (ej: "Escríbeme por WhatsApp")
-   * @prop {string} detail - dato visible (mail, número, perfil)
+   * Contact Action — fila de contacto: texto a la izquierda e ícono al final.
+   * Con `href` es un link que abre en otra pestaña (flecha diagonal); con
+   * `copy` es un botón que copia ese texto (ícono de copiar) y muestra
+   * `copiedLabel` un momento.
+   * @prop {string} label - texto visible (el correo, "LinkedIn"…)
    * @prop {string} [href]
    * @prop {string} [copy] - texto a copiar
    * @prop {string} [copiedLabel] - texto tras copiar (ej: "¡Copiado!")
+   * @prop {string} [ariaLabel] - descripción para lectores de pantalla
    */
-  let { icon, title, detail, href = undefined, copy = undefined, copiedLabel = 'Copiado' } = $props();
+  let { label, href = undefined, copy = undefined, copiedLabel = 'Copiado', ariaLabel = undefined } = $props();
 
   let copied = $state(false);
   let timer;
@@ -37,24 +37,14 @@
 </script>
 
 {#if href}
-  <a class="contact" {href} target="_blank" rel="noopener noreferrer">
-    <span class="contact-icon"><Icon {icon} size="lg" /></span>
-    <span class="contact-text">
-      <span class="contact-title type-body">{title}</span>
-      <span class="contact-detail type-small">{detail}</span>
-    </span>
-    <span class="contact-end"><Icon icon={ArrowUpRight} size="md" /></span>
+  <a class="contact type-body-lg" {href} target="_blank" rel="noopener noreferrer" aria-label={ariaLabel}>
+    <span class="contact-label">{label}</span>
+    <Icon icon={ArrowUpRight} size="md" />
   </a>
 {:else}
-  <button class="contact" type="button" onclick={doCopy}>
-    <span class="contact-icon"><Icon {icon} size="lg" /></span>
-    <span class="contact-text">
-      <span class="contact-title type-body">{title}</span>
-      <span class="contact-detail type-small">{copied ? copiedLabel : detail}</span>
-    </span>
-    <span class="contact-end" class:done={copied} aria-live="polite">
-      {#if copied}<Icon icon={Check} size="md" />{:else}<Icon icon={Copy} size="md" />{/if}
-    </span>
+  <button class="contact type-body-lg" type="button" onclick={doCopy} aria-label={ariaLabel}>
+    <span class="contact-label" aria-live="polite">{copied ? copiedLabel : label}</span>
+    {#if copied}<Icon icon={Check} size="md" />{:else}<Icon icon={Copy} size="md" />{/if}
   </button>
 {/if}
 
@@ -62,53 +52,33 @@
   .contact {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: var(--spacing-gap-md);
     width: 100%;
-    padding: var(--spacing-inset-md) var(--spacing-inset-lg);
-    background: var(--bg-neutral-primary);
-    border: var(--border-width-sm) solid var(--border-neutral-primary);
-    border-radius: var(--radius-loose);
+    padding: var(--spacing-inset-md) 0;
+    background: none;
+    border: none;
+    border-bottom: var(--border-width-sm) solid var(--border-neutral-secondary);
+    border-radius: 0;
     font-family: var(--font-body);
     text-align: left;
     color: var(--text-primary);
+    text-decoration: none;
     cursor: pointer;
-    transition: border-color var(--duration-fast) var(--ease-default), background var(--duration-fast) var(--ease-default);
+    --icon-color: var(--icon-secondary);
+    transition: color var(--duration-fast) var(--ease-default), border-color var(--duration-fast) var(--ease-default);
   }
   .contact:hover {
+    color: var(--text-accent);
     border-color: var(--border-accent);
-    background: var(--bg-accent-subtle);
+    --icon-color: var(--icon-accent);
   }
   .contact:focus-visible {
     outline: var(--border-width-md) solid var(--border-accent);
     outline-offset: var(--border-width-md);
   }
-  .contact-icon {
-    display: flex;
-    flex-shrink: 0;
-    --icon-color: var(--icon-accent);
-  }
-  .contact-text {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-gap-2xs);
-    flex: 1;
+  .contact-label {
     min-width: 0;
-  }
-  .contact-title {
-    font-weight: var(--weight-medium);
-    color: var(--text-primary);
-  }
-  .contact-detail {
-    color: var(--text-secondary);
     overflow-wrap: anywhere;
-  }
-  .contact-end {
-    display: flex;
-    flex-shrink: 0;
-    --icon-color: var(--icon-secondary);
-  }
-  .contact:hover .contact-end,
-  .contact-end.done {
-    --icon-color: var(--icon-accent);
   }
 </style>

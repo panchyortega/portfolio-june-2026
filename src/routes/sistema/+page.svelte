@@ -17,7 +17,8 @@
   import ListItem from '$lib/components/ListItem.svelte';
   import SectionTitle from '$lib/components/SectionTitle.svelte';
   import ContactAction from '$lib/components/ContactAction.svelte';
-  import { Search, ArrowRight, Headset, Mail, MessageCircle } from '@lucide/svelte';
+  import Sticker from '$lib/components/Sticker.svelte';
+  import { Search, ArrowRight, Headset } from '@lucide/svelte';
   import { base } from '$app/paths';
 
   let diagramaEl;
@@ -29,7 +30,7 @@
     .map((p) => p.split('/').pop().replace('.svelte', ''))
     .sort();
 
-  const documented = ['Icon', 'Tag', 'Button', 'Callout', 'ImagePlaceholder', 'ProjectCard', 'MetaCard', 'ExperienceItem', 'Columns', 'DataCard', 'ListItem', 'VideoFrame', 'SectionTitle', 'ContactAction'];
+  const documented = ['Icon', 'Tag', 'Button', 'Callout', 'ImagePlaceholder', 'ProjectCard', 'MetaCard', 'ExperienceItem', 'Columns', 'DataCard', 'ListItem', 'VideoFrame', 'SectionTitle', 'ContactAction', 'Sticker'];
   const inContext = ['Nav', 'PasswordGate', 'Footer', 'TableOfContents', 'ContentLayout', 'PageHeader', 'HeroPhotos', 'HeroDesk', 'HeroClasico', 'ProjectRow', 'ProjectCardTicket', 'ProjectCardSobre', 'ProjectCardClip', 'ProjectCardText', 'ProjectCardPhoto'];
   const missing = allComponents.filter((c) => !documented.includes(c) && !inContext.includes(c));
 
@@ -198,9 +199,13 @@
     <div class="comp-block">
       <p class="comp-name type-label">ContactAction</p>
       <div class="comp-demo full" style="flex-direction:column;align-items:stretch">
-        <ContactAction icon={Mail} title="Copiar mi correo" detail="correo@ejemplo.com" copy="correo@ejemplo.com" copiedLabel="¡Copiado!" />
-        <ContactAction icon={MessageCircle} title="Escríbeme por WhatsApp" detail="+56 9 0000 0000" href="#" />
+        <ContactAction label="correo@ejemplo.com" copy="correo@ejemplo.com" copiedLabel="¡Correo copiado!" />
+        <ContactAction label="LinkedIn" href="#" />
       </div>
+    </div>
+    <div class="comp-block">
+      <p class="comp-name type-label">Sticker</p>
+      <div class="comp-demo"><Sticker variant="estrella" /><Sticker variant="destello" rotate={-12} /></div>
     </div>
     <div class="comp-block">
       <p class="comp-name type-label">Callout</p>

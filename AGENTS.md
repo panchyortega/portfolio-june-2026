@@ -89,7 +89,7 @@ El sitio está en español y en inglés. El botón de idioma (ícono `Languages`
 ## Navegación y contacto
 
 - Nav: logo "Panchi" en cursiva (`--font-display`, como el nombre del hero), Inicio, Proyectos (desplegable), Sobre mí y Contacto, más los botones de idioma y tema. En mobile, idioma y tema van juntos en un menú "Ajustes" (último ítem de la barra, se abre hacia arriba alineado a la derecha). El DS **no** va en la nav: se llega desde un link discreto "DS" al final del footer.
-- **Contacto** (`routes/contacto/+page.svelte`): filas `ContactAction` para copiar el correo, abrir WhatsApp (`wa.me` con un mensaje inicial) y abrir LinkedIn. Los datos viven en `src/lib/data/contact.js`.
+- **Contacto** (`routes/contacto/+page.svelte`): a propósito mínima (decisión de Panchy). Dos columnas: "Contáctame" grande a la izquierda y, a la derecha, solo tres filas `ContactAction` separadas por líneas: el correo con ícono de copiar, "LinkedIn" y "Escríbeme al WhatsApp" (`wa.me` con un mensaje inicial), ambos con flecha diagonal. Bajo 700px se apila. Dos stickers (`Sticker`: destello lila y estrella rosada, los mismos del hero) adornan el título. No agregues bajadas ni más información. `Sticker` es una ilustración: lleva los colores del hero en hex y no cambia con el tema (excepción a la regla de tokens, como los objetos del hero). Los datos viven en `src/lib/data/contact.js`.
 
 ## Página de sistema de diseño
 
