@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { base } from '$app/paths';
-import { projects, localizeProject } from '$lib/data/projects.js';
+import { projects, visibleProjects, localizeProject } from '$lib/data/projects.js';
 import { renderMarkdown } from '$lib/markdown.js';
 
 export function entries() {
@@ -15,8 +15,14 @@ export function load({ params }) {
   // ocurre en el navegador (ver stores/lang.js).
   const byLang = (lang) => {
     const project = localizeProject(projects[idx], lang);
-    const prev = localizeProject(projects[(idx - 1 + projects.length) % projects.length], lang);
-    const next = localizeProject(projects[(idx + 1) % projects.length], lang);
+    // Anterior/siguiente solo entre los visibles (un caso oculto, como Glukko,
+    // salta al último o al primero de la lista).
+    const vis = visibleProjects;
+    const vIdx = vis.findIndex((p) => p.slug === params.slug);
+    const prevP = vIdx === -1 ? vis[vis.length - 1] : vis[(vIdx - 1 + vis.length) % vis.length];
+    const nextP = vIdx === -1 ? vis[0] : vis[(vIdx + 1) % vis.length];
+    const prev = localizeProject(prevP, lang);
+    const next = localizeProject(nextP, lang);
     const { html, toc } = renderMarkdown(project.content, { base, lang });
     return {
       project,

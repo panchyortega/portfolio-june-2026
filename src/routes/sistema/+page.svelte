@@ -193,7 +193,7 @@
     <div class="comp-block">
       <p class="comp-name type-label">Button</p>
       <div class="comp-demo">
-        <Button variant="primary">Primary</Button><Button variant="ghost">Ghost</Button><Button variant="link">Link</Button><Button variant="primary" disabled>Disabled</Button>
+        <Button variant="primary">Primary</Button><Button variant="ghost">Ghost</Button><Button variant="ghost" size="sm">Ghost sm</Button><Button variant="link">Link</Button><Button variant="primary" disabled>Disabled</Button>
       </div>
     </div>
     <div class="comp-block">

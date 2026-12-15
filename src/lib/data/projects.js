@@ -173,6 +173,9 @@ export const projects = [
   },
   {
     slug: 'glukko',
+    // Oculto: se conserva el caso completo (la URL sigue existiendo), pero no sale en la home ni en la navegación.
+    // Una versión resumida vive dentro de 'otros' (sección 05).
+    oculto: true,
     image: '/images/proyectos/glukko/portada.png',
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
@@ -232,6 +235,10 @@ export function localizeProject(p, lang = 'es') {
 
 const projectsEnList = projects.map((p) => localizeProject(p, 'en'));
 
+// Proyectos visibles (home y navegación): sin los marcados `oculto`.
+export const visibleProjects = projects.filter((p) => !p.oculto);
+const visibleEnList = projectsEnList.filter((p) => !p.oculto);
+
 export function localizedProjects(lang = 'es') {
-  return lang === 'en' ? projectsEnList : projects;
+  return lang === 'en' ? visibleEnList : visibleProjects;
 }

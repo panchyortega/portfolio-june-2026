@@ -50,7 +50,7 @@
       </div>
     {/if}
   {:else}
-    <Button variant="primary" icon={Download} onclick={toggle}>{$t('cv.descargar')}</Button>
+    <Button variant="ghost" size="sm" icon={Download} onclick={toggle}>{$t('cv.descargar')}</Button>
     {#if open}
       <div class="menu" role="menu">
         {#each FILES as f}

@@ -6,6 +6,7 @@
    * @prop {'primary' | 'ghost' | 'link'} variant
    * @prop {string} href - si existe, es un enlace
    * @prop {boolean} external - el enlace abre en otra pestaña
+   * @prop {'md' | 'sm'} size - 'sm' es la versión compacta (hero)
    * @prop {boolean} disabled
    * @prop {import('svelte').Component} icon - componente de @lucide/svelte (ej: ArrowRight), va antes del texto
    */
@@ -13,6 +14,7 @@
     variant = 'primary',
     href = undefined,
     external = false,
+    size = 'md',
     disabled = false,
     icon: Icon = undefined,
     onclick = undefined,
@@ -21,13 +23,13 @@
 </script>
 
 {#if href}
-  <a class="btn btn-{variant}" {href} aria-disabled={disabled} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
-    {#if Icon}<IconBox icon={Icon} size="md" />{/if}
+  <a class="btn btn-{variant} btn-{size}" {href} aria-disabled={disabled} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+    {#if Icon}<IconBox icon={Icon} size={size === 'sm' ? 'sm' : 'md'} />{/if}
     {@render children()}
   </a>
 {:else}
-  <button class="btn btn-{variant}" {disabled} {onclick}>
-    {#if Icon}<IconBox icon={Icon} size="md" />{/if}
+  <button class="btn btn-{variant} btn-{size}" {disabled} {onclick}>
+    {#if Icon}<IconBox icon={Icon} size={size === 'sm' ? 'sm' : 'md'} />{/if}
     {@render children()}
   </button>
 {/if}
@@ -52,6 +54,16 @@
       border-color var(--duration-fast) var(--ease-default),
       transform var(--duration-fast) var(--ease-default);
     white-space: nowrap;
+  }
+  /* Compacto: texto sm y menos relleno */
+  .btn-sm {
+    font-size: var(--size-sm);
+    padding: var(--spacing-inset-xs) var(--spacing-inset-md);
+    min-height: 2.125rem; /* misma altura con o sin ícono */
+  }
+  .btn-link.btn-sm {
+    padding-left: 0;
+    padding-right: 0;
   }
   .btn:active {
     transform: scale(0.98);

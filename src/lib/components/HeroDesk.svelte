@@ -166,7 +166,7 @@
        se ubican justo debajo del bloque de texto según su alto. -->
   <div class="hello-cta" style={[textTop && `--hello-top:${textTop}`, textTopMobile && `--hello-top-m:${textTopMobile}`, `--hello-h:${helloH}px`].filter(Boolean).join(';')}>
     <CvDownload />
-    <Button variant="ghost" href={contact.linkedin} external>LinkedIn</Button>
+    <Button variant="ghost" size="sm" href={contact.linkedin} external>LinkedIn</Button>
   </div>
   {/if}
 

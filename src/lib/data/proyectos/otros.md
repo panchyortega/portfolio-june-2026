@@ -74,7 +74,65 @@ Participé en campañas de mailing definiendo flujos de comunicación, desarroll
 
 ![Flujo simple de bienvenida a nuevos usuarios](/images/proyectos/otros/mailing-flujo-bienvenida.png "**Flujo de bienvenida**")
 
-:::titulo 05. Voluntariado PUCV
+:::titulo 05. Glukko
+Una app para que vivir con diabetes sea menos agotador
+:::
+
+Glukko nació en un electivo del último semestre de la carrera, donde propusimos un producto digital para mejorar la calidad de vida de personas con diabetes. Lideré el equipo y usé mi experiencia en Figma para guiar el proceso de diseño, pasando por investigación, entrevistas, prototipado y pruebas de usabilidad.
+
+Aun con tratamiento y conocimiento de la enfermedad, el día a día trae interrupciones en la rutina que generan desmotivación y desgaste emocional. Partimos con entrevistas diseñadas a partir de nuestras hipótesis iniciales, y llegamos a tres hallazgos:
+
+:::item numero-1
+**Desmotivación y estrés**
+<small>La gestión constante afectaba la salud mental, con frustración y ansiedad aun teniendo tratamiento.</small>
+:::
+
+:::item numero-2
+**Dificultad para priorizar**
+<small>Muchas veces debían elegir entre cuidar su salud y cumplir con otras responsabilidades.</small>
+:::
+
+:::item numero-3
+**Acompañamiento a la medida**
+<small>El apoyo de familiares y amigos era importante, pero algunas personas lo valoraban y otras lo sentían excesivo.</small>
+:::
+
+![Notas con los insights de las entrevistas, agrupados por tema](/images/proyectos/glukko/insights-entrevistas.png)
+
+Glukko es una app que ayuda a recordar y manejar las tareas del tratamiento, fomenta rutinas personalizadas y busca que la diabetes sea menos invasiva en la vida diaria.
+
+::::columnas 2
+:::tarjeta
+**Trackers personalizables**
+<small>Medicamentos, insulina, rutinas, citas médicas y síntomas físicos y emocionales.</small>
+:::
+:::tarjeta
+**Alertas y recordatorios**
+<small>Notificaciones configurables para medicamentos, citas y otras tareas.</small>
+:::
+:::tarjeta
+**Estadísticas y progreso**
+<small>Visualización del cumplimiento de los objetivos de salud.</small>
+:::
+:::tarjeta
+**Gestión inmediata**
+<small>Calculadora de carbohidratos y sincronización con el glucómetro.</small>
+:::
+::::
+
+Hicimos wireframes en Figma para mapear todas las acciones posibles dentro de la app, y a partir de ellos un sitemap con el contenido de cada página y la navegación. Coordinarnos fue difícil por nuestros horarios, y eso afectaba las decisiones, sobre todo al definir qué pantallas tendría la app. Por eso diseñé un sistema basado en un único componente que representaba cada página y su contenido, así cualquiera podía actualizar el sitemap de forma entendible. Eso estandarizó el proceso, ahorró tiempo y evitó malentendidos.
+
+![Uso del componente de página para armar el sitemap en Figma](/videos/proyectos/glukko/componente-sitemap.mp4)
+
+Finalmente probamos la app en Maze con tareas como agregar un medicamento a las rutinas, revisar el rendimiento semanal y configurar recordatorios diarios.
+
+![Pantallas de bienvenida, notificación de recordatorio, inicio y datos del día](/images/proyectos/glukko/pantallas-finales-1.png)
+
+![Pantallas de recordatorio de rutinas, perfil, configuración de medicamento y reportes](/images/proyectos/glukko/pantallas-finales-2.png)
+
+Como líder guié a compañeros con menos experiencia en Figma y diseño UX/UI, y enseñé y delegué según las fortalezas de cada uno. La lección más grande fue la importancia de hacer benchmark temprano, que nos habría ahorrado tiempo al definir las características del producto.
+
+:::titulo 06. Voluntariado PUCV
 Diferenciar la convocatoria del programa anual sin perder coherencia
 :::
 
@@ -107,7 +165,7 @@ La Dirección de Innovación y Emprendimiento de la PUCV me pidió las piezas gr
 :::
 ::::
 
-:::titulo 06. Editorial
+:::titulo 07. Editorial
 Un portafolio para postular a un concurso internacional de arquitectura
 :::
 
