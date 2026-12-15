@@ -19,9 +19,9 @@
 
   // textWidth: ancho del bloque de texto central (ej. para calzar con la columna de proyectos)
   // Propuesta 'minimo': only (ids de objetos que se muestran), layout (posiciones propias),
-  // showText (texto del hero), textTop (altura del centro del texto, ej. '55%'), height (alto del hero) y minScale (tamaño mínimo de los objetos en pantallas chicas).
+  // showText (texto del hero), textTop / textTopMobile (altura del centro del texto, ej. '55%'), height / heightMobile (alto del hero; Mobile aplica bajo 700px) y minScale (tamaño mínimo de los objetos en pantallas chicas).
   let helloH = $state(0);
-  let { textWidth = undefined, only = undefined, layout = undefined, showText = true, height = undefined, minScale = 0.5, textTop = undefined } = $props();
+  let { textWidth = undefined, only = undefined, layout = undefined, showText = true, height = undefined, heightMobile = undefined, minScale = 0.5, textTop = undefined, textTopMobile = undefined } = $props();
   const show = (id) => !only || only.includes(id);
 
   let stage;
@@ -155,16 +155,16 @@
   });
 </script>
 
-<section class="desk" bind:this={stage} aria-label={$t('hero.aria')} style={height ? `--desk-h:${height}` : undefined}>
+<section class="desk" bind:this={stage} aria-label={$t('hero.aria')} style={[height && `--desk-h:${height}`, heightMobile && `--desk-h-m:${heightMobile}`].filter(Boolean).join(';') || undefined}>
   {#if showText}
-  <div class="hello" bind:clientHeight={helloH} class:hello-wide={textWidth} style={[textWidth && `--hello-w:${textWidth}`, textTop && `--hello-top:${textTop}`].filter(Boolean).join(';') || undefined}>
+  <div class="hello" bind:clientHeight={helloH} class:hello-wide={textWidth} style={[textWidth && `--hello-w:${textWidth}`, textTop && `--hello-top:${textTop}`, textTopMobile && `--hello-top-m:${textTopMobile}`].filter(Boolean).join(';') || undefined}>
     <h1>Panchi Ortega</h1>
     <p class="role">Product Designer<span>{$t('hero.role')}</span></p>
     <p class="bio">{$t('hero.bio')}</p>
   </div>
   <!-- Botones bajo el texto. Van aparte (arriba del dibujo y de los objetos) para poder hacer clic;
        se ubican justo debajo del bloque de texto según su alto. -->
-  <div class="hello-cta" style="top:calc(var(--hello-top,47%) + {helloH / 2}px + 24px);{textTop ? `--hello-top:${textTop}` : ''}">
+  <div class="hello-cta" style={[textTop && `--hello-top:${textTop}`, textTopMobile && `--hello-top-m:${textTopMobile}`, `--hello-h:${helloH}px`].filter(Boolean).join(';')}>
     <CvDownload />
     <Button variant="ghost" href={contact.linkedin} external>LinkedIn</Button>
   </div>
@@ -215,6 +215,7 @@
   .desk {
     position: relative;
     height: var(--desk-h, clamp(560px, calc(100svh - var(--nav-height)), 860px));
+    --desk-h-fallback: var(--desk-h, clamp(560px, calc(100svh - var(--nav-height)), 860px));
     overflow: hidden;
     touch-action: pan-y;
     user-select: none;
@@ -224,10 +225,13 @@
   .obj :global(svg) { display: block; }
 .hello{position:absolute;left:50%;top:var(--hello-top,47%);transform:translate(-50%,-50%);width:min(560px,86%);text-align:center;z-index:1;pointer-events:none}
 .hello h1{margin:0;font:italic 400 clamp(52px,8vw,92px)/1 var(--font-display);letter-spacing:-.01em}
+@media (max-width:349px){.hello h1{font-size:44px}}
 .role{margin:14px 0 0;font-size:15px;font-weight:600}
 .role span{display:block;font-weight:400;font-size:13px;color:var(--text-secondary);font-style:italic}
-.hello-cta{position:absolute;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:12px;align-items:flex-start;justify-content:center}
+.hello-cta{position:absolute;left:50%;top:calc(var(--hello-top,47%) + var(--hello-h,0px) / 2 + 24px);transform:translateX(-50%);z-index:6;display:flex;gap:12px;align-items:flex-start;justify-content:center}
+@media (max-width:699px){.hello{top:var(--hello-top-m,var(--hello-top,47%))}.hello-cta{top:calc(var(--hello-top-m,var(--hello-top,47%)) + var(--hello-h,0px) / 2 + 24px)}}
 .hello-wide{width:min(var(--hello-w),50%)}
+@media (max-width:699px){.desk{height:var(--desk-h-m,var(--desk-h-fallback))}}
 @media (max-width:700px){.hello-wide{width:86%}}
 .hello-wide .bio{max-width:none;text-wrap:pretty}
 .bio{margin:16px auto 0;max-width:46ch;font-size:16px;color:var(--text-secondary);text-wrap:balance}

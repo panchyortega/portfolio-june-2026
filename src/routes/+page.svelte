@@ -18,10 +18,12 @@
   // stickers de destello, en diagonal: foto + destello arriba a la izquierda, estrella + cursor abajo a la derecha. Los proyectos van igual que en 'columna'.
   const MIN_OBJS = ['photo', 'pxcur', 'n2', 'n9'];
   const MIN_LAYOUT = {
-    web: { photo: [0.18, 0.2, -6, 1.35], n9: [0.258, 0.075, 12], n2: [0.8, 0.66, 10], pxcur: [0.73, 0.79, -14] },
-    mobile: { photo: [0.3, 0.13, -6], n9: [0.44, 0.065, 12], n2: [0.8, 0.78, 10], pxcur: [0.66, 0.85, -14] }
+    web: { photo: [0.18, 0.219, -6, 1.35], n9: [0.258, 0.082, 12], n2: [0.8, 0.722, 10], pxcur: [0.73, 0.864, -14] },
+    mobile: { photo: [0.3, 0.154, -6], n9: [0.44, 0.076, 12], n2: [0.8, 0.9, 10], pxcur: [0.55, 0.9, -14] }
   };
-  const MIN_H = 'clamp(620px, calc(100svh - var(--nav-height)), 700px)';
+  // Alto fijo del hero (web / mobile). Los botones van bajo el texto y el cursor y la estrella quedan debajo de ellos.
+  const MIN_H = '640px';
+  const MIN_H_MOBILE = '590px';
   let projects = $derived(localizedProjects($lang));
   let enColumna = $derived($heroVersion === 'columna' || $heroVersion === 'minimo');
 </script>
@@ -34,7 +36,7 @@
 {#if $heroVersion === 'clasico'}
   <HeroClasico />
 {:else if $heroVersion === 'minimo'}
-  <HeroDesk textWidth={COL} only={MIN_OBJS} layout={MIN_LAYOUT} height={MIN_H} textTop="52%" minScale={0.8} />
+  <HeroDesk textWidth={COL} only={MIN_OBJS} layout={MIN_LAYOUT} height={MIN_H} heightMobile={MIN_H_MOBILE} textTop="56.9%" textTopMobile="47.8%" minScale={0.8} />
 {:else if $heroVersion === 'columna'}
   <HeroDesk textWidth={COL} />
 {:else}
