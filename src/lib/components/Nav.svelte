@@ -5,11 +5,11 @@
   import { localizedProjects } from '$lib/data/projects.js';
   import { lang, toggleLang } from '$lib/stores/lang.js';
   import { t } from '$lib/i18n/ui.js';
-  import { ChevronDown, House, LayoutGrid, User, Mail, Sun, Moon, Languages, Settings2 } from '@lucide/svelte';
+  import { ChevronDown, Sun, Moon, Languages, Menu, X } from '@lucide/svelte';
   import Icon from './Icon.svelte';
 
   let projects = $derived(localizedProjects($lang));
-  let openDropdown = $state(null); // 'proyectos' | 'ajustes' | null
+  let openDropdown = $state(null); // 'proyectos' | 'menu' | null
 
   // Ruta actual sin el base path, para comparar estados activos
   let path = $derived($page.url.pathname.replace(base, '') || '/');
@@ -29,8 +29,11 @@
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
+<!-- composedPath y no target.closest: al abrir el menú el ícono cambia (hamburguesa → X)
+     y el elemento tocado ya no está en el DOM cuando llega este clic -->
 <svelte:document onclick={(e) => {
-  if (!e.target.closest('.nav-dropdown-wrap')) closeAll();
+  const inside = e.composedPath().some((el) => el.classList?.contains('nav-dropdown-wrap') || el.classList?.contains('menu-wrap'));
+  if (!inside) closeAll();
 }} />
 
 <!-- ── Nav desktop ── -->
@@ -73,60 +76,40 @@
   </div>
 </nav>
 
-<!-- ── Nav mobile ── -->
-<nav class="mobile-nav">
-  <a href="{base}/" class="mobile-nav-item" class:active={path === '/'}>
-    <Icon icon={House} size="md" />
-    <span>{$t('nav.inicio')}</span>
-  </a>
+<!-- ── Nav mobile: logo a la izquierda y menú hamburguesa a la derecha ── -->
+<nav class="mobile-nav menu-wrap">
+  <a href="{base}/" class="nav-logo" onclick={closeAll}>{$t('site.name')}</a>
+  <button
+    class="nav-btn nav-btn-icon"
+    aria-expanded={openDropdown === 'menu'}
+    aria-controls="menu-mobile"
+    aria-label={openDropdown === 'menu' ? $t('nav.cerrarMenu') : $t('nav.menu')}
+    onclick={() => toggle('menu')}
+  >
+    {#if openDropdown === 'menu'}<Icon icon={X} size="md" />{:else}<Icon icon={Menu} size="md" />{/if}
+  </button>
 
-  <div class="nav-dropdown-wrap mobile-wrap">
-    <button
-      class="mobile-nav-item"
-      class:active={inProyectos}
-      aria-expanded={openDropdown === 'proyectos'}
-      onclick={() => toggle('proyectos')}
-    >
-      <Icon icon={LayoutGrid} size="md" />
-      <span>{$t('nav.proyectos')}</span>
-    </button>
-    <div class="nav-dropdown nav-dropdown--up mobile-dd" class:open={openDropdown === 'proyectos'}>
-      {#each projects as p}
-        <a
-          href="{base}/proyectos/{p.slug}"
-          class:selected={path === `/proyectos/${p.slug}`}
-        >{p.label}</a>
-      {/each}
-    </div>
-  </div>
+  <div class="menu-panel" id="menu-mobile" class:open={openDropdown === 'menu'}>
+    <a href="{base}/" class="menu-item" class:active={path === '/'} onclick={closeAll}>{$t('nav.inicio')}</a>
 
-  <a href="{base}/sobre-mi" class="mobile-nav-item" class:active={path === '/sobre-mi'}>
-    <Icon icon={User} size="md" />
-    <span>{$t('nav.sobreMi')}</span>
-  </a>
+    <p class="menu-label" class:active={inProyectos}>{$t('nav.proyectos')}</p>
+    {#each projects as p}
+      <a
+        href="{base}/proyectos/{p.slug}"
+        class="menu-item menu-sub"
+        class:active={path === `/proyectos/${p.slug}`}
+        onclick={closeAll}
+      >{p.label}</a>
+    {/each}
 
-  <a href="{base}/contacto" class="mobile-nav-item" class:active={path === '/contacto'}>
-    <Icon icon={Mail} size="md" />
-    <span>{$t('nav.contacto')}</span>
-  </a>
+    <a href="{base}/sobre-mi" class="menu-item" class:active={path === '/sobre-mi'} onclick={closeAll}>{$t('nav.sobreMi')}</a>
+    <a href="{base}/contacto" class="menu-item" class:active={path === '/contacto'} onclick={closeAll}>{$t('nav.contacto')}</a>
 
-  <!-- Idioma y tema van juntos en un menú, para no ocupar dos lugares de la barra -->
-  <div class="nav-dropdown-wrap mobile-wrap">
-    <button
-      class="mobile-nav-item"
-      aria-expanded={openDropdown === 'ajustes'}
-      aria-haspopup="menu"
-      onclick={() => toggle('ajustes')}
-    >
-      <Icon icon={Settings2} size="md" />
-      <span>{$t('nav.ajustes')}</span>
-    </button>
-    <div class="nav-dropdown nav-dropdown--up mobile-dd mobile-dd--end" class:open={openDropdown === 'ajustes'} role="menu">
-      <button class="dd-btn" role="menuitem" onclick={() => { toggleLang(); closeAll(); }} lang={$lang === 'es' ? 'en' : 'es'}>
-        <Icon icon={Languages} size="md" />
-        {$t('nav.idioma')}
+    <div class="menu-prefs">
+      <button class="menu-item menu-pref" onclick={toggleLang} lang={$lang === 'es' ? 'en' : 'es'}>
+        <Icon icon={Languages} size="md" />{$t('nav.idioma')}
       </button>
-      <button class="dd-btn" role="menuitem" onclick={() => { toggleTheme(); closeAll(); }}>
+      <button class="menu-item menu-pref" onclick={toggleTheme}>
         {#if $theme === 'dark'}<Icon icon={Sun} size="md" />{$t('nav.modoClaro')}{:else}<Icon icon={Moon} size="md" />{$t('nav.modoOscuro')}{/if}
       </button>
     </div>
@@ -277,26 +260,6 @@
     cursor: pointer;
     transition: background var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default);
   }
-  /* Opciones-botón del menú de ajustes (mobile): mismo aspecto que los links */
-  .dd-btn {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-gap-xs);
-    width: 100%;
-    padding: var(--spacing-inset-xs) var(--spacing-inset-md);
-    background: none;
-    border: none;
-    font-family: var(--font-body);
-    font-size: var(--size-sm);
-    color: var(--text-secondary);
-    text-align: left;
-    cursor: pointer;
-    --icon-color: var(--icon-secondary);
-  }
-  .dd-btn:hover {
-    background: var(--bg-neutral-secondary);
-    color: var(--text-primary);
-  }
   .nav-dropdown a:hover {
     background: var(--bg-neutral-secondary);
     color: var(--text-primary);
@@ -317,67 +280,89 @@
   /* ── Nav mobile ── */
   .mobile-nav {
     display: none;
-    position: fixed;
-    bottom: 0;
+    position: sticky;
+    top: 0;
+    z-index: 150;
+    height: var(--nav-height);
+    background: var(--bg-neutral-primary);
+    border-bottom: var(--border-width-sm) solid var(--border-neutral-primary);
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--spacing-gutter);
+  }
+  .mobile-nav .nav-btn-icon { margin-right: calc(var(--spacing-inset-xs) * -1); }
+
+  /* Panel que baja bajo la barra, a todo el ancho */
+  .menu-panel {
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
-    height: var(--nav-height-mobile);
+    max-height: calc(100svh - var(--nav-height));
+    overflow-y: auto;
     background: var(--bg-neutral-primary);
-    border-top: var(--border-width-sm) solid var(--border-neutral-primary);
-    z-index: 150;
-    align-items: center;
-    justify-content: space-around;
-    padding: 0 var(--spacing-inset-xs);
+    border-bottom: var(--border-width-sm) solid var(--border-neutral-primary);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    padding: var(--spacing-inset-xs) 0 var(--spacing-inset-md);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity var(--duration-normal) var(--ease-default), transform var(--duration-normal) var(--ease-default), visibility 0s linear var(--duration-normal);
   }
-  .mobile-nav-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--spacing-gap-2xs);
-    padding: var(--spacing-inset-xs) var(--spacing-inset-sm);
-    border-radius: var(--radius-default);
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: var(--font-body);
-    flex: 1;
-    position: relative;
-    transition: background var(--duration-fast) var(--ease-default);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .mobile-nav-item:hover { background: var(--bg-neutral-secondary); }
-  .mobile-nav-item.active { background: var(--bg-accent-subtle); }
-  .mobile-nav-item {
-    color: var(--text-secondary);
-    --icon-color: var(--icon-secondary);
-    transition: background var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default);
-  }
-  .mobile-nav-item.active { color: var(--text-accent); --icon-color: var(--icon-accent); }
-  .mobile-nav-item span {
-    font-size: var(--size-2xs);
-    color: inherit;
-    white-space: nowrap;
+  .menu-panel.open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--duration-normal) var(--ease-default), transform var(--duration-normal) var(--ease-default);
   }
 
-  .mobile-wrap {
-    flex: 1;
+  .menu-item {
     display: flex;
-    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-gap-xs);
+    width: 100%;
+    padding: var(--spacing-inset-sm) var(--spacing-gutter);
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    font-size: var(--size-base);
+    line-height: var(--lh-normal);
+    color: var(--text-primary);
+    --icon-color: var(--icon-secondary);
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
-  .mobile-wrap .mobile-nav-item { width: 100%; }
-  .mobile-dd {
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
-    min-width: 180px;
+  .menu-item:hover { background: var(--bg-neutral-secondary); }
+  .menu-item.active {
+    color: var(--text-accent);
+    font-weight: var(--weight-medium);
   }
-  .mobile-dd.open { transform: translateX(-50%) translateY(0); }
-  /* Inicio es el primer ítem: el menú se alinea a la izquierda para no salirse de la pantalla */
-  .mobile-dd--start { left: 0; transform: translateY(4px); }
-  .mobile-dd--start.open { transform: translateY(0); }
-  /* Ajustes es el último ítem: el menú se alinea a la derecha */
-  .mobile-dd--end { left: auto; right: 0; transform: translateY(4px); }
-  .mobile-dd--end.open { transform: translateY(0); }
+  .menu-label {
+    margin: 0;
+    padding: var(--spacing-inset-sm) var(--spacing-gutter) var(--spacing-inset-2xs);
+    font-size: var(--size-base);
+    color: var(--text-primary);
+  }
+  .menu-label.active { color: var(--text-accent); font-weight: var(--weight-medium); }
+  /* Casos: un nivel más adentro y más chicos */
+  .menu-sub {
+    padding-top: var(--spacing-inset-xs);
+    padding-bottom: var(--spacing-inset-xs);
+    padding-left: calc(var(--spacing-gutter) + var(--spacing-inset-md));
+    font-size: var(--size-sm);
+    color: var(--text-secondary);
+  }
+  .menu-prefs {
+    margin-top: var(--spacing-stack-xs);
+    padding-top: var(--spacing-inset-xs);
+    border-top: var(--border-width-sm) solid var(--border-neutral-primary);
+  }
+  .menu-pref { color: var(--text-secondary); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-panel, .menu-panel.open { transition: none; }
+  }
 
   /* ── Responsive ── */
   @media (max-width: 900px) {

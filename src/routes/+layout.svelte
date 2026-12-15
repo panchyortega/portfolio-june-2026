@@ -23,9 +23,4 @@
   .page {
     min-height: 60vh;
   }
-  @media (max-width: 900px) {
-    :global(body) {
-      padding-bottom: var(--nav-height-mobile);
-    }
-  }
 </style>
