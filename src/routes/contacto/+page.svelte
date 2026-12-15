@@ -1,5 +1,6 @@
 <script>
   import ContactAction from '$lib/components/ContactAction.svelte';
+  import CvDownload from '$lib/components/CvDownload.svelte';
   import Sticker from '$lib/components/Sticker.svelte';
   import { contact } from '$lib/data/contact.js';
   import { t } from '$lib/i18n/ui.js';
@@ -20,6 +21,7 @@
   </div>
 
   <div class="contacto-lista">
+    <CvDownload variant="row" />
     <ContactAction label={contact.email} copy={contact.email} copiedLabel={$t('contacto.copiado')} ariaLabel={$t('contacto.mail')} />
     <ContactAction label="LinkedIn" href={contact.linkedin} />
     <ContactAction label={$t('contacto.whatsapp')} href={`https://wa.me/${contact.whatsapp}?text=${waText}`} />

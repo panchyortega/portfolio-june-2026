@@ -9,6 +9,9 @@
   Excepción de tokens: el home puede usar valores propios (ver AGENTS.md).
 -->
 <script>
+  import CvDownload from './CvDownload.svelte';
+  import Button from './Button.svelte';
+  import { contact } from '$lib/data/contact.js';
   import { t } from '$lib/i18n/ui.js';
   import { base } from '$app/paths';
   import { onMount } from 'svelte';
@@ -17,6 +20,7 @@
   // textWidth: ancho del bloque de texto central (ej. para calzar con la columna de proyectos)
   // Propuesta 'minimo': only (ids de objetos que se muestran), layout (posiciones propias),
   // showText (texto del hero), textTop (altura del centro del texto, ej. '55%'), height (alto del hero) y minScale (tamaño mínimo de los objetos en pantallas chicas).
+  let helloH = $state(0);
   let { textWidth = undefined, only = undefined, layout = undefined, showText = true, height = undefined, minScale = 0.5, textTop = undefined } = $props();
   const show = (id) => !only || only.includes(id);
 
@@ -153,10 +157,16 @@
 
 <section class="desk" bind:this={stage} aria-label={$t('hero.aria')} style={height ? `--desk-h:${height}` : undefined}>
   {#if showText}
-  <div class="hello" class:hello-wide={textWidth} style={[textWidth && `--hello-w:${textWidth}`, textTop && `--hello-top:${textTop}`].filter(Boolean).join(';') || undefined}>
+  <div class="hello" bind:clientHeight={helloH} class:hello-wide={textWidth} style={[textWidth && `--hello-w:${textWidth}`, textTop && `--hello-top:${textTop}`].filter(Boolean).join(';') || undefined}>
     <h1>Panchi Ortega</h1>
     <p class="role">Product Designer<span>{$t('hero.role')}</span></p>
     <p class="bio">{$t('hero.bio')}</p>
+  </div>
+  <!-- Botones bajo el texto. Van aparte (arriba del dibujo y de los objetos) para poder hacer clic;
+       se ubican justo debajo del bloque de texto según su alto. -->
+  <div class="hello-cta" style="top:calc(var(--hello-top,47%) + {helloH / 2}px + 24px);{textTop ? `--hello-top:${textTop}` : ''}">
+    <CvDownload />
+    <Button variant="ghost" href={contact.linkedin} external>LinkedIn</Button>
   </div>
   {/if}
 
@@ -216,6 +226,7 @@
 .hello h1{margin:0;font:italic 400 clamp(52px,8vw,92px)/1 var(--font-display);letter-spacing:-.01em}
 .role{margin:14px 0 0;font-size:15px;font-weight:600}
 .role span{display:block;font-weight:400;font-size:13px;color:var(--text-secondary);font-style:italic}
+.hello-cta{position:absolute;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:12px;align-items:flex-start;justify-content:center}
 .hello-wide{width:min(var(--hello-w),50%)}
 @media (max-width:700px){.hello-wide{width:86%}}
 .hello-wide .bio{max-width:none;text-wrap:pretty}

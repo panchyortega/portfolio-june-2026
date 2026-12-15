@@ -5,12 +5,14 @@
    * Si recibe `href` se renderiza como <a>, si no como <button>.
    * @prop {'primary' | 'ghost' | 'link'} variant
    * @prop {string} href - si existe, es un enlace
+   * @prop {boolean} external - el enlace abre en otra pestaña
    * @prop {boolean} disabled
    * @prop {import('svelte').Component} icon - componente de @lucide/svelte (ej: ArrowRight), va antes del texto
    */
   let {
     variant = 'primary',
     href = undefined,
+    external = false,
     disabled = false,
     icon: Icon = undefined,
     onclick = undefined,
@@ -19,7 +21,7 @@
 </script>
 
 {#if href}
-  <a class="btn btn-{variant}" {href} aria-disabled={disabled}>
+  <a class="btn btn-{variant}" {href} aria-disabled={disabled} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
     {#if Icon}<IconBox icon={Icon} size="md" />{/if}
     {@render children()}
   </a>
