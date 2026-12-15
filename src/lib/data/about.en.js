@@ -49,7 +49,7 @@ export const experience = [
   },
   {
     id: 'cortexia',
-    empresa: 'Cortexia',
+    empresa: 'Analitic Cortexia',
     rol: 'UX/UI Design Intern',
     fecha: '12/2023 — 01/2024',
     tags: ['B2B SaaS', 'Web', 'Internship'],
