@@ -51,7 +51,6 @@
             title={p.title}
             desc={p.ficha?.resumen ?? p.desc}
             chips={p.ficha?.chips ?? []}
-            datos={p.ficha?.datos ?? []}
             readingTime={readingTime(p.content, p)}
             image={p.image ? `${base}${p.image}` : undefined}
             imageLabel={p.imageLabel}
