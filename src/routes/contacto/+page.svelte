@@ -43,8 +43,8 @@
     width: fit-content;
   }
   .st { position: absolute; line-height: 0; }
-  .st-destello { top: -56px; left: -36px; }
-  .st-estrella { bottom: -48px; right: -40px; }
+  .st-destello { top: -80px; left: -64px; }
+  .st-estrella { bottom: -72px; right: -72px; }
   .contacto-lista {
     display: flex;
     flex-direction: column;
@@ -54,9 +54,9 @@
     .contacto {
       grid-template-columns: 1fr;
       gap: var(--spacing-gap-xl);
-      padding: var(--spacing-section-md) var(--spacing-content-pad-x) var(--spacing-section-sm);
+      padding: var(--spacing-section-lg) var(--spacing-content-pad-x) var(--spacing-section-sm);
     }
-    .st-destello { left: -12px; }
-    .st-estrella { right: -72px; bottom: -16px; }
+    .st-destello { top: -72px; left: -8px; }
+    .st-estrella { right: -112px; bottom: -8px; }
   }
 </style>
