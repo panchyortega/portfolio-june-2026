@@ -14,7 +14,7 @@
   import { t } from '$lib/i18n/ui.js';
 
   let { data } = $props();
-  let { project, html, toc, readingTime, prev, next } = $derived(data[$lang] ?? data.es);
+  let { project, html, toc, prev, next } = $derived(data[$lang] ?? data.es);
 
   let proseEl;
 
@@ -51,7 +51,6 @@
     title={project.title}
     subtitle={project.desc}
     backHref={`${base}/`}
-    {readingTime}
   />
 
   <article class="prose" bind:this={proseEl}>

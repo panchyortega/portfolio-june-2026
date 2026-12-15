@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { base } from '$app/paths';
 import { projects, localizeProject } from '$lib/data/projects.js';
-import { renderMarkdown, readingTime } from '$lib/markdown.js';
+import { renderMarkdown } from '$lib/markdown.js';
 
 export function entries() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -22,7 +22,6 @@ export function load({ params }) {
       project,
       html,
       toc,
-      readingTime: readingTime(project.content, project, lang),
       prev: { slug: prev.slug, label: prev.label },
       next: { slug: next.slug, label: next.label }
     };

@@ -1,5 +1,5 @@
 <script>
-  import { ArrowLeft, Clock } from '@lucide/svelte';
+  import { ArrowLeft } from '@lucide/svelte';
   import Icon from './Icon.svelte';
   import { t } from '$lib/i18n/ui.js';
 
@@ -8,10 +8,9 @@
    * @prop {string} title - título (H1)
    * @prop {string} [subtitle] - bajada (párrafo secundario)
    * @prop {string} [backHref] - si existe, muestra "← Volver" (solo proyectos)
-   * @prop {string} [readingTime] - tiempo de lectura (solo proyectos)
    * @prop {string} [eyebrow] - texto pequeño sobre el título (opcional)
    */
-  let { title, subtitle, backHref, readingTime, eyebrow } = $props();
+  let { title, subtitle, backHref, eyebrow } = $props();
 </script>
 
 <header class="page-header">
@@ -31,11 +30,6 @@
     <p class="ph-subtitle type-body">{subtitle}</p>
   {/if}
 
-  {#if readingTime}
-    <p class="ph-reading type-small">
-      <Icon icon={Clock} size="sm" /> {readingTime}
-    </p>
-  {/if}
 </header>
 
 <style>
@@ -69,12 +63,4 @@
     color: var(--text-secondary);
   }
 
-  .ph-reading {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-gap-xs);
-    color: var(--text-secondary);
-    --icon-color: var(--icon-secondary);
-    margin-top: var(--spacing-stack-md);
-  }
 </style>
