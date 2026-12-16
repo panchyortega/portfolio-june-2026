@@ -6,7 +6,7 @@
 ![Ulern Instagram graphics on a phone and a screen](/images/proyectos/otros/portada.png)
 
 :::titulo 01. PAES calculator
-An inbound product that grew Ulern's daily users by 47%
+A PAES score simulator that grew daily users by 47%
 :::
 
 Ulern's PAES Score Calculator is an online tool that lets students quickly simulate their chances of getting into different university programs (PAES is Chile's university admission test).
@@ -21,7 +21,7 @@ Daily active users of the Ulern app in launch week, compared with the previous w
 ![PAES calculator: home, program selection, keywords, university filter, selected programs, score simulation and results](/images/proyectos/otros/calculadora-paes.png "[Go to the PAES calculator](https://calculadorapaes.ulern.app/)")
 
 :::titulo 02. Graphic pieces
-One identity across social media, events, app stores and merch
+Digital graphics, print material and merch for Ulern
 :::
 
 For Ulern I designed pieces for social media, campaigns and events: banners, flyers, a roll-up banner, App Store and Play Store graphics, LinkedIn and Instagram posts, emails and printed material. I also designed talk presentations and pitch decks with animations in Figma, and managed the production of stickers, tote bags, T-shirts and caps.
@@ -47,7 +47,7 @@ For Ulern I designed pieces for social media, campaigns and events: banners, fly
 ![Ulern's Play Store listing with the store graphics](/images/proyectos/otros/graficas-tiendas.png "**App Store and Play Store graphics**")
 
 :::titulo 03. Templates
-Componentized templates to apply for funding on tight deadlines
+Presentation templates for talks and funding applications
 :::
 
 I proposed designing presentation templates for talks, pitch decks and internal use. I made Figma versions for audiovisual pieces with animations (mostly for funding applications) and Google Slides versions for internal presentations, using grids, color variables and brand guidelines.
@@ -71,7 +71,7 @@ I took part in mailing campaigns by defining communication flows, building reusa
 ![Simple welcome flow for new users](/images/proyectos/otros/mailing-flujo-bienvenida.png "**Welcome flow**")
 
 :::titulo 05. Glukko
-An app to make living with diabetes less exhausting
+A university project for an app to organize diabetes treatment
 :::
 
 Glukko started in an elective course in the last semester of my degree, where we proposed a digital product to improve the quality of life of people with diabetes. I led the team and used my Figma experience to guide the design process, through research, interviews, prototyping and usability testing.
@@ -131,7 +131,7 @@ Finally, we tested the app in Maze with tasks like adding a medication to the ro
 As the lead, I guided teammates with less experience in Figma and UX/UI design, and taught and delegated based on each person's strengths. The biggest lesson was the importance of benchmarking early, which would have saved us time when defining the product's features.
 
 :::titulo 06. PUCV volunteering
-Setting the call for applications apart from the annual program without losing coherence
+Graphics for the Emprende Voluntariado call and annual program
 :::
 
 PUCV's Office of Innovation and Entrepreneurship asked me for the graphics for the call for applications and the annual program of Emprende Voluntariado, where students help ventures from the same university. The challenge was setting the call apart from the year's activities to avoid confusion on social media.
@@ -164,7 +164,7 @@ PUCV's Office of Innovation and Entrepreneurship asked me for the graphics for t
 ::::
 
 :::titulo 07. Editorial
-A portfolio to enter an international architecture competition
+A portfolio for architect Felipe Correa for an international competition
 :::
 
 I designed the digital portfolio of architect Felipe Correa with his work from 2005 to 2022, focusing on the projects done with Fundación Cosmos. Since it was for an international competition, it had to highlight the human and social nature of that work.

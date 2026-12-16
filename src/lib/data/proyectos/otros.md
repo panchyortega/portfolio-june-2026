@@ -6,7 +6,7 @@
 ![Piezas gráficas de Ulern para Instagram en un celular y en una pantalla](/images/proyectos/otros/portada.png)
 
 :::titulo 01. Calculadora PAES
-Un producto inbound que hizo crecer un 47% los usuarios diarios de Ulern
+Simulador de puntajes PAES que subió un 47% los usuarios diarios
 :::
 
 La Calculadora de Puntajes PAES de Ulern es una herramienta online para que estudiantes simulen de forma rápida sus posibilidades de entrar a distintas carreras.
@@ -21,7 +21,7 @@ Usuarios activos diarios de la app de Ulern la semana del lanzamiento, respecto 
 ![Calculadora PAES: inicio, selección de carreras, palabras clave, filtro por universidad, carreras seleccionadas, simulación de puntajes y resultados](/images/proyectos/otros/calculadora-paes.png "[Ir a la calculadora PAES](https://calculadorapaes.ulern.app/)")
 
 :::titulo 02. Piezas gráficas
-Una misma identidad en redes, eventos, tiendas de apps y merch
+Gráficas digitales, material impreso y merch para Ulern
 :::
 
 Para Ulern diseñé piezas para redes sociales, campañas y eventos: banners, flyers, pendón, gráficas para App Store y Play Store, posts para LinkedIn e Instagram, correos y material impreso. También diseñé presentaciones para charlas y pitch decks con animaciones en Figma, y gestioné la producción de stickers, totebags, poleras y jockeys.
@@ -49,7 +49,7 @@ Para Ulern diseñé piezas para redes sociales, campañas y eventos: banners, fl
 <!-- PENDIENTE: en el sitio antiguo había tres videos de animaciones en Figma para pitch decks (Google Drive). Si los descargas como MP4, súbelos a static/videos/proyectos/otros/ y agrégalos aquí. -->
 
 :::titulo 03. Plantillas
-Plantillas componentizadas para postular a fondos con plazos cortos
+Plantillas de presentaciones para charlas y postulaciones a fondos
 :::
 
 Propuse diseñar plantillas de presentaciones para charlas, pitch decks y uso interno. Hice versiones en Figma para piezas audiovisuales con animaciones (sobre todo para postulaciones a fondos) y en Google Slides para presentaciones internas, usando grillas, variables de color y lineamientos de marca.
@@ -75,7 +75,7 @@ Participé en campañas de mailing definiendo flujos de comunicación, desarroll
 ![Flujo simple de bienvenida a nuevos usuarios](/images/proyectos/otros/mailing-flujo-bienvenida.png "**Flujo de bienvenida**")
 
 :::titulo 05. Glukko
-Una app para que vivir con diabetes sea menos agotador
+Proyecto universitario de una app para organizar el tratamiento de la diabetes
 :::
 
 Glukko nació en un electivo del último semestre de la carrera, donde propusimos un producto digital para mejorar la calidad de vida de personas con diabetes. Lideré el equipo y usé mi experiencia en Figma para guiar el proceso de diseño, pasando por investigación, entrevistas, prototipado y pruebas de usabilidad.
@@ -135,7 +135,7 @@ Finalmente probamos la app en Maze con tareas como agregar un medicamento a las 
 Como líder guié a compañeros con menos experiencia en Figma y diseño UX/UI, y enseñé y delegué según las fortalezas de cada uno. La lección más grande fue la importancia de hacer benchmark temprano, que nos habría ahorrado tiempo al definir las características del producto.
 
 :::titulo 06. Voluntariado PUCV
-Diferenciar la convocatoria del programa anual sin perder coherencia
+Gráficas para la convocatoria y el programa anual de Emprende Voluntariado
 :::
 
 La Dirección de Innovación y Emprendimiento de la PUCV me pidió las piezas gráficas para la convocatoria y el programa anual de Emprende Voluntariado, donde estudiantes ayudan a emprendimientos de la misma universidad. El desafío era diferenciar la convocatoria de las actividades del año para evitar confusión en redes sociales.
@@ -168,7 +168,7 @@ La Dirección de Innovación y Emprendimiento de la PUCV me pidió las piezas gr
 ::::
 
 :::titulo 07. Editorial
-Un portafolio para postular a un concurso internacional de arquitectura
+Portafolio del arquitecto Felipe Correa para un concurso internacional
 :::
 
 Diseñé el portafolio digital del arquitecto Felipe Correa con sus obras entre 2005 y 2022, con foco en los proyectos hechos junto a la Fundación Cosmos. Como era para postular a un concurso internacional, tenía que resaltar el carácter humano y social de esas obras.
