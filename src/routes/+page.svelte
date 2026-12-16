@@ -19,7 +19,7 @@
   const MIN_OBJS = ['photo', 'pxcur', 'n2', 'n9'];
   const MIN_LAYOUT = {
     web: { photo: [0.18, 0.219, -6, 1.35], n9: [0.258, 0.082, 12], n2: [0.8, 0.722, 10], pxcur: [0.73, 0.864, -14] },
-    mobile: { photo: [0.3, 0.154, -6], n9: [0.44, 0.076, 12], n2: [0.8, 0.9, 10], pxcur: [0.55, 0.9, -14] }
+    mobile: { photo: [0.67, 0.163, -6], n9: [0.85, 0.11, 12], n2: [0.15, 0.81, 10], pxcur: [0.34, 0.845, -14] }
   };
   // Alto fijo del hero (web / mobile). Los botones van bajo el texto y el cursor y la estrella quedan debajo de ellos.
   const MIN_H = '640px';

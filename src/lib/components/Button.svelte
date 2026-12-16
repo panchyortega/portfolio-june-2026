@@ -76,9 +76,11 @@
     --icon-color: var(--icon-on-accent);
     border-color: var(--border-accent);
   }
-  .btn-primary:hover {
-    background: var(--bg-accent-hover);
-    border-color: var(--border-accent-hover);
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background: var(--bg-accent-hover);
+      border-color: var(--border-accent-hover);
+    }
   }
   .btn-primary:disabled,
   .btn-primary[aria-disabled='true'] {
@@ -97,9 +99,11 @@
     --icon-color: var(--icon-primary);
     border-color: var(--border-neutral-primary);
   }
-  .btn-ghost:hover {
-    background: var(--bg-neutral-secondary);
-    border-color: var(--border-neutral-primary-hover);
+  @media (hover: hover) {
+    .btn-ghost:hover {
+      background: var(--bg-neutral-secondary);
+      border-color: var(--border-neutral-primary-hover);
+    }
   }
   .btn-ghost:disabled,
   .btn-ghost[aria-disabled='true'] {
@@ -118,9 +122,11 @@
     padding-left: 0;
     padding-right: 0;
   }
-  .btn-link:hover {
-    color: var(--text-accent-hover);
-    --icon-color: var(--icon-accent-hover);
+  @media (hover: hover) {
+    .btn-link:hover {
+      color: var(--text-accent-hover);
+      --icon-color: var(--icon-accent-hover);
+    }
   }
   .btn-link:disabled,
   .btn-link[aria-disabled='true'] {

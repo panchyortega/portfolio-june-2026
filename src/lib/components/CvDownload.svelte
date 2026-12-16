@@ -25,13 +25,14 @@
 
   function toggle() { open = !open; }
   function close() { open = false; }
-  function onWindowClick(e) {
+  // pointerdown y no click: en táctil, tocar el fondo o el dibujo no siempre dispara click
+  function onOutside(e) {
     if (open && wrap && !e.composedPath().includes(wrap)) close();
   }
   function onKey(e) { if (e.key === 'Escape') close(); }
 </script>
 
-<svelte:window onclick={onWindowClick} onkeydown={onKey} />
+<svelte:window onpointerdown={onOutside} onkeydown={onKey} />
 
 <div class="cv cv-{variant}" bind:this={wrap}>
   {#if variant === 'row'}
