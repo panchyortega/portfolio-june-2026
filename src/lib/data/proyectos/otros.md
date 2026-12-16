@@ -80,6 +80,8 @@ Una app para que vivir con diabetes sea menos agotador
 
 Glukko nació en un electivo del último semestre de la carrera, donde propusimos un producto digital para mejorar la calidad de vida de personas con diabetes. Lideré el equipo y usé mi experiencia en Figma para guiar el proceso de diseño, pasando por investigación, entrevistas, prototipado y pruebas de usabilidad.
 
+![Logo de Glukko](/images/proyectos/glukko/logo.png)
+
 Aun con tratamiento y conocimiento de la enfermedad, el día a día trae interrupciones en la rutina que generan desmotivación y desgaste emocional. Partimos con entrevistas diseñadas a partir de nuestras hipótesis iniciales, y llegamos a tres hallazgos:
 
 :::item numero-1
@@ -122,7 +124,7 @@ Glukko es una app que ayuda a recordar y manejar las tareas del tratamiento, fom
 
 Hicimos wireframes en Figma para mapear todas las acciones posibles dentro de la app, y a partir de ellos un sitemap con el contenido de cada página y la navegación. Coordinarnos fue difícil por nuestros horarios, y eso afectaba las decisiones, sobre todo al definir qué pantallas tendría la app. Por eso diseñé un sistema basado en un único componente que representaba cada página y su contenido, así cualquiera podía actualizar el sitemap de forma entendible. Eso estandarizó el proceso, ahorró tiempo y evitó malentendidos.
 
-![Uso del componente de página para armar el sitemap en Figma](/videos/proyectos/glukko/componente-sitemap.mp4)
+![Componente de página con sus partes anotadas, junto a la pantalla que representa](/images/proyectos/glukko/pantalla-anotada.png "**El componente y su pantalla**")
 
 Finalmente probamos la app en Maze con tareas como agregar un medicamento a las rutinas, revisar el rendimiento semanal y configurar recordatorios diarios.
 
