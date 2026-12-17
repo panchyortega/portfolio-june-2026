@@ -90,7 +90,7 @@ Based on those results, I designed and iterated on the summary and the purchase 
 
 ![Summary, breakdown, deposit created and deposit detail](/images/proyectos/racional-resumen-deposito/pantallas-finales-v2.png "Main screens")
 
-![Full flow: amount, summary, breakdown, confirmation and deposit detail](/videos/proyectos/racional-resumen-deposito/flujo-solucion-v5.mp4 "Full experience")
+![Full flow: amount, summary, breakdown, confirmation and deposit detail](/videos/proyectos/racional-resumen-deposito/flujo-solucion-v6.mp4 "Full experience")
 
 :::anotada /images/proyectos/racional-resumen-deposito/resumen-detallado-pantalla.png | Detailed summary with annotations
 izq 3.5 42.6 | Estimated amount to buy
