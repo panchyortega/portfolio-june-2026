@@ -9,7 +9,7 @@
   - Para un video, igual que una imagen pero con un .mp4 en static/videos/proyectos/racional-resumen-deposito/.
 -->
 
-![Resumen del depósito, su desglose y la explicación de por qué una acción no se compra](/videos/proyectos/racional-resumen-deposito/apertura-resumen-v2.mp4)
+![Resumen del depósito, su desglose y la explicación de por qué una acción no se compra](/videos/proyectos/racional-resumen-deposito/apertura-resumen-v3.mp4)
 
 :::titulo 01. Problema
 Parte de la plata quedaba sin invertir y nadie sabía por qué
@@ -96,7 +96,7 @@ A partir de esos resultados, diseñé e iteré el resumen y el desglose de compr
 
 ![Resumen, desglose, depósito creado y detalle del depósito](/images/proyectos/racional-resumen-deposito/pantallas-finales-v2.png "Pantallas principales")
 
-![Flujo completo: monto, resumen, desglose, confirmación y detalle del depósito](/videos/proyectos/racional-resumen-deposito/flujo-solucion-v4.mp4 "Experiencia completa")
+![Flujo completo: monto, resumen, desglose, confirmación y detalle del depósito](/videos/proyectos/racional-resumen-deposito/flujo-solucion-v5.mp4 "Experiencia completa")
 
 :::anotada /images/proyectos/racional-resumen-deposito/resumen-detallado-pantalla.png | Resumen detallado con anotaciones
 izq 3.5 42.6 | Monto estimado a comprar
