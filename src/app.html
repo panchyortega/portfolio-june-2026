@@ -18,6 +18,33 @@
         if (t) document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
     </script>
+    <script>
+      // Resuelve el idioma antes de pintar: ?lang= > elección guardada > idioma del dispositivo.
+      // Si no es español, oculta la página hasta que initLang() aplique el idioma (tope 500 ms),
+      // así nunca se ve el español de un golpe antes del inglés.
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var s = null;
+        try { s = localStorage.getItem('lang'); } catch (e) {}
+        var l = q === 'en' || q === 'es' ? q : s === 'en' || s === 'es' ? s : null;
+        var src = l ? (q === l ? 'url' : 'saved') : 'device';
+        if (!l) {
+          var d = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language])[0];
+          l = String(d || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        }
+        window.__lang = { value: l, source: src };
+        document.documentElement.lang = l;
+        if (l !== 'es') {
+          document.documentElement.setAttribute('data-lang-pending', '');
+          setTimeout(function () {
+            document.documentElement.removeAttribute('data-lang-pending');
+          }, 500);
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      html[data-lang-pending] body { visibility: hidden; }
+    </style>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">
