@@ -206,7 +206,7 @@
     </div>
     <div class="comp-block">
       <p class="comp-name type-label">LinkPreview</p>
-      <div class="comp-demo" style="padding-bottom:var(--spacing-inset-2xl)"><p class="type-body">Trabajo en <LinkPreview href="https://racional.cl/" image="{base}/images/home/racional-preview.webp" title="Racional" host="racional.cl">Racional</LinkPreview> (pasa el mouse).</p></div>
+      <div class="comp-demo" style="padding-bottom:var(--spacing-inset-2xl)"><p class="type-body">Trabajo en <LinkPreview href="https://racional.cl/" image="{base}/images/home/racional-preview.webp">Racional</LinkPreview> (pasa el mouse).</p></div>
     </div>
     <div class="comp-block">
       <p class="comp-name type-label">Sticker</p>

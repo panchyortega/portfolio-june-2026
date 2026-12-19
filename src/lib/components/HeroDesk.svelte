@@ -120,7 +120,7 @@
   <div class="hello" bind:clientHeight={helloH} class:hello-wide={textWidth} style={[textWidth && `--hello-w:${textWidth}`, textTop && `--hello-top:${textTop}`, textTopMobile && `--hello-top-m:${textTopMobile}`].filter(Boolean).join(';') || undefined}>
     <h1>Panchi Ortega</h1>
     <!-- "Racional" es un enlace con vista previa al pasar el mouse; el texto trae {racional} donde va -->
-    <p class="bio">{bio[0]}<LinkPreview href="https://racional.cl/" image="{base}/images/home/racional-preview.webp" title="Racional" host="racional.cl" alt={$t('hero.racionalPreview')}>Racional</LinkPreview>{bio[1]}</p>
+    <p class="bio">{bio[0]}<LinkPreview href="https://racional.cl/" image="{base}/images/home/racional-preview.webp" alt={$t('hero.racionalPreview')}>Racional</LinkPreview>{bio[1]}</p>
   </div>
   <!-- Botones bajo el texto. Van aparte (arriba del dibujo y de los objetos) para poder hacer clic;
        se ubican justo debajo del bloque de texto según su alto. -->
