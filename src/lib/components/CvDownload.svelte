@@ -9,9 +9,9 @@
    * CvDownload — "Descargar CV" que despliega dos opciones: CV en español y
    * CV en inglés (cada opción siempre en su propio idioma, sin importar el
    * idioma del sitio). Los archivos viven en static/cv/.
-   * @prop {'button' | 'row'} variant - 'button' para el hero (menú flotante),
-   *   'row' para Contacto (fila con ícono de descarga; las opciones se
-   *   despliegan debajo, como filas).
+   * @prop {'button' | 'row'} variant - cómo se ve el disparador: 'button' para
+   *   el hero y 'row' para Contacto (fila con ícono de descarga). En ambos las
+   *   opciones se despliegan igual, como menú flotante bajo el disparador.
    */
   let { variant = 'button' } = $props();
 
@@ -36,29 +36,19 @@
 
 <div class="cv cv-{variant}" bind:this={wrap}>
   {#if variant === 'row'}
-    <button class="row type-body-lg" type="button" aria-expanded={open} onclick={toggle}>
+    <button class="row type-body-lg" type="button" aria-haspopup="menu" aria-expanded={open} onclick={toggle}>
       <span class="row-label">{$t('cv.descargar')}</span>
       <Icon icon={Download} size="md" />
     </button>
-    {#if open}
-      <div class="row-options">
-        {#each FILES as f}
-          <a class="row-option type-body-lg" href={f.href} download={f.name} lang={f.lang} onclick={close}>
-            <span class="row-label">{$t(f.key)}</span>
-            <Icon icon={Download} size="md" />
-          </a>
-        {/each}
-      </div>
-    {/if}
   {:else}
     <Button variant="ghost" size="sm" icon={Download} onclick={toggle}>{$t('cv.descargar')}</Button>
-    {#if open}
-      <div class="menu" role="menu">
-        {#each FILES as f}
-          <a class="menu-item" role="menuitem" href={f.href} download={f.name} lang={f.lang} onclick={close}>{$t(f.key)}</a>
-        {/each}
-      </div>
-    {/if}
+  {/if}
+  {#if open}
+    <div class="menu" role="menu">
+      {#each FILES as f}
+        <a class="menu-item" role="menuitem" href={f.href} download={f.name} lang={f.lang} onclick={close}>{$t(f.key)}</a>
+      {/each}
+    </div>
   {/if}
 </div>
 
@@ -67,8 +57,7 @@
 
   /* ── Fila (Contacto), igual a ContactAction ── */
   .cv-row { width: 100%; }
-  .row,
-  .row-option {
+  .row {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -88,21 +77,16 @@
     transition: color var(--duration-fast) var(--ease-default), border-color var(--duration-fast) var(--ease-default);
   }
   .row:hover,
-  .row-option:hover,
   .row[aria-expanded='true'] {
     color: var(--text-accent);
     border-color: var(--border-accent);
     --icon-color: var(--icon-accent);
   }
-  .row:focus-visible,
-  .row-option:focus-visible {
+  .row:focus-visible {
     outline: var(--border-width-md) solid var(--border-accent);
     outline-offset: var(--border-width-md);
   }
-  /* Las opciones se ven como subfilas, un poco más suaves */
-  .row-option { color: var(--text-secondary); }
-
-  /* ── Menú flotante (hero) ── */
+  /* ── Menú flotante (hero y Contacto, el mismo) ── */
   .menu {
     position: absolute;
     top: calc(100% + var(--spacing-inset-xs));
@@ -117,6 +101,8 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     z-index: 20;
   }
+  /* En la fila de Contacto el menú abarca todo el ancho de la fila */
+  .cv-row .menu { right: 0; }
   .menu-item {
     padding: var(--spacing-inset-xs) var(--spacing-inset-md);
     font-family: var(--font-body);

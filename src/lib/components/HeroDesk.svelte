@@ -1,7 +1,6 @@
 <!--
   Hero de la home: escritorio interactivo.
   - Los objetos se arrastran (posiciones iniciales en LAYOUT: x, y como fracción del hero, y giro).
-  - En el fondo se puede dibujar con el mouse; cada trazo se desvanece solo.
   - La lámpara cambia el tema claro/oscuro del sitio.
   - El vinilo gira y se detiene mientras se arrastra.
   - El cursor metálico tiene un brillo que sigue al mouse. Las fotos van como "componente" (marco de selección).
@@ -25,7 +24,6 @@
   const show = (id) => !only || only.includes(id);
 
   let stage;
-  let ink;
 
   // [x, y, giro, escala opcional] — x/y como fracción del ancho/alto del hero; la escala multiplica el tamaño del objeto (1 por defecto)
   const LAYOUT = {
@@ -34,11 +32,10 @@
   };
 
   onMount(() => {
-    const ctx = ink.getContext('2d');
     const els = {};
     stage.querySelectorAll('.obj').forEach((e) => (els[e.dataset.id] = e));
     const ids = Object.keys(els);
-    let st = {}, W = 0, H = 0, S = 1, z = 10, strokes = [], cur = null, raf = 0, drag = null, mode = '';
+    let st = {}, W = 0, H = 0, S = 1, z = 10, drag = null, mode = '';
 
     const place = (id) => {
       const o = st[id], e = els[id];
@@ -51,10 +48,6 @@
     function measure() {
       W = stage.clientWidth; H = stage.clientHeight;
       S = Math.max(minScale, Math.min(1, W / 1250));
-      const d = devicePixelRatio || 1;
-      ink.width = W * d; ink.height = H * d;
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-      redraw();
       const m = W < 700 ? 'mobile' : 'web';
       if (m !== mode) {
         mode = m;
@@ -100,57 +93,21 @@
     function up() {
       if (!drag) return;
       drag.el.classList.remove('held');
-      if (!drag.moved && drag.id === 'lamp') { toggleTheme(); redraw(); }
+      if (!drag.moved && drag.id === 'lamp') { toggleTheme(); }
       drag = null;
     }
 
     /* pincel: trazos que se desvanecen */
-    const LIFE = 7000, FADE = 2500;
-    function redraw() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.lineCap = ctx.lineJoin = 'round';
-      ctx.strokeStyle = document.documentElement.getAttribute('data-theme') === 'dark' ? '#b3abff' : '#6f63d9';
-      ctx.lineWidth = 3;
-      const now = performance.now();
-      strokes = strokes.filter((s) => !s.t || now - s.t < LIFE + FADE);
-      for (const s of strokes) {
-        ctx.globalAlpha = 0.85 * (s.t ? Math.min(1, 1 - (now - s.t - LIFE) / FADE) : 1);
-        ctx.beginPath();
-        s.p.forEach((p, i) => (i ? ctx.lineTo(p[0] * W, p[1] * H) : ctx.moveTo(p[0] * W, p[1] * H)));
-        ctx.stroke();
-      }
-      cancelAnimationFrame(raf);
-      if (strokes.length) raf = requestAnimationFrame(redraw);
-    }
-    const pt = (e) => {
-      const R = ink.getBoundingClientRect();
-      return [(e.clientX - R.left) / R.width, (e.clientY - R.top) / R.height];
-    };
-    function inkDown(e) {
-      if (e.pointerType === 'touch') return;
-      ink.setPointerCapture(e.pointerId);
-      cur = { p: [pt(e)], t: 0 };
-      strokes.push(cur);
-      redraw();
-    }
-    const inkMove = (e) => { if (cur) cur.p.push(pt(e)); };
-    const inkUp = () => { if (cur) cur.t = performance.now(); cur = null; };
-
     stage.addEventListener('pointerdown', down);
     stage.addEventListener('pointermove', move);
     stage.addEventListener('pointerup', up);
     stage.addEventListener('pointercancel', up);
-    ink.addEventListener('pointerdown', inkDown);
-    ink.addEventListener('pointermove', inkMove);
-    ink.addEventListener('pointerup', inkUp);
-    ink.addEventListener('pointercancel', inkUp);
     const ro = new ResizeObserver(measure);
     ro.observe(stage);
     measure();
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(raf);
     };
   });
 </script>
@@ -208,7 +165,6 @@
     {#if show('n11')}
     <div class="obj" role="presentation" data-id="n11" data-w="156" data-h="68"><div class="in"><svg width="156" height="68" viewBox="0 0 156 68" role="img" aria-label={$t('hero.ia')}><g transform="rotate(-4 78 34)"><rect x="8" y="9" width="140" height="50" rx="25" fill="#ff8ae0" stroke="#fff" stroke-width="7" stroke-linejoin="round"></rect><text x="78" y="31" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="13" fill="#18181b">{$t('hero.ia1')}</text><text x="78" y="47" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="13" fill="#18181b">{$t('hero.ia2')}</text></g></svg></div></div>
     {/if}
-  <canvas class="ink" bind:this={ink}></canvas>
 </section>
 
 <style>
@@ -235,7 +191,6 @@
 @media (max-width:700px){.hello-wide{width:86%}}
 .hello-wide .bio{max-width:none;text-wrap:pretty}
 .bio{margin:16px auto 0;max-width:46ch;font-size:16px;color:var(--text-secondary);text-wrap:balance}
-.ink{position:absolute;inset:0;z-index:2;width:100%;height:100%;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M15 17L27 4l2 2-13 11z' fill='%23c2563b' stroke='%23fff'/%3E%3Cpath d='M12 15l5 5-2 2-5-5z' fill='%23c9c9d1' stroke='%23fff'/%3E%3Cpath d='M10 17l5 5c-2 4-6 6-12 7 1-6 3-10 7-12z' fill='%236b4a3a' stroke='%23fff'/%3E%3C/svg%3E") 3 29,crosshair}
 .obj{position:absolute;left:0;top:0;z-index:5;cursor:grab;touch-action:none;transform-origin:50% 50%}
 .desk:global(.anim) .obj{transition:left .7s cubic-bezier(.3,1.3,.5,1),top .7s cubic-bezier(.3,1.3,.5,1),transform .7s ease}
 .obj .in{transition:transform .25s ease,filter .25s ease;filter:drop-shadow(0 3px 4px rgba(0,0,0,.14))}
@@ -264,7 +219,6 @@
 .csend{width:36px;height:36px;border-radius:50%;background:#18181b;display:grid;place-items:center;flex:none}
 .hd{position:absolute;width:8px;height:8px;background:#fff;border:1.5px solid #8b5cf6}
 .hd.a{top:-8px;left:-8px}.hd.b{top:-8px;right:-8px}.hd.c{bottom:-8px;left:-8px}.hd.d{bottom:-8px;right:-8px}
-@media(pointer:coarse){.ink{pointer-events:none}}
 /* Entrada muy sutil: el texto sube apenas y aparece; los objetos aparecen
    escalonados con un mínimo de escala. Usa las propiedades translate/scale
    (no transform) para no pisar el hover ni el arrastre. */
