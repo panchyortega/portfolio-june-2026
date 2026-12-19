@@ -2,11 +2,13 @@
   /**
    * Tag / Chip
    * @prop {'neutral' | 'primary'} variant - estilo del tag
+   * @prop {'sm' | 'md'} size - 'sm' (12px, por defecto) para cards y metadatos;
+   *   'md' (14px) para cuando el tag acompaña texto grande (filas del home)
    */
-  let { variant = 'neutral', children } = $props();
+  let { variant = 'neutral', size = 'sm', children } = $props();
 </script>
 
-<span class="tag tag-{variant}">{@render children()}</span>
+<span class="tag tag-{variant} tag-{size}">{@render children()}</span>
 
 <style>
   .tag {
@@ -18,6 +20,11 @@
     border-radius: var(--radius-subtle);
     line-height: var(--lh-none);
     white-space: nowrap;
+  }
+
+  .tag-md {
+    font-size: var(--size-sm);
+    padding: var(--spacing-inset-2xs) var(--spacing-inset-sm);
   }
 
   .tag-neutral {
