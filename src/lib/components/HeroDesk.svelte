@@ -10,6 +10,7 @@
 <script>
   import CvDownload from './CvDownload.svelte';
   import Button from './Button.svelte';
+  import LinkPreview from './LinkPreview.svelte';
   import { contact } from '$lib/data/contact.js';
   import { t } from '$lib/i18n/ui.js';
   import { base } from '$app/paths';
@@ -22,6 +23,8 @@
   let helloH = $state(0);
   let { textWidth = undefined, only = undefined, layout = undefined, showText = true, height = undefined, heightMobile = undefined, minScale = 0.5, textTop = undefined, textTopMobile = undefined } = $props();
   const show = (id) => !only || only.includes(id);
+  // La bajada parte en dos donde va el enlace a Racional ({racional} en el diccionario)
+  const bio = $derived($t('hero.bio').split('{racional}'));
 
   let stage;
 
@@ -116,7 +119,8 @@
   {#if showText}
   <div class="hello" bind:clientHeight={helloH} class:hello-wide={textWidth} style={[textWidth && `--hello-w:${textWidth}`, textTop && `--hello-top:${textTop}`, textTopMobile && `--hello-top-m:${textTopMobile}`].filter(Boolean).join(';') || undefined}>
     <h1>Panchi Ortega</h1>
-    <p class="bio">{$t('hero.bio')}</p>
+    <!-- "Racional" es un enlace con vista previa al pasar el mouse; el texto trae {racional} donde va -->
+    <p class="bio">{bio[0]}<LinkPreview href="https://racional.cl/" image="{base}/images/home/racional-preview.webp" title="Racional" host="racional.cl" alt={$t('hero.racionalPreview')}>Racional</LinkPreview>{bio[1]}</p>
   </div>
   <!-- Botones bajo el texto. Van aparte (arriba del dibujo y de los objetos) para poder hacer clic;
        se ubican justo debajo del bloque de texto según su alto. -->
@@ -184,6 +188,8 @@
 .hello-cta{position:absolute;left:50%;top:calc(var(--hello-top,47%) + var(--hello-h,0px) / 2 + 24px);transform:translateX(-50%);z-index:49;display:flex;gap:12px;align-items:flex-start;justify-content:center}
 @media (max-width:699px){.hello{top:var(--hello-top-m,var(--hello-top,47%))}.hello-cta{top:calc(var(--hello-top-m,var(--hello-top,47%)) + var(--hello-h,0px) / 2 + 24px)}}
 .hello-wide{width:min(var(--hello-w),50%)}
+/* La card de vista previa del enlace tiene que quedar sobre los objetos: mientras se ve, el texto sube de capa */
+.hello:has(:global(.pv:hover), :global(.pv:focus-within)){z-index:50}
 @media (max-width:699px){.desk{height:var(--desk-h-m,var(--desk-h-fallback))}}
 @media (max-width:700px){.hello-wide{width:86%}}
 .hello-wide .bio{max-width:none;text-wrap:pretty}

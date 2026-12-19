@@ -18,6 +18,7 @@
   import SectionTitle from '$lib/components/SectionTitle.svelte';
   import ContactAction from '$lib/components/ContactAction.svelte';
   import Sticker from '$lib/components/Sticker.svelte';
+  import LinkPreview from '$lib/components/LinkPreview.svelte';
   import { Search, ArrowRight, Headset } from '@lucide/svelte';
   import { base } from '$app/paths';
 
@@ -30,7 +31,7 @@
     .map((p) => p.split('/').pop().replace('.svelte', ''))
     .sort();
 
-  const documented = ['Icon', 'Tag', 'Button', 'Callout', 'ImagePlaceholder', 'ProjectCard', 'MetaCard', 'ExperienceItem', 'Columns', 'DataCard', 'ListItem', 'VideoFrame', 'SectionTitle', 'ContactAction', 'Sticker'];
+  const documented = ['Icon', 'Tag', 'Button', 'Callout', 'ImagePlaceholder', 'ProjectCard', 'MetaCard', 'ExperienceItem', 'Columns', 'DataCard', 'ListItem', 'VideoFrame', 'SectionTitle', 'ContactAction', 'Sticker', 'LinkPreview'];
   const inContext = ['Nav', 'NavMobileInferior', 'PasswordGate', 'Footer', 'TableOfContents', 'TocFloating', 'ContentLayout', 'PageHeader', 'HeroPhotos', 'HeroDesk', 'HeroClasico', 'ProjectRow', 'ProjectCardTicket', 'ProjectCardSobre', 'ProjectCardClip', 'ProjectCardText', 'ProjectCardPhoto'];
   const missing = allComponents.filter((c) => !documented.includes(c) && !inContext.includes(c));
 
@@ -202,6 +203,10 @@
         <ContactAction label="correo@ejemplo.com" copy="correo@ejemplo.com" copiedLabel="¡Correo copiado!" />
         <ContactAction label="LinkedIn" href="#" />
       </div>
+    </div>
+    <div class="comp-block">
+      <p class="comp-name type-label">LinkPreview</p>
+      <div class="comp-demo" style="padding-bottom:var(--spacing-inset-2xl)"><p class="type-body">Trabajo en <LinkPreview href="https://racional.cl/" image="{base}/images/home/racional-preview.webp" title="Racional" host="racional.cl">Racional</LinkPreview> (pasa el mouse).</p></div>
     </div>
     <div class="comp-block">
       <p class="comp-name type-label">Sticker</p>
