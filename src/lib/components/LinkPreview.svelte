@@ -1,4 +1,6 @@
 <script>
+  import { ArrowUpRight } from '@lucide/svelte';
+  import Icon from './Icon.svelte';
   /**
    * LinkPreview — enlace de texto que, al pasar el mouse o enfocarlo con el
    * teclado, muestra una card con una vista previa de la página.
@@ -14,7 +16,7 @@
   let { href, image, title, host, alt = '', children } = $props();
 </script>
 
-<span class="pv"><a class="pv-link" {href} target="_blank" rel="noopener noreferrer">{@render children()}</a><span class="pv-card" aria-hidden="true">
+<span class="pv"><a class="pv-link" {href} target="_blank" rel="noopener noreferrer">{@render children()}<Icon icon={ArrowUpRight} size="sm" class="pv-icon" /></a><span class="pv-card" aria-hidden="true">
     <img class="pv-img" src={image} {alt} width="640" height="400" loading="lazy" draggable="false" />
     <span class="pv-meta">
       <span class="pv-title type-small">{title}</span>
@@ -26,24 +28,31 @@
     position: relative;
     display: inline;
   }
+  /* Enlace de este componente, a propósito sin el estilo de acento: mismo color que el texto
+     que lo rodea, subrayado y una flecha diagonal en color secundario. */
   .pv-link {
-    color: var(--text-primary);
+    color: inherit;
     text-decoration: underline;
-    text-decoration-color: var(--border-accent);
+    text-decoration-color: currentColor;
     text-underline-offset: 3px;
     text-decoration-thickness: var(--border-width-sm);
     pointer-events: auto;
-    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    --icon-color: var(--icon-secondary);
+    transition: color 0.15s ease;
   }
   .pv-link:hover,
   .pv-link:focus-visible {
-    color: var(--text-accent);
-    text-decoration-color: var(--text-accent);
+    color: var(--text-primary);
+    --icon-color: var(--icon-primary);
   }
   .pv-link:focus-visible {
     outline: var(--border-width-md) solid var(--border-accent);
     outline-offset: 2px;
     border-radius: var(--radius-subtle);
+  }
+  .pv-link :global(.pv-icon) {
+    vertical-align: -3px;
+    margin-left: 2px;
   }
 
   /* Card: aparece sobre el enlace, centrada (hacia abajo la cortaría el borde del hero). Solo con mouse (hover) o teclado (foco). */
