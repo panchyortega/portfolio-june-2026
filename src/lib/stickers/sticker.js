@@ -8,6 +8,7 @@
  *     [data-face]   el sticker (svg, img o cualquier html) + [data-sheen] encima
  *     [data-flap]   el dorso que se dobla (se llena solo al despegar)
  * El sticker se mueve sin salir del [data-sticker-bounds] más cercano.
+ * Opciones: material, tint, peel (false = se levanta sin despegarse, ej. la foto), shine (false = sin brillo).
  */
 import { CONFIG, MATERIALS } from './config.js';
 
@@ -50,7 +51,7 @@ export function sticker(node, params = {}) {
     if (!isFinite(ratio) || ratio <= 0) ratio = 1;
   }
   function samplePoints() {
-    const svg = face.querySelector('svg');
+    const svg = face.querySelector(':scope > svg');
     const out = [];
     if (svg) {
       svg.querySelectorAll('path,polygon,rect,circle,ellipse').forEach((el) => {
@@ -68,8 +69,8 @@ export function sticker(node, params = {}) {
     return out.length ? out : [[-W / 2, -H / 2], [W / 2, -H / 2], [W / 2, H / 2], [-W / 2, H / 2]];
   }
   function makeMask() {
-    const img = face.querySelector('img');
-    const svg = face.querySelector('svg');
+    const img = face.querySelector(':scope > img');
+    const svg = face.querySelector(':scope > svg');
     if (img) return `url("${img.currentSrc || img.src}")`;
     if (svg) {
       const c = svg.cloneNode(true);
@@ -121,9 +122,9 @@ export function sticker(node, params = {}) {
     };
     ptr = [e.clientX, e.clientY]; lastT = e.timeStamp; vel = [0, 0];
     s.G = toLocal(e.clientX, e.clientY);
-    s.phase = reduce ? 'held' : 'peel';
+    s.phase = reduce || opts.peel === false ? 'held' : 'peel';
     s.hov = true;
-    if (!reduce) fillFlap();
+    if (!reduce && opts.peel !== false) fillFlap();
     const h = host();
     window.__stickerZ = Math.min((window.__stickerZ ?? 10) + 1, 45); // tope bajo la nav (z 50)
     h.style.zIndex = window.__stickerZ;
@@ -265,6 +266,7 @@ export function sticker(node, params = {}) {
       flap.style.display = 'none';
     }
 
+    if (opts.shine === false) { sheen.style.display = 'none'; return; }
     // brillo: bandas con ángulo fijo que solo se desplazan, y un reflejo redondo en el cursor
     const m = MATERIALS[opts.material] || MATERIALS.foil;
     const tint = opts.tint || 'rgba(255,255,255,.5)';

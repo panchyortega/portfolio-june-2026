@@ -12,11 +12,13 @@
    * @prop {'foil' | 'metal'} [material] - foil = vinilo brillante; metal = metálico/cromado
    * @prop {string} [tint] - color del reflejo central del brillo
    * @prop {string} [label] - texto alternativo (si no, es decorativo)
+   * @prop {boolean} [peel] - false = se levanta y arrastra sin despegarse (ej. la foto del hero)
+   * @prop {boolean} [shine] - false = sin brillo
    * children: contenido propio (svg, img o html) en vez de las variantes de la casa
    */
   import { sticker } from '$lib/stickers/sticker.js';
 
-  let { variant = 'estrella', size = 64, rotate = undefined, material = 'foil', tint = undefined, label = undefined, children } = $props();
+  let { variant = 'estrella', size = 64, rotate = undefined, material = 'foil', tint = undefined, label = undefined, peel = true, shine = true, children } = $props();
 
   const TINT = { estrella: '#ffe3f6', destello: '#e6e2ff' };
   const STAR = '37.0,5.0 41.7,19.6 53.0,9.3 49.7,24.3 64.7,21.0 54.4,32.3 69.0,37.0 54.4,41.7 64.7,53.0 49.7,49.7 53.0,64.7 41.7,54.4 37.0,69.0 32.3,54.4 21.0,64.7 24.3,49.7 9.3,53.0 19.6,41.7 5.0,37.0 19.6,32.3 9.3,21.0 24.3,24.3 21.0,9.3 32.3,19.6';
@@ -29,7 +31,7 @@
   role={label ? 'img' : 'presentation'}
   aria-label={label}
   aria-hidden={label ? undefined : 'true'}
-  use:sticker={{ material, tint: tint ?? (children ? undefined : TINT[variant]) }}
+  use:sticker={{ material, peel, shine, tint: tint ?? (children ? undefined : TINT[variant]) }}
 >
   <span class="tf" data-tf>
     <span class="face" data-face>
