@@ -7,7 +7,7 @@
    * Se posiciona desde afuera (position/top/left en el contenedor).
    * Se comporta igual que los stickers del hero: se levanta al pasar el mouse,
    * se arrastra (cursor grab/grabbing, queda encima de lo demás) y no sale del
-   * bloque que lo contiene (el `[data-sticker-bounds]` más cercano, o la ventana).
+   * zona de contenido (el `[data-sticker-bounds]` más cercano: el `.page` del layout, entre nav y footer). Siempre quedan encima del contenido y bajo la nav y el footer.
    * @prop {'estrella' | 'destello'} variant
    * @prop {number} [size] - lado en px
    * @prop {number} [rotate] - giro en grados
@@ -35,7 +35,7 @@
       minY: dy + (box.top - r.top), maxY: dy + (box.bottom - r.bottom)
     };
     held = true;
-    zCounter = (window.__stickerZ = (window.__stickerZ ?? 10) + 1);
+    zCounter = (window.__stickerZ = Math.min((window.__stickerZ ?? 10) + 1, 45))  // tope bajo la nav (z 50);
     el.style.zIndex = zCounter;
   }
   function move(e) {
@@ -82,6 +82,8 @@
      con los mismos valores que los objetos del hero (HeroDesk). */
   .sticker {
     position: relative;
+    /* encima de todo el contenido de la página, pero bajo la nav (z 50) */
+    z-index: 10;
     display: inline-block;
     transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
     cursor: grab;

@@ -13,7 +13,7 @@
 </svelte:head>
 
 <!-- Dos columnas: el título a la izquierda y las tres formas de contacto a la derecha -->
-<section class="contacto" data-sticker-bounds>
+<section class="contacto">
   <div class="contacto-titulo">
     <h1 class="type-display">{$t('contacto.titulo')}</h1>
     <span class="st st-destello"><Sticker variant="destello" size={72} rotate={-12} /></span>

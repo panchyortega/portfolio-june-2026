@@ -23,7 +23,8 @@
 {#snippet sitio()}
   <Nav />
 
-  <div class="page">
+  <!-- data-sticker-bounds: los stickers (Contacto) se pueden arrastrar por toda esta zona, entre la nav y el footer -->
+  <div class="page" data-sticker-bounds>
     {@render children()}
   </div>
 
