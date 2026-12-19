@@ -1,109 +1,103 @@
 <script>
   /**
-   * Sticker — los stickers del hero (estrella rosada y destello lila) como
-   * adorno suelto, para páginas que no son la home (ej. Contacto).
-   * Son ilustraciones: sus colores son los mismos del hero y no cambian con el
-   * tema (excepción a la regla de tokens, igual que los objetos del hero).
-   * Se posiciona desde afuera (position/top/left en el contenedor).
-   * Se comporta igual que los stickers del hero: se levanta al pasar el mouse,
-   * se arrastra (cursor grab/grabbing, queda encima de lo demás) y no sale del
-   * zona de contenido (el `[data-sticker-bounds]` más cercano: el `.page` del layout, entre nav y footer). Siempre quedan encima del contenido y bajo la nav y el footer.
-   * @prop {'estrella' | 'destello'} variant
-   * @prop {number} [size] - lado en px
-   * @prop {number} [rotate] - giro en grados
+   * Sticker — sticker que se despega, se arrastra y brilla con el mouse (motor en $lib/stickers).
+   * Ilustraciones: sus colores no cambian con el tema (excepción a la regla de tokens, igual que
+   * los objetos del hero). Se posiciona desde afuera (position/top/left en el contenedor).
+   * No sale de la zona de contenido (el `[data-sticker-bounds]` más cercano) y queda encima del
+   * contenido pero bajo la nav y el footer.
+   *
+   * @prop {'estrella' | 'destello'} [variant] - stickers de la casa (si no se pasa contenido propio)
+   * @prop {number} [size] - lado en px de los stickers de la casa
+   * @prop {number} [rotate] - giro base en grados (si no se pasa, usa la CSS var --sticker-rot del contenedor)
+   * @prop {'foil' | 'metal'} [material] - foil = vinilo brillante; metal = metálico/cromado
+   * @prop {string} [tint] - color del reflejo central del brillo
+   * @prop {string} [label] - texto alternativo (si no, es decorativo)
+   * children: contenido propio (svg, img o html) en vez de las variantes de la casa
    */
-  let { variant = 'estrella', size = 64, rotate = 0 } = $props();
+  import { sticker } from '$lib/stickers/sticker.js';
 
-  // Desplazamiento por arrastre, en px respecto de su lugar original
-  let dx = $state(0);
-  let dy = $state(0);
-  let held = $state(false);
-  let el;
-  let drag = null;
-  let zCounter = 0;
+  let { variant = 'estrella', size = 64, rotate = undefined, material = 'foil', tint = undefined, label = undefined, children } = $props();
 
-  function down(e) {
-    if (e.button !== undefined && e.button !== 0) return;
-    e.preventDefault();
-    el.setPointerCapture(e.pointerId);
-    const r = el.getBoundingClientRect();
-    const box = (el.closest('[data-sticker-bounds]') ?? document.documentElement).getBoundingClientRect();
-    drag = {
-      sx: e.clientX, sy: e.clientY, bx: dx, by: dy,
-      // límites del arrastre: el sticker completo se queda dentro del bloque
-      minX: dx + (box.left - r.left), maxX: dx + (box.right - r.right),
-      minY: dy + (box.top - r.top), maxY: dy + (box.bottom - r.bottom)
-    };
-    held = true;
-    zCounter = (window.__stickerZ = Math.min((window.__stickerZ ?? 10) + 1, 45))  // tope bajo la nav (z 50);
-    el.style.zIndex = zCounter;
-  }
-  function move(e) {
-    if (!drag) return;
-    dx = Math.max(drag.minX, Math.min(drag.maxX, drag.bx + e.clientX - drag.sx));
-    dy = Math.max(drag.minY, Math.min(drag.maxY, drag.by + e.clientY - drag.sy));
-  }
-  function up() {
-    drag = null;
-    held = false;
-  }
+  const TINT = { estrella: '#ffe3f6', destello: '#e6e2ff' };
+  const STAR = '37.0,5.0 41.7,19.6 53.0,9.3 49.7,24.3 64.7,21.0 54.4,32.3 69.0,37.0 54.4,41.7 64.7,53.0 49.7,49.7 53.0,64.7 41.7,54.4 37.0,69.0 32.3,54.4 21.0,64.7 24.3,49.7 9.3,53.0 19.6,41.7 5.0,37.0 19.6,32.3 9.3,21.0 24.3,24.3 21.0,9.3 32.3,19.6';
+  const SPARK = 'M42 6C47.4 36.6 47.4 36.6 78 42C47.4 47.4 47.4 47.4 42 78C36.6 47.4 36.6 47.4 6 42C36.6 36.6 36.6 36.6 42 6Z';
 </script>
 
 <span
   class="sticker"
-  class:held
-  role="presentation"
-  bind:this={el}
-  style="--rot:{rotate}deg; --dx:{dx}px; --dy:{dy}px"
-  aria-hidden="true"
-  onpointerdown={down}
-  onpointermove={move}
-  onpointerup={up}
-  onpointercancel={up}
+  style={rotate !== undefined ? `--sticker-rot:${rotate}deg` : undefined}
+  role={label ? 'img' : 'presentation'}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  use:sticker={{ material, tint: tint ?? (children ? undefined : TINT[variant]) }}
 >
-  <span class="in">
-  {#if variant === 'estrella'}
-    <svg width={size} height={size} viewBox="0 0 74 74">
-      <polygon points="37.0,5.0 41.7,19.6 53.0,9.3 49.7,24.3 64.7,21.0 54.4,32.3 69.0,37.0 54.4,41.7 64.7,53.0 49.7,49.7 53.0,64.7 41.7,54.4 37.0,69.0 32.3,54.4 21.0,64.7 24.3,49.7 9.3,53.0 19.6,41.7 5.0,37.0 19.6,32.3 9.3,21.0 24.3,24.3 21.0,9.3 32.3,19.6" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"></polygon>
-      <polygon points="37.0,5.0 41.7,19.6 53.0,9.3 49.7,24.3 64.7,21.0 54.4,32.3 69.0,37.0 54.4,41.7 64.7,53.0 49.7,49.7 53.0,64.7 41.7,54.4 37.0,69.0 32.3,54.4 21.0,64.7 24.3,49.7 9.3,53.0 19.6,41.7 5.0,37.0 19.6,32.3 9.3,21.0 24.3,24.3 21.0,9.3 32.3,19.6" fill="#ff8ae0"></polygon>
-    </svg>
-  {:else}
-    <svg width={size} height={size} viewBox="0 0 84 84">
-      <path d="M42 6C47.4 36.6 47.4 36.6 78 42C47.4 47.4 47.4 47.4 42 78C36.6 47.4 36.6 47.4 6 42C36.6 36.6 36.6 36.6 42 6Z" fill="#a9a1ff" stroke="#fff" stroke-width="7" stroke-linejoin="round"></path>
-      <path d="M42 6C47.4 36.6 47.4 36.6 78 42C47.4 47.4 47.4 47.4 42 78C36.6 47.4 36.6 47.4 6 42C36.6 36.6 36.6 36.6 42 6Z" fill="#a9a1ff"></path>
-      <path d="M42 33C43.35 40.65 43.35 40.65 51 42C43.35 43.35 43.35 43.35 42 51C40.65 43.35 40.65 43.35 33 42C40.65 40.65 40.65 40.65 42 33Z" fill="#fff"></path>
-    </svg>
-  {/if}
+  <span class="tf" data-tf>
+    <span class="face" data-face>
+      {#if children}
+        {@render children()}
+      {:else if variant === 'estrella'}
+        <svg width={size} height={size} viewBox="0 0 74 74">
+          <polygon points={STAR} fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"></polygon>
+          <polygon points={STAR} fill="#ff8ae0"></polygon>
+        </svg>
+      {:else}
+        <svg width={size} height={size} viewBox="0 0 84 84">
+          <path d={SPARK} fill="#a9a1ff" stroke="#fff" stroke-width="7" stroke-linejoin="round"></path>
+          <path d={SPARK} fill="#a9a1ff"></path>
+          <path d="M42 33C43.35 40.65 43.35 40.65 51 42C43.35 43.35 43.35 43.35 42 51C40.65 43.35 40.65 43.35 33 42C40.65 40.65 40.65 40.65 42 33Z" fill="#fff"></path>
+        </svg>
+      {/if}
+      <span class="sheen" data-sheen></span>
+    </span>
+    <span class="flap" data-flap>
+      <span class="flap-in" data-flap-in></span>
+      <span class="shade" data-shade></span>
+    </span>
   </span>
 </span>
 
 <style>
-  /* El lugar (giro base + arrastre) va en el contenedor; el levantar/soltar en .in,
-     con los mismos valores que los objetos del hero (HeroDesk). */
   .sticker {
     position: relative;
     /* encima de todo el contenido de la página, pero bajo la nav (z 50) */
     z-index: 10;
     display: inline-block;
-    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
-    cursor: grab;
+    line-height: 0;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
+    pointer-events: none;
+    will-change: transform, filter;
   }
-  .sticker.held { cursor: grabbing; }
-  .in {
+  .tf {
+    position: relative;
     display: block;
-    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.14));
-    transition: transform 0.25s ease, filter 0.25s ease;
+    rotate: var(--sticker-rot, 0deg);
+    transform-origin: 50% 50%;
   }
-  .sticker:hover .in {
-    transform: translateY(-4px) rotate(-1.5deg);
-    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.18));
+  .face { position: relative; display: block; }
+  /* solo la parte pintada del sticker se puede agarrar */
+  .face > :global(*) { pointer-events: auto; cursor: grab; }
+  .face :global(svg) { display: block; pointer-events: none; }
+  .face :global(svg *) { pointer-events: visiblePainted; }
+  .face :global(img) { display: block; -webkit-user-drag: none; }
+  .sticker:global(.held) .face > :global(*),
+  .sticker:global(.held) .face :global(svg *) { cursor: grabbing; }
+  .sheen, .shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none !important;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
   }
-  .sticker.held .in {
-    transform: scale(1.06) rotate(2deg);
-    filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.22));
+  .flap {
+    position: absolute;
+    inset: 0;
+    display: none;
+    pointer-events: none;
+    transform-origin: 50% 50%;
   }
-  .sticker :global(svg) { display: block; }
+  /* el dorso: la misma silueta en blanco papel */
+  .flap-in { display: block; filter: brightness(0) invert(0.95); }
+  .flap-in :global(*) { pointer-events: none !important; }
 </style>

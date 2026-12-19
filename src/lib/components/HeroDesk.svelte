@@ -11,6 +11,7 @@
   import CvDownload from './CvDownload.svelte';
   import Button from './Button.svelte';
   import LinkPreview from './LinkPreview.svelte';
+  import Sticker from './Sticker.svelte';
   import { contact } from '$lib/data/contact.js';
   import { t } from '$lib/i18n/ui.js';
   import { base } from '$app/paths';
@@ -44,7 +45,14 @@
       const o = st[id], e = els[id];
       e.style.left = o.fx * W + 'px';
       e.style.top = o.fy * H + 'px';
-      e.style.transform = `translate(-50%,-50%) rotate(${o.r}deg) scale(${S * o.k})`;
+      // Los stickers (data-self) se mueven solos con su propio motor: aquí solo se ubican, y el giro
+      // va como CSS var para que el motor lo use como giro base.
+      if (e.hasAttribute('data-self')) {
+        e.style.setProperty('--sticker-rot', o.r + 'deg');
+        e.style.transform = `translate(-50%,-50%) scale(${S * o.k})`;
+      } else {
+        e.style.transform = `translate(-50%,-50%) rotate(${o.r}deg) scale(${S * o.k})`;
+      }
     };
     const placeAll = () => ids.forEach(place);
 
@@ -66,7 +74,7 @@
     /* mover objetos */
     function down(e) {
       const el = e.target.closest('.obj');
-      if (!el) return;
+      if (!el || el.hasAttribute('data-self')) return;
       e.preventDefault();
       el.setPointerCapture(e.pointerId);
       const id = el.dataset.id, R = stage.getBoundingClientRect();
@@ -115,7 +123,7 @@
   });
 </script>
 
-<section class="desk" bind:this={stage} aria-label={$t('hero.aria')} style={[height && `--desk-h:${height}`, heightMobile && `--desk-h-m:${heightMobile}`].filter(Boolean).join(';') || undefined}>
+<section class="desk" data-sticker-bounds bind:this={stage} aria-label={$t('hero.aria')} style={[height && `--desk-h:${height}`, heightMobile && `--desk-h-m:${heightMobile}`].filter(Boolean).join(';') || undefined}>
   {#if showText}
   <div class="hello" bind:clientHeight={helloH} class:hello-wide={textWidth} style={[textWidth && `--hello-w:${textWidth}`, textTop && `--hello-top:${textTop}`, textTopMobile && `--hello-top-m:${textTopMobile}`].filter(Boolean).join(';') || undefined}>
     <h1>Panchi Ortega</h1>
@@ -162,13 +170,13 @@
     {/if}
 
     {#if show('n2')}
-    <div class="obj" role="presentation" data-id="n2" data-w="74" data-h="74"><div class="in"><svg width="74" height="74" viewBox="0 0 74 74" role="img" aria-label={$t('hero.estrella')}><polygon points="37.0,5.0 41.7,19.6 53.0,9.3 49.7,24.3 64.7,21.0 54.4,32.3 69.0,37.0 54.4,41.7 64.7,53.0 49.7,49.7 53.0,64.7 41.7,54.4 37.0,69.0 32.3,54.4 21.0,64.7 24.3,49.7 9.3,53.0 19.6,41.7 5.0,37.0 19.6,32.3 9.3,21.0 24.3,24.3 21.0,9.3 32.3,19.6" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"></polygon><polygon points="37.0,5.0 41.7,19.6 53.0,9.3 49.7,24.3 64.7,21.0 54.4,32.3 69.0,37.0 54.4,41.7 64.7,53.0 49.7,49.7 53.0,64.7 41.7,54.4 37.0,69.0 32.3,54.4 21.0,64.7 24.3,49.7 9.3,53.0 19.6,41.7 5.0,37.0 19.6,32.3 9.3,21.0 24.3,24.3 21.0,9.3 32.3,19.6" fill="#ff8ae0"></polygon></svg></div></div>
+    <div class="obj self" role="presentation" data-id="n2" data-self data-sticker-host data-w="74" data-h="74"><div class="in"><Sticker variant="estrella" size={74} label={$t('hero.estrella')} /></div></div>
     {/if}
     {#if show('n9')}
-    <div class="obj" role="presentation" data-id="n9" data-w="84" data-h="84"><div class="in"><svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label={$t('hero.destello')}><path d="M42 6C47.4 36.6 47.4 36.6 78 42C47.4 47.4 47.4 47.4 42 78C36.6 47.4 36.6 47.4 6 42C36.6 36.6 36.6 36.6 42 6Z" fill="#a9a1ff" stroke="#fff" stroke-width="7" stroke-linejoin="round"></path><path d="M42 6C47.4 36.6 47.4 36.6 78 42C47.4 47.4 47.4 47.4 42 78C36.6 47.4 36.6 47.4 6 42C36.6 36.6 36.6 36.6 42 6Z" fill="#a9a1ff"></path><path d="M42 33C43.35 40.65 43.35 40.65 51 42C43.35 43.35 43.35 43.35 42 51C40.65 43.35 40.65 43.35 33 42C40.65 40.65 40.65 40.65 42 33Z" fill="#fff"></path></svg></div></div>
+    <div class="obj self" role="presentation" data-id="n9" data-self data-sticker-host data-w="84" data-h="84"><div class="in"><Sticker variant="destello" size={84} label={$t('hero.destello')} /></div></div>
     {/if}
     {#if show('n11')}
-    <div class="obj" role="presentation" data-id="n11" data-w="156" data-h="68"><div class="in"><svg width="156" height="68" viewBox="0 0 156 68" role="img" aria-label={$t('hero.ia')}><g transform="rotate(-4 78 34)"><rect x="8" y="9" width="140" height="50" rx="25" fill="#ff8ae0" stroke="#fff" stroke-width="7" stroke-linejoin="round"></rect><text x="78" y="31" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="13" fill="#18181b">{$t('hero.ia1')}</text><text x="78" y="47" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="13" fill="#18181b">{$t('hero.ia2')}</text></g></svg></div></div>
+    <div class="obj self" role="presentation" data-id="n11" data-self data-sticker-host data-w="156" data-h="68"><div class="in"><Sticker label={$t('hero.ia')} tint="#ffe3f6"><svg width="156" height="68" viewBox="0 0 156 68"><g transform="rotate(-4 78 34)"><rect x="8" y="9" width="140" height="50" rx="25" fill="#ff8ae0" stroke="#fff" stroke-width="7" stroke-linejoin="round"></rect><text x="78" y="31" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="13" fill="#18181b">{$t('hero.ia1')}</text><text x="78" y="47" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="13" fill="#18181b">{$t('hero.ia2')}</text></g></svg></Sticker></div></div>
     {/if}
 </section>
 
@@ -205,6 +213,9 @@
 .obj:global(.held){cursor:grabbing}
 .obj:global(.held) .in{transform:scale(1.06) rotate(2deg);filter:drop-shadow(0 18px 20px rgba(0,0,0,.22))}
 .obj svg{display:block}
+/* Stickers: tienen su propio levantar, sombra y brillo (Sticker.svelte), sin el hover de los objetos */
+.obj.self{cursor:auto}
+.obj.self .in,.obj.self:hover .in,.obj.self:global(.held) .in{transform:none;filter:none}
 .slot{background:#d9d7e0 center/cover no-repeat;display:grid;place-items:center;text-align:center;color:#6c6878;font-size:11px;line-height:1.25;padding:8px}
 .slot.filled>*{display:none}
 /* fotos como "componente": marco de selección con esquinas */
