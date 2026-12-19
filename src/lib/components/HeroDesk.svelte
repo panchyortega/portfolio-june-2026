@@ -24,11 +24,7 @@
   let { textWidth = undefined, only = undefined, layout = undefined, showText = true, height = undefined, heightMobile = undefined, minScale = 0.5, textTop = undefined, textTopMobile = undefined } = $props();
   const show = (id) => !only || only.includes(id);
   // La bajada parte en dos donde va el enlace a Racional ({racional} en el diccionario)
-  const bio = $derived($t('hero.bio').split('{racional}'));
-  // Primera frase de la bajada (hasta el primer punto) en peso medio; el resto va en regular
-  const bioCut = $derived(bio[1].indexOf('. ') + 1);
-  const bioHead = $derived(bio[1].slice(0, bioCut));
-  const bioTail = $derived(bio[1].slice(bioCut));
+  const role = $derived($t('hero.roleLine').split('{racional}'));
 
   let stage;
 
@@ -124,7 +120,9 @@
   <div class="hello" bind:clientHeight={helloH} class:hello-wide={textWidth} style={[textWidth && `--hello-w:${textWidth}`, textTop && `--hello-top:${textTop}`, textTopMobile && `--hello-top-m:${textTopMobile}`].filter(Boolean).join(';') || undefined}>
     <h1>Panchi Ortega</h1>
     <!-- "Racional" es un enlace con vista previa al pasar el mouse; el texto trae {racional} donde va -->
-    <p class="bio"><span class="bio-lead">{bio[0]}<LinkPreview href="https://racional.cl/" image="{base}/images/home/racional-preview.webp" alt={$t('hero.racionalPreview')}>Racional</LinkPreview>{bioHead}</span>{bioTail}</p>
+    <p class="bio-lead">{$t('hero.headline')}</p>
+    <p class="bio">{$t('hero.bio')}</p>
+    <p class="role">{role[0]}<LinkPreview href="https://racional.cl/" image="{base}/images/home/racional-preview.webp" alt={$t('hero.racionalPreview')}>Racional</LinkPreview>{role[1]}</p>
   </div>
   <!-- Botones bajo el texto. Van aparte (arriba del dibujo y de los objetos) para poder hacer clic;
        se ubican justo debajo del bloque de texto según su alto. -->
@@ -196,9 +194,10 @@
 .hello:has(:global(.pv:hover), :global(.pv:focus-within)){z-index:50}
 @media (max-width:699px){.desk{height:var(--desk-h-m,var(--desk-h-fallback))}}
 @media (max-width:700px){.hello-wide{width:86%}}
-.hello-wide .bio{max-width:none;text-wrap:pretty}
-.bio{margin:16px auto 0;max-width:46ch;font-size:16px;color:var(--text-secondary);text-wrap:balance}
-.bio-lead{font-weight:var(--weight-medium)}
+.hello-wide .bio,.hello-wide .bio-lead{max-width:none;text-wrap:pretty}
+.bio-lead{margin:16px auto 0;max-width:46ch;font-size:16px;font-weight:var(--weight-semibold);color:var(--text-primary);text-wrap:balance}
+.bio{margin:8px auto 0;max-width:46ch;font-size:16px;color:var(--text-secondary);text-wrap:balance}
+.role{margin:12px auto 0;font-size:14px;color:var(--text-secondary)}
 .obj{position:absolute;left:0;top:0;z-index:5;cursor:grab;touch-action:none;transform-origin:50% 50%}
 .desk:global(.anim) .obj{transition:left .7s cubic-bezier(.3,1.3,.5,1),top .7s cubic-bezier(.3,1.3,.5,1),transform .7s ease}
 .obj .in{transition:transform .25s ease,filter .25s ease;filter:drop-shadow(0 3px 4px rgba(0,0,0,.14))}
