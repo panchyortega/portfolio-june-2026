@@ -197,7 +197,7 @@
 .hello-wide .bio,.hello-wide .bio-lead{max-width:none;text-wrap:pretty}
 .bio-lead{margin:16px auto 0;max-width:46ch;font-size:16px;font-weight:var(--weight-semibold);color:var(--text-primary);text-wrap:balance}
 .bio{margin:8px auto 0;max-width:46ch;font-size:16px;color:var(--text-secondary);text-wrap:balance}
-.role{margin:12px auto 0;font-size:14px;color:var(--text-secondary)}
+.role{margin:12px auto 0;font-size:16px;color:var(--text-secondary)}
 .obj{position:absolute;left:0;top:0;z-index:5;cursor:grab;touch-action:none;transform-origin:50% 50%}
 .desk:global(.anim) .obj{transition:left .7s cubic-bezier(.3,1.3,.5,1),top .7s cubic-bezier(.3,1.3,.5,1),transform .7s ease}
 .obj .in{transition:transform .25s ease,filter .25s ease;filter:drop-shadow(0 3px 4px rgba(0,0,0,.14))}
