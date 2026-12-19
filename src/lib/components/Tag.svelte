@@ -2,8 +2,8 @@
   /**
    * Tag / Chip
    * @prop {'neutral' | 'primary'} variant - estilo del tag
-   * @prop {'sm' | 'md'} size - 'sm' (12px, por defecto) para cards y metadatos;
-   *   'md' (14px) para cuando el tag acompaña texto grande (filas del home)
+   * @prop {'sm' | 'md' | 'lg'} size - 'sm' (12px, por defecto) para cards y metadatos;
+   *   'md' (14px) y 'lg' (16px) para cuando el tag acompaña texto grande (filas del home)
    */
   let { variant = 'neutral', size = 'sm', children } = $props();
 </script>
@@ -25,6 +25,11 @@
   .tag-md {
     font-size: var(--size-sm);
     padding: var(--spacing-inset-2xs) var(--spacing-inset-sm);
+  }
+
+  .tag-lg {
+    font-size: var(--size-base);
+    padding: var(--spacing-inset-xs) var(--spacing-inset-md);
   }
 
   .tag-neutral {

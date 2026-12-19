@@ -188,7 +188,7 @@
     </div>
     <div class="comp-block">
       <p class="comp-name type-label">Tag</p>
-      <div class="comp-demo"><Tag variant="neutral">Neutral</Tag><Tag variant="primary">Primary</Tag><Tag variant="neutral" size="md">Neutral md</Tag><Tag variant="primary" size="md">Primary md</Tag></div>
+      <div class="comp-demo"><Tag variant="neutral">Neutral</Tag><Tag variant="primary">Primary</Tag><Tag variant="neutral" size="md">Neutral md</Tag><Tag variant="primary" size="md">Primary md</Tag><Tag variant="neutral" size="lg">Neutral lg</Tag><Tag variant="primary" size="lg">Primary lg</Tag></div>
     </div>
     <div class="comp-block">
       <p class="comp-name type-label">Button</p>

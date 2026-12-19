@@ -47,8 +47,8 @@
     {#if tags.length || chips.length}
       <!-- Empresa y año van de color; plataforma e industria en neutro -->
       <div class="row-chips">
-        {#each tags as tg}<Tag size="md" variant={tg.variant ?? 'primary'}>{tg.label}</Tag>{/each}
-        {#each chips as c}<Tag size="md">{c}</Tag>{/each}
+        {#each tags as tg}<Tag size="lg" variant={tg.variant ?? 'primary'}>{tg.label}</Tag>{/each}
+        {#each chips as c}<Tag size="lg">{c}</Tag>{/each}
       </div>
     {/if}
 
