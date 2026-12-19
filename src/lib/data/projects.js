@@ -23,13 +23,13 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo y no como un trámite.',
+      resumen: 'Rediseño completo del flujo para su versión 2.0. Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Etapa', value: 'Lanzado · dic 2026' }, { label: 'Referidos que depositan', value: 'casi ×3' }, { label: 'Códigos usados', value: '+70%' }]
     },
     label: 'Racional: Referidos',
-    title: 'Programa de referidos de Racional: rediseño completo del flujo para su versión 2.0',
-    desc: 'Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo y no como un trámite.',
+    title: 'Programa de referidos de Racional',
+    desc: 'Rediseño completo del flujo para su versión 2.0. Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo.',
     imageLabel: 'imagen — Racional: programa de referidos',
     image: '/videos/proyectos/racional-referidos/portada.mp4',
     tags: [{ label: 'Racional', variant: 'primary' }, { label: '2026', variant: 'primary' }],
@@ -50,13 +50,13 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Una mejora al historial de movimientos de Racional que permite encontrar transacciones específicas y exportarlas para facilitar la gestión de las inversiones.',
+      resumen: 'Mejora de los filtros existentes e incorporación de un feature para exportar transacciones. Estas mejoras permiten encontrar movimientos específicos y facilitan la gestión de las inversiones.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Equipo', value: 'Diseño y Desarrollo' }, { label: 'Plataforma', value: 'Mobile' }, { label: 'Etapa', value: 'En implementación' }]
     },
     label: 'Racional: Movimientos',
-    title: 'Historial de movimientos de Racional: mejora de filtros e incorporación de un feature para exportar transacciones',
-    desc: 'Una mejora al historial de movimientos de Racional que permite encontrar transacciones específicas y exportarlas para facilitar la gestión de las inversiones.',
+    title: 'Historial de movimientos de Racional',
+    desc: 'Mejora de los filtros existentes e incorporación de un feature para exportar transacciones. Estas mejoras permiten encontrar movimientos específicos y facilitan la gestión de las inversiones.',
     imageLabel: 'imagen — Racional: filtros y exportación de movimientos',
     image: '/videos/proyectos/racional-movimientos/portada-morph.mp4',
     tags: [{ label: 'Racional', variant: 'primary' }, { label: '2026', variant: 'primary' }],
@@ -77,13 +77,13 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Pantalla que se muestra antes de confirmar un depósito en Portafolios de Racional: la persona ve cómo se repartirá su plata y por qué una parte podría quedar sin invertir.',
+      resumen: 'Diseño de una nueva pantalla de resumen previo a la confirmación de un depósito en Portafolios de Racional, donde la persona puede ver cómo se repartirá su plata y por qué una parte podría quedar sin invertir.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Producto', value: 'Portafolios' }, { label: 'Pruebas', value: '111 usuarios' }, { label: 'Etapa', value: 'Experimento en curso' }]
     },
     label: 'Racional: Resumen pre-inversión',
-    title: 'Flujo de depósito en Racional: diseño de una nueva pantalla de resumen previo a la confirmación',
-    desc: 'Pantalla que se muestra antes de confirmar un depósito en Portafolios de Racional: la persona ve cómo se repartirá su plata y por qué una parte podría quedar sin invertir.',
+    title: 'Flujo de depósito en Racional',
+    desc: 'Diseño de una nueva pantalla de resumen previo a la confirmación de un depósito en Portafolios de Racional, donde la persona puede ver cómo se repartirá su plata y por qué una parte podría quedar sin invertir.',
     image: '/videos/proyectos/racional-resumen-deposito/portada-v9.mp4',
     imageLabel: 'imagen — Racional: resumen pre-confirmación',
     tags: [{ label: 'Racional', variant: 'primary' }, { label: '2026', variant: 'primary' }],
@@ -104,13 +104,13 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Diseño de la pantalla de cierre de sesión de estudio para Ulern. UX, animaciones con datos y fundamentos pedagógicos.',
+      resumen: 'Diseño de la pantalla de cierre de una sesión de estudio en Ulern, incorporando feedback sobre el aprendizaje y animaciones basadas en datos, con un enfoque de UX sustentado en fundamentos pedagógicos.',
       chips: ['Mobile', 'Edtech'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Empresa', value: 'Ulern' }, { label: 'Industria', value: 'Edtech' }, { label: 'Año', value: '2025' }]
     },
     label: 'Ulern: Cierre de sesión',
-    title: 'Cierre de sesión de estudio en Ulern: diseño de una experiencia de feedback sobre el aprendizaje',
-    desc: 'Diseño de la pantalla de cierre de sesión de estudio para Ulern. UX, animaciones con datos y fundamentos pedagógicos.',
+    title: 'Cierre de sesión de estudio en Ulern',
+    desc: 'Diseño de la pantalla de cierre de una sesión de estudio en Ulern, incorporando feedback sobre el aprendizaje y animaciones basadas en datos, con un enfoque de UX sustentado en fundamentos pedagógicos.',
     imageLabel: 'imagen — Ulern',
     tags: [{ label: 'Ulern', variant: 'primary' }, { label: '2025', variant: 'primary' }],
     meta: [
@@ -128,13 +128,13 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Diseño end-to-end de una plataforma B2B de aprendizaje corporativo con IA. Dashboards complejos, visualización de datos y colaboración interdisciplinar.',
+      resumen: 'Diseño end-to-end de una plataforma B2B de aprendizaje corporativo con IA. Dashboards complejos, visualización de datos y colaboración interdisciplinaria.',
       chips: ['Web', 'Edtech'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Empresa', value: 'Ulern' }, { label: 'Industria', value: 'Edtech' }, { label: 'Año', value: '2025' }]
     },
     label: 'Ucap: Dashboard',
-    title: 'Dashboard de Ucap: diseño end-to-end de una plataforma de aprendizaje corporativo con IA',
-    desc: 'Diseño end-to-end de una plataforma B2B de aprendizaje corporativo con IA. Dashboards complejos, visualización de datos y colaboración interdisciplinar.',
+    title: 'Dashboard de Ucap',
+    desc: 'Diseño end-to-end de una plataforma B2B de aprendizaje corporativo con IA. Dashboards complejos, visualización de datos y colaboración interdisciplinaria.',
     imageLabel: 'imagen — Ucap Dashboard',
     tags: [{ label: 'Ulern', variant: 'primary' }, { label: '2025', variant: 'primary' }],
     meta: [
@@ -152,13 +152,13 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Sistema de diseño completo para una plataforma académica: investigación, diseño en Figma e implementación en código.',
+      resumen: 'Creación de un sistema de diseño completo para una plataforma académica, desde la investigación y el diseño en Figma hasta su implementación en código.',
       chips: ['Web', 'Sistema de diseño'],
       datos: [{ label: 'Mi rol', value: 'Lead Designer' }, { label: 'Contexto', value: 'Tesis PUCV' }, { label: 'Research', value: '60 encuestas · 12 entrevistas' }, { label: 'Estado', value: 'Entregado' }]
     },
     label: 'Aurora Design System',
-    title: 'Aurora Design System: diseño e implementación de un sistema de diseño para una wiki académica',
-    desc: 'Sistema de diseño completo para una plataforma académica: investigación, diseño en Figma e implementación en código.',
+    title: 'Aurora Design System',
+    desc: 'Creación de un sistema de diseño completo para una plataforma académica, desde la investigación y el diseño en Figma hasta su implementación en código.',
     imageLabel: 'imagen — Aurora DS',
     tags: [{ label: 'Proyecto de título', variant: 'primary' }, { label: '2024', variant: 'primary' }],
     meta: [

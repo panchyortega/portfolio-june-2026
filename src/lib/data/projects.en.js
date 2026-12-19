@@ -16,13 +16,13 @@ const professional = { label: 'Professional', variant: 'primary' };
 export const projectsEn = {
   'racional-referidos': {
     ficha: {
-      resumen: 'Before, people invited to Racional got money to invest, but since they were new, they didn’t know what to invest in. Now the reward is a random stock that removes that decision, and the animation that reveals it makes the first contact with investing feel like opening a gift instead of filling out paperwork.',
+      resumen: 'Complete flow redesign for its 2.0 release. Previously, referred users received money to invest but, as newcomers, often didn’t know what to invest in. The new reward is a randomly selected stock that removes that decision, while its reveal animation makes the first investing experience feel like opening a gift.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Stage', value: 'Launched · Dec 2026' }, { label: 'Referrals who deposit', value: 'almost ×3' }, { label: 'Codes used', value: '+70%' }]
     },
     label: 'Racional: Referrals',
-    title: 'Racional’s Referral Program: complete flow redesign for its 2.0 release',
-    desc: 'Before, people invited to Racional got money to invest, but since they were new, they didn’t know what to invest in. Now the reward is a random stock that removes that decision, and the animation that reveals it makes the first contact with investing feel like opening a gift instead of filling out paperwork.',
+    title: 'Racional’s Referral Program',
+    desc: 'Complete flow redesign for its 2.0 release. Previously, referred users received money to invest but, as newcomers, often didn’t know what to invest in. The new reward is a randomly selected stock that removes that decision, while its reveal animation makes the first investing experience feel like opening a gift.',
     imageLabel: 'image — Racional: referral program',
     meta: [
       { label: 'Company', value: 'Racional / Fintech' },
@@ -38,13 +38,13 @@ export const projectsEn = {
   },
   'racional-movimientos': {
     ficha: {
-      resumen: 'An improvement to Racional’s transaction history that lets people find specific transactions and export them to make managing their investments easier.',
+      resumen: 'Improvement of existing filters and introduction of a transaction export feature. These enhancements make it easier to find specific transactions and manage investments.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Team', value: 'Design and Engineering' }, { label: 'Platform', value: 'Mobile' }, { label: 'Stage', value: 'In development' }]
     },
     label: 'Racional: Transactions',
-    title: 'Racional’s Transaction History: improving filters and introducing a transaction export feature',
-    desc: 'An improvement to Racional’s transaction history that lets people find specific transactions and export them to make managing their investments easier.',
+    title: 'Racional’s Transaction History',
+    desc: 'Improvement of existing filters and introduction of a transaction export feature. These enhancements make it easier to find specific transactions and manage investments.',
     imageLabel: 'image — Racional: transaction filters and export',
     meta: [
       { label: 'Company', value: 'Racional / Fintech' },
@@ -60,13 +60,13 @@ export const projectsEn = {
   },
   'racional-resumen-deposito': {
     ficha: {
-      resumen: 'A screen shown before confirming a deposit in Racional Portfolios: people see how their money will be split and why part of it might stay uninvested.',
+      resumen: 'Design of a new summary screen before confirming a deposit into Racional Portfolios, allowing users to understand how their money will be allocated and why some of it might remain uninvested.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Product', value: 'Portfolios' }, { label: 'Tests', value: '111 users' }, { label: 'Stage', value: 'Experiment running' }]
     },
     label: 'Racional: Pre-investment summary',
-    title: 'Racional’s Deposit Flow: designing a new summary screen before deposit confirmation',
-    desc: 'A screen shown before confirming a deposit in Racional Portfolios: people see how their money will be split and why part of it might stay uninvested.',
+    title: 'Racional’s Deposit Flow',
+    desc: 'Design of a new summary screen before confirming a deposit into Racional Portfolios, allowing users to understand how their money will be allocated and why some of it might remain uninvested.',
     imageLabel: 'image — Racional: summary before confirming',
     meta: [
       { label: 'Company', value: 'Racional / Fintech' },
@@ -80,13 +80,13 @@ export const projectsEn = {
   },
   ulern: {
     ficha: {
-      resumen: 'Design of the study session ending screen for Ulern. UX, data-driven animations and learning principles.',
+      resumen: 'Design of an end-of-session screen for Ulern, incorporating learning feedback and data-driven animations, with a UX approach grounded in educational principles.',
       chips: ['Mobile', 'Edtech'],
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Company', value: 'Ulern' }, { label: 'Industry', value: 'Edtech' }, { label: 'Year', value: '2025' }]
     },
     label: 'Ulern: Session ending',
-    title: 'Ulern’s End-of-Session Experience: designing a learning feedback experience',
-    desc: 'Design of the study session ending screen for Ulern. UX, data-driven animations and learning principles.',
+    title: 'Ulern’s End-of-Study Session',
+    desc: 'Design of an end-of-session screen for Ulern, incorporating learning feedback and data-driven animations, with a UX approach grounded in educational principles.',
     imageLabel: 'image — Ulern',
     meta: [
       { label: 'Company', value: 'Ulern / Edtech' },
@@ -99,13 +99,13 @@ export const projectsEn = {
   },
   ucap: {
     ficha: {
-      resumen: 'End-to-end design of a B2B corporate learning platform powered by AI. Complex dashboards, data visualization and cross-functional collaboration.',
+      resumen: 'End-to-end design of an AI-powered B2B corporate learning platform. Complex dashboards, data visualization, and cross-functional collaboration.',
       chips: ['Web', 'Edtech'],
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Company', value: 'Ulern' }, { label: 'Industry', value: 'Edtech' }, { label: 'Year', value: '2025' }]
     },
     label: 'Ucap: Dashboard',
-    title: 'Ucap’s Dashboard: end-to-end design of an AI-powered corporate learning platform',
-    desc: 'End-to-end design of a B2B corporate learning platform powered by AI. Complex dashboards, data visualization and cross-functional collaboration.',
+    title: 'Ucap Dashboard',
+    desc: 'End-to-end design of an AI-powered B2B corporate learning platform. Complex dashboards, data visualization, and cross-functional collaboration.',
     imageLabel: 'image — Ucap Dashboard',
     meta: [
       { label: 'Company', value: 'Ulern / Edtech' },
@@ -118,13 +118,13 @@ export const projectsEn = {
   },
   aurora: {
     ficha: {
-      resumen: 'A complete design system for an academic platform: research, design in Figma and implementation in code.',
+      resumen: 'Creation of a complete design system for an academic platform, from research and design in Figma to implementation in code.',
       chips: ['Web', 'Design system'],
       datos: [{ label: 'My role', value: 'Lead Designer' }, { label: 'Context', value: 'PUCV thesis' }, { label: 'Research', value: '60 surveys · 12 interviews' }, { label: 'Status', value: 'Delivered' }]
     },
     label: 'Aurora Design System',
-    title: 'Aurora Design System: designing and implementing a design system for an academic wiki',
-    desc: 'A complete design system for an academic platform: research, design in Figma and implementation in code.',
+    title: 'Aurora Design System',
+    desc: 'Creation of a complete design system for an academic platform, from research and design in Figma to implementation in code.',
     imageLabel: 'image — Aurora DS',
     tags: [{ label: 'Thesis project', variant: 'primary' }, { label: '2024', variant: 'primary' }],
     meta: [
@@ -158,13 +158,13 @@ export const projectsEn = {
   },
   otros: {
     ficha: {
-      resumen: 'Graphic pieces, email marketing, presentations, editorial design and more.',
+      resumen: 'Graphic design, email marketing, presentations, editorial design, and more.',
       chips: [],
       datos: [{ label: 'My role', value: 'Designer' }, { label: 'Context', value: 'Freelance' }, { label: 'Period', value: '2023–2025' }]
     },
     label: 'Other projects',
-    title: 'Other projects',
-    desc: 'Graphic pieces, email marketing, presentations, editorial design and more.',
+    title: 'Other Projects',
+    desc: 'Graphic design, email marketing, presentations, editorial design, and more.',
     imageLabel: 'image — Other projects',
     meta: [
       { label: 'Type', tags: [{ label: 'Various' }] },
