@@ -21,7 +21,7 @@ export const projectsEn = {
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Stage', value: 'Launched · Dec 2026' }, { label: 'Referrals who deposit', value: 'almost ×3' }, { label: 'Codes used', value: '+70%' }]
     },
     label: 'Racional: Referrals',
-    title: 'Referral program',
+    title: 'Racional’s Referral Program: complete flow redesign for its 2.0 release',
     desc: 'Before, people invited to Racional got money to invest, but since they were new, they didn’t know what to invest in. Now the reward is a random stock that removes that decision, and the animation that reveals it makes the first contact with investing feel like opening a gift instead of filling out paperwork.',
     imageLabel: 'image — Racional: referral program',
     meta: [
@@ -43,7 +43,7 @@ export const projectsEn = {
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Team', value: 'Design and Engineering' }, { label: 'Platform', value: 'Mobile' }, { label: 'Stage', value: 'In development' }]
     },
     label: 'Racional: Transactions',
-    title: 'Transaction filters and export',
+    title: 'Racional’s Transaction History: improving filters and introducing a transaction export feature',
     desc: 'An improvement to Racional’s transaction history that lets people find specific transactions and export them to make managing their investments easier.',
     imageLabel: 'image — Racional: transaction filters and export',
     meta: [
@@ -65,7 +65,7 @@ export const projectsEn = {
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Product', value: 'Portfolios' }, { label: 'Tests', value: '111 users' }, { label: 'Stage', value: 'Experiment running' }]
     },
     label: 'Racional: Pre-investment summary',
-    title: 'Deposit summary before confirming',
+    title: 'Racional’s Deposit Flow: designing a new summary screen before deposit confirmation',
     desc: 'A screen shown before confirming a deposit in Racional Portfolios: people see how their money will be split and why part of it might stay uninvested.',
     imageLabel: 'image — Racional: summary before confirming',
     meta: [
@@ -85,7 +85,7 @@ export const projectsEn = {
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Company', value: 'Ulern' }, { label: 'Industry', value: 'Edtech' }, { label: 'Year', value: '2025' }]
     },
     label: 'Ulern: Session ending',
-    title: 'Ulern: Study session ending',
+    title: 'Ulern’s End-of-Session Experience: designing a learning feedback experience',
     desc: 'Design of the study session ending screen for Ulern. UX, data-driven animations and learning principles.',
     imageLabel: 'image — Ulern',
     meta: [
@@ -104,7 +104,7 @@ export const projectsEn = {
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Company', value: 'Ulern' }, { label: 'Industry', value: 'Edtech' }, { label: 'Year', value: '2025' }]
     },
     label: 'Ucap: Dashboard',
-    title: 'Ucap: Dashboard',
+    title: 'Ucap’s Dashboard: end-to-end design of an AI-powered corporate learning platform',
     desc: 'End-to-end design of a B2B corporate learning platform powered by AI. Complex dashboards, data visualization and cross-functional collaboration.',
     imageLabel: 'image — Ucap Dashboard',
     meta: [
@@ -123,7 +123,7 @@ export const projectsEn = {
       datos: [{ label: 'My role', value: 'Lead Designer' }, { label: 'Context', value: 'PUCV thesis' }, { label: 'Research', value: '60 surveys · 12 interviews' }, { label: 'Status', value: 'Delivered' }]
     },
     label: 'Aurora Design System',
-    title: 'Aurora Design System',
+    title: 'Aurora Design System: designing and implementing a design system for an academic wiki',
     desc: 'A complete design system for an academic platform: research, design in Figma and implementation in code.',
     imageLabel: 'image — Aurora DS',
     tags: [{ label: 'Thesis project', variant: 'primary' }, { label: '2024', variant: 'primary' }],

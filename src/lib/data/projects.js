@@ -28,7 +28,7 @@ export const projects = [
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Etapa', value: 'Lanzado · dic 2026' }, { label: 'Referidos que depositan', value: 'casi ×3' }, { label: 'Códigos usados', value: '+70%' }]
     },
     label: 'Racional: Referidos',
-    title: 'Programa de referidos',
+    title: 'Programa de referidos de Racional: rediseño completo del flujo para su versión 2.0',
     desc: 'Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo y no como un trámite.',
     imageLabel: 'imagen — Racional: programa de referidos',
     image: '/videos/proyectos/racional-referidos/portada.mp4',
@@ -55,7 +55,7 @@ export const projects = [
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Equipo', value: 'Diseño y Desarrollo' }, { label: 'Plataforma', value: 'Mobile' }, { label: 'Etapa', value: 'En implementación' }]
     },
     label: 'Racional: Movimientos',
-    title: 'Filtros y exportación de movimientos',
+    title: 'Historial de movimientos de Racional: mejora de filtros e incorporación de un feature para exportar transacciones',
     desc: 'Una mejora al historial de movimientos de Racional que permite encontrar transacciones específicas y exportarlas para facilitar la gestión de las inversiones.',
     imageLabel: 'imagen — Racional: filtros y exportación de movimientos',
     image: '/videos/proyectos/racional-movimientos/portada-morph.mp4',
@@ -82,7 +82,7 @@ export const projects = [
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Producto', value: 'Portafolios' }, { label: 'Pruebas', value: '111 usuarios' }, { label: 'Etapa', value: 'Experimento en curso' }]
     },
     label: 'Racional: Resumen pre-inversión',
-    title: 'Resumen pre-confirmación de depósito',
+    title: 'Flujo de depósito en Racional: diseño de una nueva pantalla de resumen previo a la confirmación',
     desc: 'Pantalla que se muestra antes de confirmar un depósito en Portafolios de Racional: la persona ve cómo se repartirá su plata y por qué una parte podría quedar sin invertir.',
     image: '/videos/proyectos/racional-resumen-deposito/portada-v9.mp4',
     imageLabel: 'imagen — Racional: resumen pre-confirmación',
@@ -109,7 +109,7 @@ export const projects = [
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Empresa', value: 'Ulern' }, { label: 'Industria', value: 'Edtech' }, { label: 'Año', value: '2025' }]
     },
     label: 'Ulern: Cierre de sesión',
-    title: 'Ulern: Cierre de sesión de estudio',
+    title: 'Cierre de sesión de estudio en Ulern: diseño de una experiencia de feedback sobre el aprendizaje',
     desc: 'Diseño de la pantalla de cierre de sesión de estudio para Ulern. UX, animaciones con datos y fundamentos pedagógicos.',
     imageLabel: 'imagen — Ulern',
     tags: [{ label: 'Ulern', variant: 'primary' }, { label: '2025', variant: 'primary' }],
@@ -133,7 +133,7 @@ export const projects = [
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Empresa', value: 'Ulern' }, { label: 'Industria', value: 'Edtech' }, { label: 'Año', value: '2025' }]
     },
     label: 'Ucap: Dashboard',
-    title: 'Ucap: Dashboard',
+    title: 'Dashboard de Ucap: diseño end-to-end de una plataforma de aprendizaje corporativo con IA',
     desc: 'Diseño end-to-end de una plataforma B2B de aprendizaje corporativo con IA. Dashboards complejos, visualización de datos y colaboración interdisciplinar.',
     imageLabel: 'imagen — Ucap Dashboard',
     tags: [{ label: 'Ulern', variant: 'primary' }, { label: '2025', variant: 'primary' }],
@@ -157,7 +157,7 @@ export const projects = [
       datos: [{ label: 'Mi rol', value: 'Lead Designer' }, { label: 'Contexto', value: 'Tesis PUCV' }, { label: 'Research', value: '60 encuestas · 12 entrevistas' }, { label: 'Estado', value: 'Entregado' }]
     },
     label: 'Aurora Design System',
-    title: 'Aurora Design System',
+    title: 'Aurora Design System: diseño e implementación de un sistema de diseño para una wiki académica',
     desc: 'Sistema de diseño completo para una plataforma académica: investigación, diseño en Figma e implementación en código.',
     imageLabel: 'imagen — Aurora DS',
     tags: [{ label: 'Proyecto de título', variant: 'primary' }, { label: '2024', variant: 'primary' }],
