@@ -15,7 +15,7 @@
   let { href, image, alt = '', children } = $props();
 </script>
 
-<span class="pv"><a class="pv-link" {href} target="_blank" rel="noopener noreferrer">{@render children()}<Icon icon={ArrowUpRight} size="sm" class="pv-icon" /></a><span class="pv-card" aria-hidden="true"><img class="pv-img" src={image} {alt} width="640" height="400" loading="lazy" draggable="false" /></span></span>
+<span class="pv"><a class="pv-link" {href} target="_blank" rel="noopener noreferrer">{@render children()}<Icon icon={ArrowUpRight} size="sm" class="pv-icon" /></a><span class="pv-card" aria-hidden="true"><img class="pv-img" src={image} {alt} width="640" height="501" loading="lazy" draggable="false" /></span></span>
 
 <style>
   .pv {
@@ -87,7 +87,7 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 8 / 5;
+    aspect-ratio: 640 / 501;
     object-fit: cover;
   }
 
