@@ -23,6 +23,7 @@
   --font-display: 'DM Serif Display', 'DM Serif Text', Georgia, serif;
   --font-heading: 'DM Serif Text', Georgia, serif;
   --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-hand:    'Caveat', cursive; /* letra a mano: credencial y polaroid de Sobre mí */
 
   /* ── Tipografía — Escala de tamaños ──
      Valores fijos: lo que cambia entre desktop y mobile se decide en

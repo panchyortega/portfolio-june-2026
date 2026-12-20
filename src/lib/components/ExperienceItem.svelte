@@ -5,11 +5,13 @@
   /**
    * Experience Item — una experiencia laboral
    * @prop {object} exp - { empresa, rol, fecha, tags, como, logro, aprendi }
+   * @prop {import('svelte').Snippet} [decor] - adorno opcional al inicio (los stickers de Sobre mí)
    */
-  let { exp } = $props();
+  let { exp, decor } = $props();
 </script>
 
 <article class="exp" id={exp.id}>
+  {#if decor}{@render decor()}{/if}
   <header class="exp-header">
     <div>
       <p class="exp-empresa type-h3">{exp.empresa}</p>
@@ -45,24 +47,24 @@
 
 <style>
   .exp {
+    position: relative;
     padding: var(--spacing-inset-xl) 0;
     border-bottom: var(--border-width-sm) solid var(--border-neutral-primary);
   }
   .exp:last-child { border-bottom: none; }
 
+  /* empresa, cargo y fecha apilados (la fecha va bajo el cargo) */
   .exp-header {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--spacing-gap-md);
+    flex-direction: column;
+    align-items: flex-start;
     margin-bottom: var(--spacing-stack-md);
   }
   .exp-empresa { color: var(--text-primary); }
   .exp-rol { color: var(--text-secondary); }
   .exp-fecha {
     color: var(--text-secondary);
-    white-space: nowrap;
-    flex-shrink: 0;
+    margin-top: var(--spacing-stack-2xs);
   }
 
   .exp-tags {
