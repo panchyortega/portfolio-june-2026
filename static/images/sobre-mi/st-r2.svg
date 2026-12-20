@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 523 250" width="523" height="250">
 <defs>
-<linearGradient id="h" x1="0" y1="0" x2="1" y2="1">
+<linearGradient spreadMethod="reflect" id="h" x1="0" y1="0" x2="0.482" y2="0.482">
 <stop offset="0" stop-color="#e9e9ee"/><stop offset=".22" stop-color="#f3e3ee"/><stop offset=".42" stop-color="#dde9f6"/><stop offset=".62" stop-color="#e6f3e2"/><stop offset=".8" stop-color="#f5ecd6"/><stop offset="1" stop-color="#e4e4ea"/></linearGradient>
 <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <clipPath id="band"><rect x="0" y="30" width="700" height="189"/></clipPath>
