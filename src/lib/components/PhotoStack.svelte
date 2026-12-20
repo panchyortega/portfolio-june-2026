@@ -17,7 +17,7 @@
 
   let caja, lienzo;
   let orden = $state(fotos.map((_, i) => i)); // orden[i] = z-index (1 = fondo) de la foto i
-  let ocupada = false;
+  const saliendo = new Set(); // fotos que están en el aire (se pueden tocar varias seguidas, sin esperar)
 
   // Posición de cada foto (centrada en CX, CY). Va en estado y con style: directivas para que, al reordenar
   // las capas (z-index), Svelte no reescriba el estilo completo y se pierda la posición.
@@ -30,22 +30,34 @@
     }));
   }
 
+  // Pasa la foto i al fondo: z-index nuevo 0 y el resto sube una capa, conservando su orden.
+  function alFondo(i) {
+    const v = orden.map((z, j) => (j === i ? -1 : z));
+    const rango = [...v.keys()].sort((x, y) => v[x] - v[y]);
+    const nuevo = [];
+    rango.forEach((j, r) => (nuevo[j] = r));
+    orden = nuevo;
+  }
+
+  // Cada toque saca la foto de más adelante que no esté ya en el aire: no hay que esperar a que termine
+  // la animación anterior, así que se pueden tocar todas las veces y tan rápido como se quiera.
   function siguiente() {
-    if (ocupada || !lienzo) return;
+    if (!lienzo) return;
     const els = [...lienzo.querySelectorAll('.foto')];
-    const arriba = orden.indexOf(Math.max(...orden));
-    const alFondo = () => { orden = orden.map((z, i) => (i === arriba ? 0 : z + 1)); };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { alFondo(); return; }
+    const libres = orden.map((z, i) => i).filter((i) => !saliendo.has(i));
+    if (!libres.length) return;
+    const arriba = libres.reduce((a, b) => (orden[b] > orden[a] ? b : a));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { alFondo(arriba); return; }
     const el = els[arriba];
     const masAncha = Math.max(...els.filter((_, i) => i !== arriba).map((e) => e.offsetWidth));
     const d = masAncha / 2 + el.offsetWidth / 2 + 28;
     const fuera = { translate: `${d}px -10px`, rotate: '9deg' };
-    ocupada = true;
+    saliendo.add(arriba);
     const sale = el.animate([{ translate: '0 0', rotate: '0deg' }, fuera], { duration: 480, easing: 'cubic-bezier(.25,.6,.3,1)', fill: 'forwards' });
     sale.onfinish = () => {
-      alFondo();
+      alFondo(arriba);
       const vuelve = el.animate([fuera, { translate: '0 0', rotate: '0deg' }], { duration: 520, easing: 'cubic-bezier(.4,0,.25,1)' });
-      vuelve.onfinish = () => { sale.cancel(); ocupada = false; };
+      vuelve.onfinish = () => { sale.cancel(); saliendo.delete(arriba); };
     };
   }
 
