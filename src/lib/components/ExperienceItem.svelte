@@ -78,7 +78,7 @@
       min-height: 0;
       display: flex;
       align-items: flex-end;
-      margin-left: calc(-1 * var(--spacing-inset-2xs));
+      justify-content: center;
     }
   }
 </style>
