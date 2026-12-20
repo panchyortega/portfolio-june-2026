@@ -5,7 +5,7 @@
    * Photo Stack — pila de polaroids del encabezado de Sobre mí.
    * Todas centradas en el mismo punto, cada una un poco chueca. Al tocar cualquier parte de la pila, la de
    * adelante sale hacia la derecha girando un poco, pasa al fondo cuando ya no tapa a ninguna y recién ahí vuelve.
-   * No se arrastran (decisión de Panchy, dic 2026). Con teclado: Tab a la pila y Enter o Espacio.
+   * No se arrastran (decisión de Panchy, dic 2026); un swipe hacia el lado también pasa a la siguiente. Con teclado: Tab a la pila y Enter o Espacio.
    * @prop {Array<{src:string, caption?:string, alt:string, dx:number, dy:number, w:number, r:number, ar:string, pos:string}>} fotos
    *   de abajo hacia arriba (la última es la que se ve primero)
    * @prop {string} label - texto accesible de la pila
@@ -61,6 +61,20 @@
     };
   }
 
+  // Swipe (dedo o mouse) hacia el lado: también pasa a la siguiente. El clic que llega después del swipe se ignora.
+  let ini = null, deslizo = false;
+  function bajar(e) { ini = { x: e.clientX, y: e.clientY }; deslizo = false; }
+  function soltar(e) {
+    if (!ini) return;
+    const dx = e.clientX - ini.x, dy = e.clientY - ini.y;
+    ini = null;
+    if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) { deslizo = true; siguiente(); }
+  }
+  function clic(e) {
+    if (deslizo) { deslizo = false; return; }
+    if (e.target.closest('.foto')) siguiente();
+  }
+
   function tecla(e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); siguiente(); }
   }
@@ -84,7 +98,10 @@
     role="button"
     tabindex="0"
     aria-label={label}
-    onclick={siguiente}
+    onclick={clic}
+    onpointerdown={bajar}
+    onpointerup={soltar}
+    onpointercancel={() => (ini = null)}
     onkeydown={tecla}
   >
     {#each fotos as f, i}
@@ -117,6 +134,7 @@
     transform-origin: top center;
     cursor: pointer;
     outline: none;
+    touch-action: pan-y; /* el swipe hacia el lado es de la pila; hacia arriba o abajo sigue haciendo scroll */
     -webkit-tap-highlight-color: transparent;
   }
   .lienzo:focus-visible { outline: var(--border-width-md) solid var(--border-accent); outline-offset: var(--spacing-inset-xs); border-radius: var(--radius-default); }
