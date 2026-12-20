@@ -21,6 +21,8 @@
   let hoy = $state(new Date());
   onMount(() => { hoy = new Date(); });
   const fecha = (txt) => conDuracion(txt, $lang, hoy);
+  // Educación: solo los años, con guion normal y sin duración (los años de carrera no salen de restar las fechas)
+  const soloAnios = (txt) => txt.replace(/\s*[—–]\s*/, ' - ');
 
   // Pila de fotos: posiciones de aboutStickers.js + pies de foto del idioma
   let pila = $derived(PHOTO_STACK.map((f, i) => ({ ...f, src: img(`fotos/${f.src}`), ...fotos[i] })));
@@ -118,7 +120,7 @@
               <p class="edu-titulo type-h3">{edu.titulo}</p>
               <p class="edu-inst type-body">{edu.institucion}</p>
             </div>
-            <span class="edu-periodo type-small">{fecha(edu.periodo)}</span>
+            <span class="edu-periodo type-small">{soloAnios(edu.periodo)}</span>
           </div>
         {/each}
       </div>
@@ -247,19 +249,17 @@
   }
   .edu-st { position: relative; min-height: 190px; }
   .edu-list { display: grid; gap: var(--spacing-gap-xl); }
+  /* título, universidad y los años debajo (en Educación la fecha no va en otra columna) */
   .edu-item {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: flex-start;
-    gap: var(--spacing-gap-md);
   }
   .edu-titulo { color: var(--text-primary); margin-bottom: var(--spacing-stack-2xs); }
   .edu-inst { color: var(--text-secondary); }
   .edu-periodo {
     color: var(--text-secondary);
-    white-space: nowrap;
-    flex: none;
-    margin-top: var(--spacing-inset-2xs);
+    margin-top: var(--spacing-stack-2xs);
   }
 
   /* Herramientas: 5 por fila, sticker + nombre + para qué la uso */
@@ -297,7 +297,6 @@
     .hero-lead { font-size: var(--size-xl); }
     .edu-grid { grid-template-columns: 1fr; gap: var(--spacing-gap-md); }
     .edu-list { gap: var(--spacing-gap-lg); }
-    .edu-item { flex-direction: column; gap: 0; }
     .edu-st {
       min-height: 0;
       height: calc(var(--mh, 0px) * var(--k, 1));
