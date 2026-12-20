@@ -1,0 +1,135 @@
+<script>
+  import { onMount } from 'svelte';
+
+  /**
+   * Photo Stack — pila de polaroids del encabezado de Sobre mí.
+   * Todas centradas en el mismo punto, cada una un poco chueca. Al tocar cualquier parte de la pila, la de
+   * adelante sale hacia la derecha girando un poco, pasa al fondo cuando ya no tapa a ninguna y recién ahí vuelve.
+   * No se arrastran (decisión de Panchy, dic 2026). Con teclado: Tab a la pila y Enter o Espacio.
+   * @prop {Array<{src:string, caption:string, alt:string, dx:number, dy:number, w:number, r:number, ar:string, pos:string}>} fotos
+   *   de abajo hacia arriba (la última es la que se ve primero)
+   * @prop {string} label - texto accesible de la pila
+   */
+  let { fotos, label } = $props();
+
+  // La pila se diseña en un lienzo de 432 × 464 px y se escala si el espacio es más angosto.
+  const ANCHO = 432, CX = 216, CY = 244;
+
+  let caja, lienzo;
+  let orden = $state(fotos.map((_, i) => i)); // orden[i] = z-index (1 = fondo) de la foto i
+  let ocupada = false;
+
+  function ubicar() {
+    lienzo?.querySelectorAll('.foto').forEach((el, i) => {
+      el.style.left = `${CX - el.offsetWidth / 2 + fotos[i].dx}px`;
+      el.style.top = `${CY - el.offsetHeight / 2 + fotos[i].dy}px`;
+    });
+  }
+
+  function siguiente() {
+    if (ocupada || !lienzo) return;
+    const els = [...lienzo.querySelectorAll('.foto')];
+    const arriba = orden.indexOf(Math.max(...orden));
+    const alFondo = () => { orden = orden.map((z, i) => (i === arriba ? 0 : z + 1)); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { alFondo(); return; }
+    const el = els[arriba];
+    const masAncha = Math.max(...els.filter((_, i) => i !== arriba).map((e) => e.offsetWidth));
+    const d = masAncha / 2 + el.offsetWidth / 2 + 28;
+    const fuera = { translate: `${d}px -10px`, rotate: '9deg' };
+    ocupada = true;
+    const sale = el.animate([{ translate: '0 0', rotate: '0deg' }, fuera], { duration: 480, easing: 'cubic-bezier(.25,.6,.3,1)', fill: 'forwards' });
+    sale.onfinish = () => {
+      alFondo();
+      const vuelve = el.animate([fuera, { translate: '0 0', rotate: '0deg' }], { duration: 520, easing: 'cubic-bezier(.4,0,.25,1)' });
+      vuelve.onfinish = () => { sale.cancel(); ocupada = false; };
+    };
+  }
+
+  function tecla(e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); siguiente(); }
+  }
+
+  onMount(() => {
+    const encajar = () => { lienzo.style.scale = Math.min(1, caja.clientWidth / ANCHO); };
+    const ro = new ResizeObserver(encajar);
+    ro.observe(caja);
+    encajar();
+    ubicar();
+    lienzo.querySelectorAll('img').forEach((im) => im.complete || im.addEventListener('load', ubicar, { once: true }));
+    return () => ro.disconnect();
+  });
+</script>
+
+<div class="stack" bind:this={caja}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div
+    class="lienzo"
+    bind:this={lienzo}
+    role="button"
+    tabindex="0"
+    aria-label={label}
+    onclick={siguiente}
+    onkeydown={tecla}
+  >
+    {#each fotos as f, i}
+      <figure class="foto" style="width:{f.w}px;transform:rotate({f.r}deg);--ar:{f.ar};--pos:{f.pos};z-index:{orden[i] + 1}">
+        <img src={f.src} alt={f.alt} draggable="false" />
+        <figcaption>{f.caption}</figcaption>
+      </figure>
+    {/each}
+  </div>
+</div>
+
+<style>
+  .stack { position: relative; height: 464px; }
+  .lienzo {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 432px;
+    height: 464px;
+    margin-left: -216px;
+    transform-origin: top center;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lienzo:focus-visible { outline: var(--border-width-md) solid var(--border-accent); outline-offset: var(--spacing-inset-xs); border-radius: var(--radius-default); }
+
+  /* Polaroid: es una ilustración, lleva sus colores propios (no cambia con el tema) */
+  .foto {
+    position: absolute;
+    margin: 0;
+    background: #fdfdfb;
+    padding: 9px 9px 0;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 6px 16px rgba(0, 0, 0, 0.08);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .foto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--ar, 4 / 5);
+    object-fit: cover;
+    object-position: var(--pos, 50% 50%);
+    pointer-events: none;
+    filter: saturate(0.92) contrast(1.03);
+  }
+  .foto figcaption {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: #2a2a2a;
+    padding: 10px 6px 12px;
+  }
+
+  @media (max-width: 760px) {
+    .stack { height: 440px; }
+  }
+  @media (max-width: 600px) {
+    .stack { height: 400px; }
+  }
+</style>

@@ -24,6 +24,7 @@
   --font-heading: 'DM Serif Text', Georgia, serif;
   --font-body:    'DM Sans', system-ui, sans-serif;
   --font-hand:    'Caveat', cursive; /* letra a mano: credencial y polaroid de Sobre mí */
+  --font-mono:    'DM Mono', ui-monospace, monospace; /* de máquina de escribir: pies de las fotos de Sobre mí */
 
   /* ── Tipografía — Escala de tamaños ──
      Valores fijos: lo que cambia entre desktop y mobile se decide en

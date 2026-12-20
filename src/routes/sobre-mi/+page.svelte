@@ -1,19 +1,32 @@
 <script>
   import { base } from '$app/paths';
   import { aboutFor } from '$lib/data/about.js';
-  import { EXP_STICKERS, EDU_STICKERS, TOOL_ROT } from '$lib/data/aboutStickers.js';
+  import { EXP_STICKERS, EDU_STICKERS, EDU_MOBILE_H, TOOL_ROT, PHOTO_STACK } from '$lib/data/aboutStickers.js';
+  import { conDuracion } from '$lib/duracion.js';
+  import { encajarStickers } from '$lib/encajarStickers.js';
+  import { onMount } from 'svelte';
   import { lang } from '$lib/stores/lang.js';
   import { t } from '$lib/i18n/ui.js';
-  import PageHeader from '$lib/components/PageHeader.svelte';
   import ExperienceItem from '$lib/components/ExperienceItem.svelte';
-  import Lanyard from '$lib/components/Lanyard.svelte';
+  import PhotoStack from '$lib/components/PhotoStack.svelte';
   import Sticker from '$lib/components/Sticker.svelte';
   import Tag from '$lib/components/Tag.svelte';
 
-  let { intro, experience, education, tools, skills } = $derived(aboutFor($lang));
+  let { intro, experience, education, tools, skills, fotos } = $derived(aboutFor($lang));
   const img = (src) => `${base}/images/sobre-mi/${src}`;
   // Ajuste mobile de cada sticker (ver `m` en aboutStickers.js), como variables CSS
   const mob = (st) => (st.m ? `--mx:${st.m.x}px;--my:${st.m.y}px;--ms:${st.m.s};--mr:${st.m.r}deg` : '');
+
+  // "presente" se cuenta hasta hoy: el HTML estático trae la fecha del build y al abrir se recalcula
+  let hoy = $state(new Date());
+  onMount(() => { hoy = new Date(); });
+  const fecha = (txt) => conDuracion(txt, $lang, hoy);
+
+  // Pila de fotos: posiciones de aboutStickers.js + pies de foto del idioma
+  let pila = $derived(PHOTO_STACK.map((f, i) => ({ ...f, src: img(`fotos/${f.src}`), ...fotos[i] })));
+
+  // "AI-first" no se corta en el guion
+  const enfoque = (txt) => txt.split('AI-first');
   const tint = (st) => (st.holo ? '#ece6ff' : '#ffffff');
 
   // Cada .slot tiene su propio contexto de apilado (por la escala), así que el z-index que el motor
@@ -42,15 +55,22 @@
 <!-- data-sticker-bounds: los stickers se arrastran sin salir de la columna de contenido -->
 <div class="about" data-sticker-bounds>
   <section class="hero">
-    <PageHeader title={intro.name} subtitle={intro.bio} />
-    <div class="hero-id"><Lanyard photo={img('foto-id.jpg')} /></div>
+    <header class="hero-txt">
+      <h1 class="hero-titulo type-display">{$t('about.titulo')}</h1>
+      <p class="hero-lead">
+        {#each enfoque($t('hero.headline')) as parte, i}{#if i > 0}<span class="nowrap">AI-first</span>{/if}{parte}{/each}
+      </p>
+      <p class="hero-bio type-body">{intro.bio}</p>
+      <p class="hero-bio type-body">{$t('hero.bio')}</p>
+    </header>
+    <PhotoStack fotos={pila} label={$t('about.fotos')} />
   </section>
 
   <section class="section" id="experiencia">
     <h2 class="section-title type-h2">{$t('about.experiencia')}</h2>
     <div class="exp-list">
       {#each experience as exp}
-        <ExperienceItem {exp}>
+        <ExperienceItem exp={{ ...exp, fecha: fecha(exp.fecha) }}>
           {#snippet decor()}
             {#each EXP_STICKERS[exp.id] ?? [] as st}{@render stk(st)}{/each}
           {/snippet}
@@ -62,19 +82,10 @@
   <section class="section" id="educacion">
     <h2 class="section-title type-h2">{$t('about.educacion')}</h2>
     <div class="edu-grid">
-      <div class="edu-list">
-        {#each education as edu}
-          <div class="edu-item">
-            <p class="edu-titulo type-h3">{edu.titulo}</p>
-            <p class="edu-inst type-body">{edu.institucion}</p>
-            <p class="edu-periodo type-small">{edu.periodo}</p>
-          </div>
-        {/each}
-      </div>
-      <div class="edu-st">
+      <div class="edu-st" style="--mh:{EDU_MOBILE_H}px" use:encajarStickers>
         <div
           class="slot"
-          style="left:{EDU_STICKERS.polaroid.x}px;top:{EDU_STICKERS.polaroid.y}px;--s:{EDU_STICKERS.polaroid.s};--w:{EDU_STICKERS.polaroid.w}px;{mob(EDU_STICKERS.polaroid)}"
+          style="left:{EDU_STICKERS.polaroid.x}px;top:{EDU_STICKERS.polaroid.y}px;--s:{EDU_STICKERS.polaroid.s};--w:{EDU_STICKERS.polaroid.w}px;--mw:{EDU_STICKERS.polaroid.mw}px;{mob(EDU_STICKERS.polaroid)}"
           onpointerdowncapture={alFrente}
         >
           <Sticker peel={false} tint="rgba(255,255,255,.6)" rotate={EDU_STICKERS.polaroid.r}>
@@ -84,7 +95,26 @@
             </div>
           </Sticker>
         </div>
-        {@render stk(EDU_STICKERS.pucv)}
+        <div
+          class="slot"
+          style="left:{EDU_STICKERS.pucv.x}px;top:{EDU_STICKERS.pucv.y}px;--s:{EDU_STICKERS.pucv.s};--w:{EDU_STICKERS.pucv.w}px;--mw:{EDU_STICKERS.pucv.mw}px;{mob(EDU_STICKERS.pucv)}"
+          onpointerdowncapture={alFrente}
+        >
+          <Sticker material="chrome" tint={tint(EDU_STICKERS.pucv)} rotate={EDU_STICKERS.pucv.r}>
+            <img src={img(EDU_STICKERS.pucv.src)} alt="" draggable="false" />
+          </Sticker>
+        </div>
+      </div>
+      <div class="edu-list">
+        {#each education as edu}
+          <div class="edu-item">
+            <div>
+              <p class="edu-titulo type-h3">{edu.titulo}</p>
+              <p class="edu-inst type-body">{edu.institucion}</p>
+            </div>
+            <span class="edu-periodo type-small">{fecha(edu.periodo)}</span>
+          </div>
+        {/each}
       </div>
     </div>
   </section>
@@ -124,24 +154,35 @@
 </div>
 
 <style>
-  /* Una sola columna de 760 px centrada (sin sidebar ni índice) */
+  /* Una sola columna de 860 px centrada (sin sidebar ni índice) */
   .about {
-    max-width: 760px;
+    max-width: 860px;
     margin: 0 auto;
     padding: var(--spacing-content-pad-y) var(--spacing-content-pad-x) var(--spacing-inset-2xl);
     box-sizing: content-box;
   }
 
-  /* Nombre y bajada a la izquierda, credencial a la derecha (también en mobile) */
+  /* "Sobre mí" y la bajada a la izquierda, pila de polaroids a la derecha */
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
-    gap: var(--spacing-gap-xl);
-    align-items: center;
-    margin-bottom: var(--spacing-stack-lg);
+    grid-template-columns: minmax(0, 1fr) 432px;
+    gap: var(--spacing-gap-2xl);
+    align-items: start;
+    margin-bottom: var(--spacing-section-sm);
   }
-  .hero-id { height: 560px; }
-  .hero :global(.page-header) { margin: 0; }
+  .hero-txt { padding-top: var(--spacing-inset-lg); }
+  .hero-titulo { color: var(--text-primary); margin-bottom: var(--spacing-stack-lg); }
+  .hero-lead {
+    font-family: var(--font-body);
+    font-size: var(--size-2xl);
+    font-weight: var(--weight-medium);
+    line-height: var(--lh-snug);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-stack-md);
+  }
+  .nowrap { white-space: nowrap; }
+  .hero-bio { color: var(--text-secondary); }
+  .hero-bio + .hero-bio { margin-top: var(--spacing-stack-sm); }
 
   /* Misma distancia entre todas las secciones: la última experiencia ya trae su padding
      (inset-xl) más el margen de la sección, así que las demás suman lo mismo. */
@@ -159,11 +200,12 @@
   /* Stickers sueltos dentro de su columna (experiencia: .exp-st; educación: .edu-st) */
   .slot {
     position: absolute;
+    width: max-content; /* si queda cerca del borde no se angosta: la capa se achica entera (encajarStickers) */
     scale: var(--s, 1);
     line-height: 0;
     pointer-events: auto;
   }
-  .slot :global(img) { width: var(--w); height: auto; }
+  .slot :global(img) { width: var(--w); max-width: none; height: auto; }
 
   /* Polaroid de la universidad (se levanta pero no se despega). Ilustración: colores propios */
   .pola {
@@ -190,18 +232,29 @@
     letter-spacing: 0.02em;
   }
 
-  /* Educación en dos columnas: títulos a la izquierda, stickers a la derecha */
+  /* Educación: mismo layout que experiencia (stickers a la izquierda, títulos a la derecha con la fecha al costado) */
   .edu-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 33%);
+    grid-template-columns: minmax(0, 33%) minmax(0, 1fr);
     gap: var(--spacing-gap-xl);
     align-items: start;
   }
   .edu-st { position: relative; min-height: 190px; }
-  .edu-list { display: grid; gap: var(--spacing-gap-lg); }
+  .edu-list { display: grid; gap: var(--spacing-gap-xl); }
+  .edu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-gap-md);
+  }
   .edu-titulo { color: var(--text-primary); margin-bottom: var(--spacing-stack-2xs); }
   .edu-inst { color: var(--text-secondary); }
-  .edu-periodo { color: var(--text-secondary); margin-top: var(--spacing-stack-2xs); }
+  .edu-periodo {
+    color: var(--text-secondary);
+    white-space: nowrap;
+    flex: none;
+    margin-top: var(--spacing-inset-2xs);
+  }
 
   /* Herramientas: 5 por fila, sticker + nombre + para qué la uso */
   .tools {
@@ -225,33 +278,37 @@
   .skill-group-title { color: var(--text-secondary); margin-bottom: var(--spacing-stack-sm); }
   .skill-tags { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-xs); }
 
-  /* En angosto los stickers pasan a una fila sobre el título */
+  /* Tablet: la pila pasa bajo el texto */
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: var(--spacing-gap-xs); }
+    .hero-txt { padding-top: 0; }
+  }
+
+  /* En angosto los stickers van en una capa al costado del título (posiciones `m` de aboutStickers.js) */
   @media (max-width: 600px) {
     /* en pantallas muy angostas un sticker desplazado no debe ensanchar la página */
     .about { overflow-x: clip; }
-    .edu-grid { grid-template-columns: 1fr; gap: var(--spacing-gap-xs); }
+    .hero-lead { font-size: var(--size-xl); }
+    .edu-grid { grid-template-columns: 1fr; gap: var(--spacing-gap-md); }
+    .edu-list { gap: var(--spacing-gap-lg); }
+    .edu-item { flex-direction: column; gap: 0; }
     .edu-st {
-      order: -1;
       min-height: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      height: calc(var(--mh, 0px) * var(--k, 1));
+      scale: var(--k, 1);
+      transform-origin: 0 0;
+      z-index: 1;
     }
     .slot {
-      position: relative;
-      left: auto !important;
-      top: auto !important;
-      translate: var(--mx, 0px) var(--my, 0px);
+      left: calc(var(--mx, 0px) - var(--spacing-inset-2xs)) !important;
+      top: var(--my, 0px) !important;
       scale: var(--ms, 1);
     }
     .slot :global(.sticker) { --sticker-rot: var(--mr, 0deg) !important; }
-    .slot:not(:first-child) { margin-left: -6px; }
     .slot :global(img) { width: calc(var(--w) * 0.75); }
-    .edu-st .pola { width: 120px; }
+    .edu-st .slot :global(img) { width: var(--mw); }
+    .edu-st .pola { width: var(--mw); }
     .edu-st .pola :global(img) { width: 100%; }
-    .edu-st .slot:last-child :global(img) { width: 64px; }
-    .hero { gap: var(--spacing-gap-sm); }
-    .hero-id { height: 440px; }
     .tools { gap: var(--spacing-gap-md) var(--spacing-gap-2xs); }
     .tool-stk { height: 50px; }
     .tool-stk :global(img) { height: 50px; }

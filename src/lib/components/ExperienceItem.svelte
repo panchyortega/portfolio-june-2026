@@ -1,31 +1,29 @@
 <script>
-  import Tag from './Tag.svelte';
+  import { encajarStickers } from '$lib/encajarStickers.js';
 
   /**
    * Experience Item — una experiencia laboral en dos columnas: stickers a la izquierda y texto a la derecha.
-   * @prop {object} exp - { empresa, rol, fecha, tags, desc }
-   * @prop {import('svelte').Snippet} [decor] - stickers de la columna izquierda (en mobile pasan sobre el título)
+   * La fecha va a la derecha del nombre de la empresa (ya viene con su duración, ver $lib/duracion.js).
+   * @prop {object} exp - { id, empresa, rol, fecha, desc }
+   * @prop {import('svelte').Snippet} [decor] - stickers de la columna izquierda (en mobile van al costado del título)
+   * @prop {number} [mobileH] - en mobile, alto (px) de la capa de stickers antes del título (0 = van al costado)
    */
-  let { exp, decor } = $props();
+  let { exp, decor, mobileH = 0 } = $props();
 </script>
 
 <article class="exp" id={exp.id}>
   <div class="exp-grid">
-    <div class="exp-st">
+    <div class="exp-st" style="--mh:{mobileH}px" use:encajarStickers>
       {#if decor}{@render decor()}{/if}
     </div>
     <div class="exp-body">
       <header class="exp-header">
-        <p class="exp-empresa type-h3">{exp.empresa}</p>
-        <p class="exp-rol type-body">{exp.rol}</p>
+        <div>
+          <p class="exp-empresa type-h3">{exp.empresa}</p>
+          <p class="exp-rol type-body">{exp.rol}</p>
+        </div>
         <span class="exp-fecha type-small">{exp.fecha}</span>
       </header>
-
-      <div class="exp-tags">
-        {#each exp.tags as tag}
-          <Tag variant="neutral">{tag}</Tag>
-        {/each}
-      </div>
 
       <p class="exp-desc type-body">{exp.desc}</p>
     </div>
@@ -49,36 +47,35 @@
   /* columna de stickers: los stickers se posicionan sueltos adentro */
   .exp-st { position: relative; min-height: 190px; }
 
-  /* empresa, cargo y fecha apilados (la fecha va bajo el cargo) */
+  /* empresa y cargo a la izquierda, fecha a la derecha */
   .exp-header {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: flex-start;
+    gap: var(--spacing-gap-md);
     margin-bottom: var(--spacing-stack-md);
   }
   .exp-empresa { color: var(--text-primary); }
   .exp-rol { color: var(--text-secondary); }
   .exp-fecha {
     color: var(--text-secondary);
-    margin-top: var(--spacing-stack-2xs);
-  }
-
-  .exp-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-gap-xs);
-    margin-bottom: var(--spacing-stack-lg);
+    white-space: nowrap;
+    flex: none;
+    margin-top: var(--spacing-inset-2xs);
   }
   .exp-desc { color: var(--text-secondary); }
 
-  /* en angosto los stickers pasan a una fila sobre el título */
+  /* en angosto los stickers van en una capa al costado del título y la fecha pasa bajo el cargo */
   @media (max-width: 600px) {
-    .exp-grid { grid-template-columns: 1fr; gap: var(--spacing-gap-xs); }
+    .exp { padding-top: var(--spacing-inset-md); }
+    .exp-grid { grid-template-columns: 1fr; gap: var(--spacing-gap-md); }
     .exp-st {
       min-height: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      height: calc(var(--mh, 0px) * var(--k, 1));
+      scale: var(--k, 1);
+      transform-origin: 0 0;
+      z-index: 1; /* sobre el encabezado, para poder agarrarlos */
     }
+    .exp-header { flex-direction: column; gap: 0; }
   }
 </style>
