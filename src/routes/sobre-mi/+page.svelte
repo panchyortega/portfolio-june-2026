@@ -278,7 +278,7 @@
   }
   .tool-stk :global(img) { height: 74px; width: auto; max-width: 100%; }
   .tool-name { color: var(--text-primary); }
-  .tool-desc { color: var(--text-secondary); }
+  .tool-desc { color: var(--text-secondary); max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
 
   .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-gap-xl); }
   .skill-group-title { color: var(--text-secondary); margin-bottom: var(--spacing-stack-sm); }
@@ -315,7 +315,10 @@
     .edu-st .slot :global(img) { width: var(--mw); }
     .edu-st .pola { width: var(--mw); }
     .edu-st .pola :global(img) { width: 100%; }
-    .tools { gap: var(--spacing-gap-md) var(--spacing-gap-2xs); }
+    /* filas de 3, 4 y 3 (grilla de 12: las del medio ocupan 3 columnas, el resto 4) */
+    .tools { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--spacing-gap-md) var(--spacing-gap-2xs); }
+    .tool { grid-column: span 4; }
+    .tool:nth-child(n + 4):nth-child(-n + 7) { grid-column: span 3; }
     .tool-stk { height: 50px; }
     .tool-stk :global(img) { height: 50px; }
     .skills-grid { grid-template-columns: 1fr; }

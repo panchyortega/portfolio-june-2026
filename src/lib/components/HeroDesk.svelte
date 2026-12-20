@@ -22,7 +22,10 @@
   // Propuesta 'minimo': only (ids de objetos que se muestran), layout (posiciones propias),
   // showText (texto del hero), textTop / textTopMobile (altura del centro del texto, ej. '55%'), height / heightMobile (alto del hero; Mobile aplica bajo 700px) y minScale (tamaño mínimo de los objetos en pantallas chicas).
   let helloH = $state(0);
-  let { textWidth = undefined, only = undefined, layout = undefined, showText = true, height = undefined, heightMobile = undefined, minScale = 0.5, textTop = undefined, textTopMobile = undefined } = $props();
+  let { textWidth = undefined, only = undefined, layout = undefined, showText = true, height = undefined, heightMobile = undefined, minScale = 0.5, textTop = undefined, textTopMobile = undefined, flowMobile = false } = $props();
+  // flowMobile: bajo 700px el texto y los botones van en flujo (el hero crece con el texto, así nada lo tapa).
+  // Los objetos de la mitad de arriba del layout mobile mantienen su distancia al borde de arriba y los de la
+  // mitad de abajo su distancia al borde de abajo, medidas sobre heightMobile (el alto con que se diseñaron).
   const show = (id) => !only || only.includes(id);
   // La bajada parte en dos donde va el enlace a Racional ({racional} en el diccionario)
   const role = $derived($t('hero.roleLine').split('{racional}'));
@@ -41,10 +44,12 @@
     const ids = Object.keys(els);
     let st = {}, W = 0, H = 0, S = 1, z = 10, drag = null, mode = '';
 
+    const REF = parseFloat(heightMobile) || 590;
+    const yDe = (fy) => (flowMobile && mode === 'mobile' ? (fy < 0.5 ? fy * REF : H - (1 - fy) * REF) : fy * H);
     const place = (id) => {
       const o = st[id], e = els[id];
       e.style.left = o.fx * W + 'px';
-      e.style.top = o.fy * H + 'px';
+      e.style.top = yDe(o.fy) + 'px';
       // Los stickers (data-self) se mueven solos con su propio motor: aquí solo se ubican, y el giro
       // va como CSS var para que el motor lo use como giro base.
       if (e.hasAttribute('data-self')) {
@@ -78,7 +83,7 @@
       e.preventDefault();
       el.setPointerCapture(e.pointerId);
       const id = el.dataset.id, R = stage.getBoundingClientRect();
-      drag = { id, el, sx: e.clientX, sy: e.clientY, ox: e.clientX - R.left - st[id].fx * W, oy: e.clientY - R.top - st[id].fy * H, moved: false };
+      drag = { id, el, sx: e.clientX, sy: e.clientY, ox: e.clientX - R.left - st[id].fx * W, oy: e.clientY - R.top - yDe(st[id].fy), moved: false };
       el.style.zIndex = ++z;
       el.classList.add('held');
     }
@@ -98,7 +103,8 @@
       if (gl) gl.setAttribute('transform', `translate(${((e.clientX + e.clientY) * 0.6) % 240 - 120} 0)`);
       const o = st[drag.id];
       o.fx = Math.max(0, Math.min(W, e.clientX - R.left - drag.ox)) / W;
-      o.fy = Math.max(0, Math.min(H, e.clientY - R.top - drag.oy)) / H;
+      const y = Math.max(0, Math.min(H, e.clientY - R.top - drag.oy));
+      o.fy = flowMobile && mode === 'mobile' ? (y < H / 2 ? y / REF : 1 - (H - y) / REF) : y / H;
       place(drag.id);
     }
     function up() {
@@ -123,7 +129,7 @@
   });
 </script>
 
-<section class="desk" data-sticker-bounds bind:this={stage} aria-label={$t('hero.aria')} style={[height && `--desk-h:${height}`, heightMobile && `--desk-h-m:${heightMobile}`].filter(Boolean).join(';') || undefined}>
+<section class="desk" class:flow={flowMobile} data-sticker-bounds bind:this={stage} aria-label={$t('hero.aria')} style={[height && `--desk-h:${height}`, heightMobile && `--desk-h-m:${heightMobile}`].filter(Boolean).join(';') || undefined}>
   {#if showText}
   <div class="hello" bind:clientHeight={helloH} class:hello-wide={textWidth} style={[textWidth && `--hello-w:${textWidth}`, textTop && `--hello-top:${textTop}`, textTopMobile && `--hello-top-m:${textTopMobile}`].filter(Boolean).join(';') || undefined}>
     <h1>Panchi Ortega</h1>
@@ -195,12 +201,21 @@
 .hello{position:absolute;left:50%;top:var(--hello-top,47%);transform:translate(-50%,-50%);width:min(560px,86%);text-align:center;z-index:1;pointer-events:none}
 .hello h1{margin:0;font:italic 400 clamp(52px,8vw,92px)/1 var(--font-display);letter-spacing:-.01em}
 @media (max-width:349px){.hello h1{font-size:44px}}
-.hello-cta{position:absolute;left:50%;top:calc(var(--hello-top,47%) + var(--hello-h,0px) / 2 + 24px);transform:translateX(-50%);z-index:49;display:flex;gap:12px;align-items:flex-start;justify-content:center}
+/* Botones bajo los stickers (z 4 < objetos 5): un sticker que se arrastra encima pasa por arriba. Con el menú
+   de descargar CV abierto la fila sube sobre todo (49), bajo la nav (50). */
+.hello-cta{position:absolute;left:50%;top:calc(var(--hello-top,47%) + var(--hello-h,0px) / 2 + 24px);transform:translateX(-50%);z-index:4;display:flex;gap:12px;align-items:flex-start;justify-content:center}
+.hello-cta:has(:global(.menu)){z-index:49}
 @media (max-width:699px){.hello{top:var(--hello-top-m,var(--hello-top,47%))}.hello-cta{top:calc(var(--hello-top-m,var(--hello-top,47%)) + var(--hello-h,0px) / 2 + 24px)}}
 .hello-wide{width:min(var(--hello-w),50%)}
 /* La card de vista previa del enlace tiene que quedar sobre los objetos: mientras se ve, el texto sube de capa */
 .hello:has(:global(.pv:hover), :global(.pv:focus-within)){z-index:50}
 @media (max-width:699px){.desk{height:var(--desk-h-m,var(--desk-h-fallback))}}
+/* flowMobile: texto y botones en flujo; arriba queda espacio para la foto y el destello, abajo para la estrella y el cursor */
+@media (max-width:699px){
+  .desk.flow{height:auto;padding:176px 0 150px}
+  .desk.flow .hello{position:relative;left:auto;top:auto;transform:none;margin:0 auto}
+  .desk.flow .hello-cta{position:relative;left:auto;top:auto;transform:none;margin-top:24px;flex-wrap:wrap}
+}
 @media (max-width:700px){.hello-wide{width:86%}}
 .hello-wide .bio,.hello-wide .bio-lead{max-width:none;text-wrap:pretty}
 .bio-lead{margin:16px auto 0;max-width:46ch;font-size:16px;font-weight:var(--weight-semibold);color:var(--text-primary);text-wrap:balance}

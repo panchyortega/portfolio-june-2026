@@ -36,7 +36,7 @@
 {#if $heroVersion === 'clasico'}
   <HeroClasico />
 {:else if $heroVersion === 'minimo'}
-  <HeroDesk textWidth={COL} only={MIN_OBJS} layout={MIN_LAYOUT} height={MIN_H} heightMobile={MIN_H_MOBILE} textTop="56.9%" textTopMobile="47.8%" minScale={0.8} />
+  <HeroDesk textWidth={COL} only={MIN_OBJS} layout={MIN_LAYOUT} height={MIN_H} heightMobile={MIN_H_MOBILE} textTop="56.9%" textTopMobile="47.8%" minScale={0.8} flowMobile />
 {:else if $heroVersion === 'columna'}
   <HeroDesk textWidth={COL} />
 {:else}

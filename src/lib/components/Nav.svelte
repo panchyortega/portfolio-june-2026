@@ -10,6 +10,8 @@
 
   let projects = $derived(localizedProjects($lang));
   let openDropdown = $state(null); // 'proyectos' | 'menu' | null
+  // Mobile: dentro del menú, Proyectos abre sus casos en un menú flotante (como el de Descargar CV)
+  let projOpen = $state(false);
 
   // Ruta actual sin el base path, para comparar estados activos
   let path = $derived($page.url.pathname.replace(base, '') || '/');
@@ -17,14 +19,18 @@
 
   function toggle(name) {
     openDropdown = openDropdown === name ? null : name;
+    projOpen = false;
   }
 
   function closeAll() {
     openDropdown = null;
+    projOpen = false;
   }
 
   function handleKeydown(e) {
-    if (e.key === 'Escape') closeAll();
+    if (e.key !== 'Escape') return;
+    if (projOpen) projOpen = false;
+    else closeAll();
   }
 </script>
 
@@ -92,18 +98,34 @@
     </button>
   </div>
 
-  <div class="menu-panel" id="menu-mobile" class:open={openDropdown === 'menu'}>
+  <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+  <div class="menu-panel" id="menu-mobile" class:open={openDropdown === 'menu'} onclick={(e) => { if (!e.target.closest('.proj-wrap')) projOpen = false; }}>
     <a href="{base}/" class="menu-item" class:active={path === '/'} onclick={closeAll}>{$t('nav.inicio')}</a>
 
-    <p class="menu-label" class:active={inProyectos}>{$t('nav.proyectos')}</p>
-    {#each projects as p}
-      <a
-        href="{base}/proyectos/{p.slug}"
-        class="menu-item menu-sub"
-        class:active={path === `/proyectos/${p.slug}`}
-        onclick={closeAll}
-      >{p.label}</a>
-    {/each}
+    <div class="proj-wrap">
+      <button
+        class="menu-item"
+        class:active={inProyectos}
+        aria-expanded={projOpen}
+        aria-controls="menu-proyectos"
+        onclick={() => (projOpen = !projOpen)}
+      >
+        {$t('nav.proyectos')} <Icon icon={ChevronDown} size="sm" class="chevron" />
+      </button>
+      {#if projOpen}
+        <div class="proj-menu" id="menu-proyectos" role="menu">
+          {#each projects as p}
+            <a
+              href="{base}/proyectos/{p.slug}"
+              class="proj-item"
+              role="menuitem"
+              class:active={path === `/proyectos/${p.slug}`}
+              onclick={closeAll}
+            >{p.label}</a>
+          {/each}
+        </div>
+      {/if}
+    </div>
 
     <a href="{base}/sobre-mi" class="menu-item" class:active={path === '/sobre-mi'} onclick={closeAll}>{$t('nav.sobreMi')}</a>
     <a href="{base}/contacto" class="menu-item" class:active={path === '/contacto'} onclick={closeAll}>{$t('nav.contacto')}</a>
@@ -303,8 +325,6 @@
     top: 100%;
     left: 0;
     right: 0;
-    max-height: calc(100svh - var(--nav-height));
-    overflow-y: auto;
     background: var(--bg-neutral-primary);
     border-bottom: var(--border-width-sm) solid var(--border-neutral-primary);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
@@ -338,26 +358,42 @@
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .menu-item:hover { background: var(--bg-neutral-secondary); }
+  @media (hover: hover) { .menu-item:hover { background: var(--bg-neutral-secondary); } }
   .menu-item.active {
     color: var(--text-accent);
     font-weight: var(--weight-medium);
   }
-  .menu-label {
-    margin: 0;
-    padding: var(--spacing-inset-sm) var(--spacing-gutter) var(--spacing-inset-2xs);
-    font-size: var(--size-base);
-    color: var(--text-primary);
+  /* Proyectos: abre un menú flotante sobre el resto del panel (mismo estilo que el de Descargar CV) */
+  .proj-wrap { position: relative; }
+  .proj-wrap :global(.chevron) { transition: transform var(--duration-normal) var(--ease-default); }
+  .proj-wrap [aria-expanded='true'] :global(.chevron) { transform: rotate(180deg); }
+  .proj-menu {
+    position: absolute;
+    top: calc(100% - var(--spacing-inset-2xs));
+    left: var(--spacing-gutter);
+    right: var(--spacing-gutter);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-inset-xs) 0;
+    background: var(--bg-neutral-primary);
+    border: var(--border-width-sm) solid var(--border-neutral-primary);
+    border-radius: var(--radius-loose);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   }
-  .menu-label.active { color: var(--text-accent); font-weight: var(--weight-medium); }
-  /* Casos: un nivel más adentro y más chicos */
-  .menu-sub {
-    padding-top: var(--spacing-inset-xs);
-    padding-bottom: var(--spacing-inset-xs);
-    padding-left: calc(var(--spacing-gutter) + var(--spacing-inset-md));
+  .proj-item {
+    padding: var(--spacing-inset-xs) var(--spacing-inset-md);
+    font-family: var(--font-body);
     font-size: var(--size-sm);
+    line-height: var(--lh-normal);
     color: var(--text-secondary);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default);
   }
+  .proj-item:hover,
+  .proj-item:focus-visible { background: var(--bg-neutral-secondary); color: var(--text-primary); outline: none; }
+  .proj-item.active { color: var(--text-accent); font-weight: var(--weight-medium); }
   .menu-prefs {
     margin-top: var(--spacing-stack-xs);
     padding-top: var(--spacing-inset-xs);

@@ -138,7 +138,7 @@ export const ui = {
     'about.educacion': 'Education',
     'about.habilidades': 'Skills',
     'about.titulo': 'About me',
-    'about.herramientas': 'Tools',
+    'about.herramientas': 'Tool kit',
     'about.polaroid': 'Design volunteering with entrepreneurs 2023',
     'about.polaroidAlt': 'Photo with two classmates holding diplomas',
     'about.fotos': 'Photos of me. Tap to see the next one',
