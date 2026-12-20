@@ -315,10 +315,8 @@
     .edu-st .slot :global(img) { width: var(--mw); }
     .edu-st .pola { width: var(--mw); }
     .edu-st .pola :global(img) { width: 100%; }
-    /* filas de 3, 4 y 3 (grilla de 12: las del medio ocupan 3 columnas, el resto 4) */
-    .tools { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--spacing-gap-md) var(--spacing-gap-2xs); }
-    .tool { grid-column: span 4; }
-    .tool:nth-child(n + 4):nth-child(-n + 7) { grid-column: span 3; }
+    /* 2 por fila (5 filas), con el mismo ancho y espacio: en filas de 3 o 4 quedaba muy apretado (Panchy, dic 2026) */
+    .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-gap-lg) var(--spacing-gap-md); }
     .tool-stk { height: 50px; }
     .tool-stk :global(img) { height: 50px; }
     .skills-grid { grid-template-columns: 1fr; }
