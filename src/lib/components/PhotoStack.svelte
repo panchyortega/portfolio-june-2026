@@ -19,11 +19,15 @@
   let orden = $state(fotos.map((_, i) => i)); // orden[i] = z-index (1 = fondo) de la foto i
   let ocupada = false;
 
+  // Posición de cada foto (centrada en CX, CY). Va en estado y con style: directivas para que, al reordenar
+  // las capas (z-index), Svelte no reescriba el estilo completo y se pierda la posición.
+  let pos = $state([]);
   function ubicar() {
-    lienzo?.querySelectorAll('.foto').forEach((el, i) => {
-      el.style.left = `${CX - el.offsetWidth / 2 + fotos[i].dx}px`;
-      el.style.top = `${CY - el.offsetHeight / 2 + fotos[i].dy}px`;
-    });
+    if (!lienzo) return;
+    pos = [...lienzo.querySelectorAll('.foto')].map((el, i) => ({
+      l: CX - el.offsetWidth / 2 + fotos[i].dx,
+      t: CY - el.offsetHeight / 2 + fotos[i].dy
+    }));
   }
 
   function siguiente() {
@@ -72,7 +76,16 @@
     onkeydown={tecla}
   >
     {#each fotos as f, i}
-      <figure class="foto" style="width:{f.w}px;transform:rotate({f.r}deg);--ar:{f.ar};--pos:{f.pos};z-index:{orden[i] + 1}">
+      <figure
+        class="foto"
+        style:width="{f.w}px"
+        style:transform="rotate({f.r}deg)"
+        style:--ar={f.ar}
+        style:--pos={f.pos}
+        style:left={pos[i] ? `${pos[i].l}px` : null}
+        style:top={pos[i] ? `${pos[i].t}px` : null}
+        style:z-index={orden[i] + 1}
+      >
         <img src={f.src} alt={f.alt} draggable="false" />
         <figcaption>{f.caption}</figcaption>
       </figure>
