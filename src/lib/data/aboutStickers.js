@@ -52,11 +52,11 @@ export const TOOL_ROT = { claude: -5, figma: 4, useberry: -3, mobbin: 6, github:
 export const PHOTO_STACK = [
   { src: 'playa-antofa.jpg', dx: -4, dy: -2, w: 302, r: -3, ar: '4/3', pos: '50% 50%' },
   { src: 'halloween.jpg', dx: 4, dy: 4, w: 250, r: 3, ar: '4/5', pos: '50% 25%' },
-  { src: 'matcha.jpg', dx: 8, dy: -4, w: 250, r: 5, ar: '4/5', pos: '50% 72%' },
+  { src: 'cafecito.jpg', dx: -6, dy: 4, w: 250, r: -7, ar: '4/5', pos: '50% 55%' },
   { src: 'atacama.jpg', dx: -2, dy: 8, w: 302, r: 4, ar: '4/3', pos: '36% 50%' },
   { src: 'museo.jpg', dx: -5, dy: -3, w: 240, r: -4, ar: '2/3', pos: '50% 50%' },
   { src: 'comida-coreana.jpg', dx: 6, dy: 6, w: 250, r: 6, ar: '4/5', pos: '50% 50%' },
   { src: 'matri.jpg', dx: 2, dy: -2, w: 250, r: -4, ar: '4/5', pos: '50% 42%' },
-  { src: 'cafecito.jpg', dx: -6, dy: 4, w: 250, r: -7, ar: '4/5', pos: '50% 55%' },
+  { src: 'matcha.jpg', dx: 8, dy: -4, w: 250, r: 5, ar: '4/5', pos: '50% 72%' },
   { src: 'yo.jpg', dx: 0, dy: 0, w: 232, r: -3, ar: '720/1126', pos: '50% 50%' }
 ];
