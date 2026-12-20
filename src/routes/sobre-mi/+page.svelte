@@ -143,7 +143,10 @@
   .hero-id { height: 560px; }
   .hero :global(.page-header) { margin: 0; }
 
-  .section { margin-bottom: var(--spacing-section-sm); }
+  /* Misma distancia entre todas las secciones: la última experiencia ya trae su padding
+     (inset-xl) más el margen de la sección, así que las demás suman lo mismo. */
+  .section { margin-bottom: calc(var(--spacing-section-sm) + var(--spacing-inset-xl)); }
+  #experiencia { margin-bottom: var(--spacing-section-sm); }
   .section:last-child { margin-bottom: 0; }
   .section-title {
     color: var(--text-primary);
