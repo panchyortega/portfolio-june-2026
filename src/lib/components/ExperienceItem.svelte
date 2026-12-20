@@ -23,7 +23,7 @@
       <header class="exp-header">
         <div>
           <p class="exp-empresa type-h3">
-            {#if web?.href}<LinkPreview href={web.href} image={web.image} alt={web.alt} width={web.width} height={web.height}>{exp.empresa}</LinkPreview>{:else}{exp.empresa}{/if}
+            {#if web?.href}<LinkPreview href={web.href} image={web.image} alt={web.alt} width={web.width} height={web.height} underline={false}>{exp.empresa}</LinkPreview>{:else}{exp.empresa}{/if}
           </p>
           <p class="exp-rol type-body">{exp.rol}</p>
         </div>
