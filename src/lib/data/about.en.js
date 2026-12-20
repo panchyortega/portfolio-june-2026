@@ -92,6 +92,5 @@ export const tools = [
 export const skills = [
   { group: 'UX / Product', items: ['User flows', 'Wireframing', 'Prototyping', 'Usability testing', 'Handoff'] },
   { group: 'UI / Visual', items: ['Interface design', 'Design systems', 'Tokens', 'Components'] },
-  { group: 'Tools', items: ['Figma', 'Adobe CC', 'Notion', 'HTML/CSS'] },
   { group: 'Methodologies', items: ['Agile / Scrum', 'Kanban', 'Design thinking'] }
 ];
