@@ -86,6 +86,7 @@ export const skills = [
 // Textos alternativos de las polaroids del encabezado (sin pie visible), en el mismo orden que PHOTO_STACK (aboutStickers.js): de abajo hacia arriba
 export const fotos = [
   { alt: 'Olas rompiendo en las rocas de una playa de Antofagasta' },
+  { alt: 'Yo de niña disfrazada de bruja para Halloween' },
   { alt: 'Vista desde arriba de un matcha helado y un café helado en la calle' },
   { alt: 'Yo de pie en el desierto de Atacama, con cerros y un salar de fondo' },
   { alt: 'Mesa con gyozas, ramen, huevos de codorniz, kimchi y bubble tea' },
