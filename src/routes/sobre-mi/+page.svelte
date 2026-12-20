@@ -138,7 +138,6 @@
             </Sticker>
           </div>
           <p class="tool-name type-label">{tool.name}</p>
-          <p class="tool-desc type-small">{tool.desc}</p>
         </div>
       {/each}
     </div>
@@ -278,7 +277,6 @@
   }
   .tool-stk :global(img) { height: 74px; width: auto; max-width: 100%; }
   .tool-name { color: var(--text-primary); }
-  .tool-desc { color: var(--text-secondary); max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
 
   .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-gap-xl); }
   .skill-group-title { color: var(--text-secondary); margin-bottom: var(--spacing-stack-sm); }
