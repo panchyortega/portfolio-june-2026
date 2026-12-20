@@ -81,6 +81,7 @@ export const fotos = [
   { alt: 'Me as a kid dressed up as a witch for Halloween' },
   { alt: 'Top view of an iced matcha and an iced coffee on the street' },
   { alt: 'Me standing in the Atacama Desert, with hills and a salt flat behind' },
+  { alt: 'Me in a museum, in front of a huge painting with a gold frame' },
   { alt: 'Table with dumplings, ramen, quail eggs, kimchi and bubble tea' },
   { alt: 'Me sitting on a garden bench at a wedding' },
   { alt: 'Café table with red velvet cake, cheesecake, a croissant and tea' },

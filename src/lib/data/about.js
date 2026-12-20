@@ -89,6 +89,7 @@ export const fotos = [
   { alt: 'Yo de niña disfrazada de bruja para Halloween' },
   { alt: 'Vista desde arriba de un matcha helado y un café helado en la calle' },
   { alt: 'Yo de pie en el desierto de Atacama, con cerros y un salar de fondo' },
+  { alt: 'Yo en un museo, frente a una pintura enorme con marco dorado' },
   { alt: 'Mesa con gyozas, ramen, huevos de codorniz, kimchi y bubble tea' },
   { alt: 'Yo sentada en una banca de un jardín, en un matrimonio' },
   { alt: 'Mesa de café con torta red velvet, cheesecake, croissant y té' },
