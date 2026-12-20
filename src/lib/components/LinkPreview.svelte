@@ -11,11 +11,13 @@
    * @prop {string} href
    * @prop {string} image - ruta de la imagen de vista previa (ya con base)
    * @prop {string} [alt] - texto alternativo de la imagen
+   * @prop {number} [width] - ancho real de la imagen (px); con height da la proporción de la card, así no se recorta
+   * @prop {number} [height] - alto real de la imagen (px)
    */
-  let { href, image, alt = '', children } = $props();
+  let { href, image, alt = '', width = 1508, height = 855, children } = $props();
 </script>
 
-<span class="pv"><a class="pv-link" {href} target="_blank" rel="noopener noreferrer">{@render children()}<Icon icon={ArrowUpRight} size="sm" class="pv-icon" /></a><span class="pv-card" aria-hidden="true"><img class="pv-img" src={image} {alt} width="1508" height="855" loading="lazy" draggable="false" /></span></span>
+<span class="pv"><a class="pv-link" {href} target="_blank" rel="noopener noreferrer">{@render children()}<Icon icon={ArrowUpRight} size="sm" class="pv-icon" /></a><span class="pv-card" aria-hidden="true"><img class="pv-img" src={image} {alt} {width} {height} style="aspect-ratio:{width} / {height}" loading="lazy" draggable="false" /></span></span>
 
 <style>
   .pv {
@@ -87,8 +89,7 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1508 / 855;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   @media (prefers-reduced-motion: reduce) {

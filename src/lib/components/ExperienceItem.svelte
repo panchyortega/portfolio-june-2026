@@ -1,5 +1,6 @@
 <script>
   import { encajarStickers } from '$lib/encajarStickers.js';
+  import LinkPreview from './LinkPreview.svelte';
 
   /**
    * Experience Item — una experiencia laboral en dos columnas: stickers a la izquierda y texto a la derecha.
@@ -7,8 +8,10 @@
    * @prop {object} exp - { id, empresa, rol, fecha, desc }
    * @prop {import('svelte').Snippet} [decor] - stickers de la columna izquierda (en mobile van al costado del título)
    * @prop {number} [mobileH] - en mobile, alto (px) de la capa de stickers antes del título (0 = van al costado)
+   * @prop {{href:string, image:string, alt:string, width:number, height:number}} [web] - si viene, el nombre de la
+   *   empresa es un enlace con vista previa (mismo estilo de texto, con la flecha diagonal)
    */
-  let { exp, decor, mobileH = 0 } = $props();
+  let { exp, decor, mobileH = 0, web } = $props();
 </script>
 
 <article class="exp" id={exp.id}>
@@ -19,7 +22,9 @@
     <div class="exp-body">
       <header class="exp-header">
         <div>
-          <p class="exp-empresa type-h3">{exp.empresa}</p>
+          <p class="exp-empresa type-h3">
+            {#if web?.href}<LinkPreview href={web.href} image={web.image} alt={web.alt} width={web.width} height={web.height}>{exp.empresa}</LinkPreview>{:else}{exp.empresa}{/if}
+          </p>
           <p class="exp-rol type-body">{exp.rol}</p>
         </div>
         <span class="exp-fecha type-small">{exp.fecha}</span>

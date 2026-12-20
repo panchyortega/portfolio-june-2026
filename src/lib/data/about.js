@@ -41,6 +41,15 @@ export const experience = [
   }
 ];
 
+// Sitio de cada experiencia: el nombre de la empresa es un enlace con vista previa (LinkPreview), como "Racional" en el home.
+// Las capturas viven en static/images/sobre-mi/previews/ (la de Racional es la del home). w y h = tamaño real de la
+// imagen, para que la card tome su proporción y no la recorte. Sin href, el nombre queda como texto normal.
+export const EXP_WEB = {
+  racional: { href: 'https://racional.cl/', img: 'home/racional-preview.webp', w: 1508, h: 855 },
+  ulern: { href: 'https://www.ulern.app/', img: 'sobre-mi/previews/ulern.webp', w: 1508, h: 786 },
+  cortexia: { href: 'https://www.analitic.cl/cortexia', img: 'sobre-mi/previews/cortexia.webp', w: 1508, h: 832 }
+};
+
 export const education = [
   {
     titulo: 'Diseñadora titulada con mención en Diseño de Interacción',

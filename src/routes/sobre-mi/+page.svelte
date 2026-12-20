@@ -1,6 +1,6 @@
 <script>
   import { base } from '$app/paths';
-  import { aboutFor } from '$lib/data/about.js';
+  import { aboutFor, EXP_WEB } from '$lib/data/about.js';
   import { EXP_STICKERS, EDU_STICKERS, EDU_MOBILE_H, TOOL_ROT, PHOTO_STACK } from '$lib/data/aboutStickers.js';
   import { conDuracion } from '$lib/duracion.js';
   import { encajarStickers } from '$lib/encajarStickers.js';
@@ -24,6 +24,12 @@
 
   // Pila de fotos: posiciones de aboutStickers.js + pies de foto del idioma
   let pila = $derived(PHOTO_STACK.map((f, i) => ({ ...f, src: img(`fotos/${f.src}`), ...fotos[i] })));
+
+  // Enlace con vista previa del nombre de cada empresa (EXP_WEB en about.js)
+  const web = (exp) => {
+    const w = EXP_WEB[exp.id];
+    return w && { href: w.href, image: `${base}/images/${w.img}`, alt: $t('about.previewAlt').replace('{empresa}', exp.empresa), width: w.w, height: w.h };
+  };
 
   // "AI-first" no se corta en el guion
   const enfoque = (txt) => txt.split('AI-first');
@@ -70,7 +76,7 @@
     <h2 class="section-title type-h2">{$t('about.experiencia')}</h2>
     <div class="exp-list">
       {#each experience as exp}
-        <ExperienceItem exp={{ ...exp, fecha: fecha(exp.fecha) }}>
+        <ExperienceItem exp={{ ...exp, fecha: fecha(exp.fecha) }} web={web(exp)}>
           {#snippet decor()}
             {#each EXP_STICKERS[exp.id] ?? [] as st}{@render stk(st)}{/each}
           {/snippet}
