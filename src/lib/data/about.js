@@ -13,12 +13,7 @@ export const experience = [
     rol: 'Product Designer',
     fecha: '02/2026 — presente',
     tags: ['Fintech', 'Startup', 'Mobile', 'Inversiones', 'Figma', 'Agile'],
-    como: 'Equipo chico donde diseño, producto y tecnología compartimos la misma mesa. Sprints cortos, feedback constante y harta autonomía. Trabajamos híbrido, a buen ritmo, nos basamos mucho en los datos para decidir e iteramos rápido con IA.',
-    logro: 'Lideré el rediseño del programa de referidos, y en los primeros días desde su lanzamiento las cuentas que invierten por primera vez gracias a un referido se multiplicaron por 4. También diseño flujos de inversión, distribución de depósitos y onboarding, y contribuyo al design system de Figma.',
-    aprendi: {
-      lead: 'Que en una fintech la confianza del usuario es innegociable.',
-      rest: 'Cada decisión de diseño pesa a la vez en lo legal, lo emocional y el negocio. También aprendí que hacer algo "simple" es lo más difícil.'
-    }
+    desc: 'Trabajo en un equipo multidisciplinario con bastante autonomía, donde utilizamos datos, experimentación e IA para diseñar e iterar rápidamente. Lideré el rediseño del programa de referidos, cuadruplicando las cuentas que realizan su primera inversión gracias a un referido. Actualmente diseño experiencias financieras y contribuyo al sistema de diseño.'
   },
   {
     id: 'ulern',
@@ -26,12 +21,7 @@ export const experience = [
     rol: 'UX/UI Designer',
     fecha: '02/2025 — 02/2026',
     tags: ['Edtech', 'Startup', 'Mobile & Web', 'IA', 'Tailwind', 'PrimeVue'],
-    como: 'Era la diseñadora junior, con apoyo de una senior. Trabajaba ágil, con handoff directo a dev y mucha coordinación con perfiles técnicos y de datos. Eran tres productos en paralelo, cada uno con perfiles de usuario distintos.',
-    logro: 'Diseñé de punta a punta dos de los tres productos, incluyendo dashboards de datos complejos y flujos de aprendizaje adaptativo generados con IA. También desarrollé y mantuve el design system junto al equipo técnico.',
-    aprendi: {
-      lead: 'Mi primera pega profesional me enseñó a trabajar en equipo.',
-      rest: 'Aprendí a gestionar mi tiempo y mis proyectos, a trabajar con metodologías ágiles, a comunicarme con el equipo y a defender mis ideas. Y absorbí todo lo que pude de la senior.'
-    }
+    desc: 'Diseñé de principio a fin dos productos educativos, trabajando en dashboards de datos y experiencias de aprendizaje personalizado con IA. Fue mi primera experiencia profesional, donde aprendí a gestionar proyectos, colaborar con equipos técnicos y construir un sistema de diseño en conjunto.'
   },
   {
     id: 'freelance',
@@ -39,12 +29,7 @@ export const experience = [
     rol: 'Graphic & Web Designer',
     fecha: '2022 — 2024',
     tags: ['Web Design', 'Gráfica', 'Clientes directos'],
-    como: 'Empecé a freelancear mientras estudiaba porque quería enfrentarme a la práctica con clientes concretos, algo que el entorno controlado de la universidad no me daba. Trabajaba directo con ellos y me organizaba sola, a la par de mis estudios.',
-    logro: 'Diseñé landing pages, sitios web, portafolios y piezas gráficas para clientes de distintas industrias. Me hacía cargo de todo el proceso, desde el briefing y la propuesta hasta la ejecución y la entrega.',
-    aprendi: {
-      lead: 'A defender mis decisiones de diseño con argumentos reales.',
-      rest: 'Y a saber cuándo ceder ante el cliente y cuándo no.'
-    }
+    desc: 'Mientras estudiaba, trabajé directamente con clientes de distintas industrias diseñando sitios web, landing pages y piezas gráficas. Gestionaba cada proyecto de forma autónoma, desde la definición de las necesidades hasta la entrega final.'
   },
   {
     id: 'cortexia',
@@ -52,12 +37,7 @@ export const experience = [
     rol: 'UX/UI Design Intern',
     fecha: '12/2023 — 01/2024',
     tags: ['SaaS B2B', 'Web', 'Pasantía'],
-    como: 'Fue mi primera experiencia en un equipo de producto real. Dos meses cortos pero intensos, trabajando con gente de marketing y desarrolladores senior en un entorno B2B.',
-    logro: 'Propuse mejoras de navegación y experiencia en un producto digital web. Hice wireframes, prototipos y testing de usabilidad, di los primeros pasos del design system y aporté en uno de los dashboards.',
-    aprendi: {
-      lead: 'A perder el miedo a preguntar.',
-      rest: 'Consultaba constantemente a los equipos para comprender el producto. Además fue mi primer acercamiento a los design systems, y me interesaron tanto que desarrollé mi proyecto de título sobre ellos.'
-    }
+    desc: 'Fue mi primer acercamiento a un equipo de producto digital. Trabajé en mejoras de navegación, prototipado, pruebas de usabilidad y componentes para una plataforma B2B. Aquí nació mi interés por los sistemas de diseño, que posteriormente se convirtió en el tema de mi proyecto de título.'
   }
 ];
 

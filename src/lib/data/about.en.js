@@ -14,12 +14,7 @@ export const experience = [
     rol: 'Product Designer',
     fecha: '02/2026 — present',
     tags: ['Fintech', 'Startup', 'Mobile', 'Investing', 'Figma', 'Agile'],
-    como: 'A small team where design, product and engineering share the same table. Short sprints, constant feedback and a lot of autonomy. We work hybrid, at a good pace, rely heavily on data to make decisions and iterate quickly with AI.',
-    logro: 'I led the redesign of the referral program, and in the first days after launch, accounts making their first investment thanks to a referral grew 4x. I also design investment flows, deposit allocation and onboarding, and contribute to the Figma design system.',
-    aprendi: {
-      lead: 'That in a fintech, user trust is non-negotiable.',
-      rest: 'Every design decision carries legal, emotional and business weight at the same time. I also learned that making something "simple" is the hardest part.'
-    }
+    desc: 'I work on a multidisciplinary team with a lot of autonomy, where we use data, experimentation and AI to design and iterate quickly. I led the redesign of the referral program, quadrupling the accounts that make their first investment thanks to a referral. Today I design financial experiences and contribute to the design system.'
   },
   {
     id: 'ulern',
@@ -27,12 +22,7 @@ export const experience = [
     rol: 'UX/UI Designer',
     fecha: '02/2025 — 02/2026',
     tags: ['Edtech', 'Startup', 'Mobile & Web', 'AI', 'Tailwind', 'PrimeVue'],
-    como: 'I was the junior designer, with support from a senior. I worked in an agile way, with direct handoff to developers and lots of coordination with technical and data profiles. There were three products in parallel, each with different user profiles.',
-    logro: 'End-to-end design of two of the company’s three products, including complex data dashboards and adaptive learning flows generated with AI. Built and maintained the design system in sync with the tech stack.',
-    aprendi: {
-      lead: 'My first professional job taught me how to work in a team.',
-      rest: 'I learned to manage my time and my projects, to work with agile methodologies, to communicate with the team and to defend my ideas. And I absorbed everything I could from the senior designer.'
-    }
+    desc: 'I designed two educational products from start to finish, working on data dashboards and AI-personalized learning experiences. It was my first professional experience, where I learned to manage projects, work with technical teams and build a design system together.'
   },
   {
     id: 'freelance',
@@ -40,12 +30,7 @@ export const experience = [
     rol: 'Graphic & Web Designer',
     fecha: '2022 — 2024',
     tags: ['Web Design', 'Graphic design', 'Direct clients'],
-    como: 'I started freelancing while I was studying because I wanted to face professional practice with specific clients, something the controlled environment of university didn’t give me. I worked directly with them and organized myself, alongside my studies.',
-    logro: 'Designed landing pages, websites, portfolios and graphic pieces for clients across different industries. I handled the whole process, from briefing and proposal to execution and delivery.',
-    aprendi: {
-      lead: 'To defend my design decisions with real arguments.',
-      rest: 'And to know when to give in to the client and when not to.'
-    }
+    desc: 'While studying, I worked directly with clients from different industries, designing websites, landing pages and graphic pieces. I managed each project on my own, from defining the needs to the final delivery.'
   },
   {
     id: 'cortexia',
@@ -53,12 +38,7 @@ export const experience = [
     rol: 'UX/UI Design Intern',
     fecha: '12/2023 — 01/2024',
     tags: ['B2B SaaS', 'Web', 'Internship'],
-    como: 'My first experience in a real product team. Two short but intense months working with marketing people and senior developers in a B2B setting.',
-    logro: 'I proposed navigation and experience improvements for a digital web product. I made wireframes, prototypes and usability tests, took the first steps of the design system and contributed to one of the dashboards.',
-    aprendi: {
-      lead: 'To lose the fear of asking questions.',
-      rest: 'I constantly consulted the teams to understand the product. It was also my first encounter with design systems, and I became so interested that I developed my degree project on them.'
-    }
+    desc: 'It was my first contact with a digital product team. I worked on navigation improvements, prototyping, usability testing and components for a B2B platform. This is where my interest in design systems began, which later became the topic of my degree project.'
   }
 ];
 
