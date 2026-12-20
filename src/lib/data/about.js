@@ -83,16 +83,15 @@ export const skills = [
   { group: 'Metodologías', items: ['Agile / Scrum', 'Kanban', 'Design thinking'] }
 ];
 
-// Pies de las polaroids del encabezado, en el mismo orden que PHOTO_STACK (aboutStickers.js): de abajo hacia arriba
+// Textos alternativos de las polaroids del encabezado (sin pie visible), en el mismo orden que PHOTO_STACK (aboutStickers.js): de abajo hacia arriba
 export const fotos = [
-  { caption: 'Cazuela en el sur', alt: 'Cazuela en una paila de greda, con ensalada a la chilena y un jugo' },
-  { caption: 'Yo antes de apunarme en el desierto de Atacama', alt: 'Yo de pie en el desierto de Atacama, con cerros y un salar de fondo' },
-  { caption: 'Matcha maxxing', alt: 'Vista desde arriba de un matcha helado y un café helado en la calle' },
-  { caption: 'La playa de Antofa', alt: 'Olas rompiendo en las rocas de una playa de Antofagasta' },
-  { caption: 'Comida coreana en Viña', alt: 'Mesa con gyozas, ramen, huevos de codorniz, kimchi y bubble tea' },
-  { caption: 'En un matri, 2026', alt: 'Yo sentada en una banca de un jardín, en un matrimonio' },
-  { caption: 'Un cafeciiiito', alt: 'Mesa de café con torta red velvet, cheesecake, croissant y té' },
-  { caption: 'That’s me', alt: 'Yo apoyada en una pared con sombras de hojas' }
+  { alt: 'Yo de pie en el desierto de Atacama, con cerros y un salar de fondo' },
+  { alt: 'Vista desde arriba de un matcha helado y un café helado en la calle' },
+  { alt: 'Olas rompiendo en las rocas de una playa de Antofagasta' },
+  { alt: 'Mesa con gyozas, ramen, huevos de codorniz, kimchi y bubble tea' },
+  { alt: 'Yo sentada en una banca de un jardín, en un matrimonio' },
+  { alt: 'Mesa de café con torta red velvet, cheesecake, croissant y té' },
+  { alt: 'Yo apoyada en una pared con sombras de hojas' }
 ];
 
 // ── Idiomas ── la versión en inglés vive en about.en.js

@@ -75,14 +75,13 @@ export const skills = [
   { group: 'Methodologies', items: ['Agile / Scrum', 'Kanban', 'Design thinking'] }
 ];
 
-// Captions of the header polaroids, in the same order as PHOTO_STACK (aboutStickers.js): bottom to top
+// Alt texts of the header polaroids (no visible caption), in the same order as PHOTO_STACK (aboutStickers.js): bottom to top
 export const fotos = [
-  { caption: 'Cazuela down south', alt: 'Cazuela in a clay bowl, with a Chilean tomato salad and a juice' },
-  { caption: 'Me before getting altitude sickness in the Atacama Desert', alt: 'Me standing in the Atacama Desert, with hills and a salt flat behind' },
-  { caption: 'Matcha maxxing', alt: 'Top view of an iced matcha and an iced coffee on the street' },
-  { caption: 'The beach in Antofa', alt: 'Waves breaking on the rocks of a beach in Antofagasta' },
-  { caption: 'Korean food in Viña', alt: 'Table with dumplings, ramen, quail eggs, kimchi and bubble tea' },
-  { caption: 'At a wedding, 2026', alt: 'Me sitting on a garden bench at a wedding' },
-  { caption: 'Coffeeee time', alt: 'Café table with red velvet cake, cheesecake, a croissant and tea' },
-  { caption: 'That’s me', alt: 'Me leaning on a wall with leaf shadows' }
+  { alt: 'Me standing in the Atacama Desert, with hills and a salt flat behind' },
+  { alt: 'Top view of an iced matcha and an iced coffee on the street' },
+  { alt: 'Waves breaking on the rocks of a beach in Antofagasta' },
+  { alt: 'Table with dumplings, ramen, quail eggs, kimchi and bubble tea' },
+  { alt: 'Me sitting on a garden bench at a wedding' },
+  { alt: 'Café table with red velvet cake, cheesecake, a croissant and tea' },
+  { alt: 'Me leaning on a wall with leaf shadows' }
 ];

@@ -48,14 +48,13 @@ export const TOOL_ROT = { claude: -5, figma: 4, useberry: -3, mobbin: 6, github:
 // Pila de polaroids del encabezado (static/images/sobre-mi/fotos/). Van de abajo hacia arriba: la última es la
 // primera que se ve. Todas centradas en el mismo punto, con un desfase (dx, dy) y un giro chico.
 // w = ancho (px, en una pila de 432 px de ancho) · ar = proporción de la foto · pos = encuadre (object-position)
-// Los pies de foto están en about.js / about.en.js (fotos), en el mismo orden.
+// Sin pie de foto (Panchy, dic 2026): los textos alternativos están en about.js / about.en.js (fotos), en el mismo orden.
 export const PHOTO_STACK = [
-  { src: 'cazuela.jpg', dx: -8, dy: -6, w: 231, r: -5, ar: '4/5', pos: '50% 60%' },
-  { src: 'atacama.jpg', dx: -2, dy: 8, w: 283, r: 4, ar: '4/3', pos: '36% 50%' },
-  { src: 'matcha.jpg', dx: 8, dy: -4, w: 231, r: 5, ar: '4/5', pos: '50% 72%' },
-  { src: 'playa-antofa.jpg', dx: -4, dy: -2, w: 283, r: -3, ar: '4/3', pos: '50% 50%' },
-  { src: 'comida-coreana.jpg', dx: 6, dy: 6, w: 231, r: 6, ar: '4/5', pos: '50% 50%' },
-  { src: 'matri.jpg', dx: 2, dy: -2, w: 231, r: -4, ar: '4/5', pos: '50% 42%' },
-  { src: 'cafecito.jpg', dx: -6, dy: 4, w: 231, r: -7, ar: '4/5', pos: '50% 55%' },
-  { src: 'yo.jpg', dx: 0, dy: 0, w: 216, r: -3, ar: '720/1126', pos: '50% 50%' }
+  { src: 'atacama.jpg', dx: -2, dy: 8, w: 302, r: 4, ar: '4/3', pos: '36% 50%' },
+  { src: 'matcha.jpg', dx: 8, dy: -4, w: 250, r: 5, ar: '4/5', pos: '50% 72%' },
+  { src: 'playa-antofa.jpg', dx: -4, dy: -2, w: 302, r: -3, ar: '4/3', pos: '50% 50%' },
+  { src: 'comida-coreana.jpg', dx: 6, dy: 6, w: 250, r: 6, ar: '4/5', pos: '50% 50%' },
+  { src: 'matri.jpg', dx: 2, dy: -2, w: 250, r: -4, ar: '4/5', pos: '50% 42%' },
+  { src: 'cafecito.jpg', dx: -6, dy: 4, w: 250, r: -7, ar: '4/5', pos: '50% 55%' },
+  { src: 'yo.jpg', dx: 0, dy: 0, w: 232, r: -3, ar: '720/1126', pos: '50% 50%' }
 ];

@@ -6,7 +6,7 @@
    * Todas centradas en el mismo punto, cada una un poco chueca. Al tocar cualquier parte de la pila, la de
    * adelante sale hacia la derecha girando un poco, pasa al fondo cuando ya no tapa a ninguna y recién ahí vuelve.
    * No se arrastran (decisión de Panchy, dic 2026). Con teclado: Tab a la pila y Enter o Espacio.
-   * @prop {Array<{src:string, caption:string, alt:string, dx:number, dy:number, w:number, r:number, ar:string, pos:string}>} fotos
+   * @prop {Array<{src:string, caption?:string, alt:string, dx:number, dy:number, w:number, r:number, ar:string, pos:string}>} fotos
    *   de abajo hacia arriba (la última es la que se ve primero)
    * @prop {string} label - texto accesible de la pila
    */
@@ -99,7 +99,7 @@
         style:z-index={orden[i] + 1}
       >
         <img src={f.src} alt={f.alt} draggable="false" />
-        <figcaption>{f.caption}</figcaption>
+        {#if f.caption}<figcaption>{f.caption}</figcaption>{/if}
       </figure>
     {/each}
   </div>
@@ -128,6 +128,7 @@
     background: #fdfdfb;
     padding: 9px 9px 0;
     border-radius: 2px;
+    padding-bottom: 32px; /* borde de abajo más ancho, como una polaroid (sin pie de foto) */
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 6px 16px rgba(0, 0, 0, 0.08);
     user-select: none;
     -webkit-user-select: none;
@@ -155,6 +156,6 @@
     .stack { height: 440px; }
   }
   @media (max-width: 600px) {
-    .stack { height: 400px; }
+    .stack { height: 370px; }
   }
 </style>
