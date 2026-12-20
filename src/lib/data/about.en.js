@@ -77,9 +77,9 @@ export const skills = [
 
 // Alt texts of the header polaroids (no visible caption), in the same order as PHOTO_STACK (aboutStickers.js): bottom to top
 export const fotos = [
-  { alt: 'Me standing in the Atacama Desert, with hills and a salt flat behind' },
-  { alt: 'Top view of an iced matcha and an iced coffee on the street' },
   { alt: 'Waves breaking on the rocks of a beach in Antofagasta' },
+  { alt: 'Top view of an iced matcha and an iced coffee on the street' },
+  { alt: 'Me standing in the Atacama Desert, with hills and a salt flat behind' },
   { alt: 'Table with dumplings, ramen, quail eggs, kimchi and bubble tea' },
   { alt: 'Me sitting on a garden bench at a wedding' },
   { alt: 'Café table with red velvet cake, cheesecake, a croissant and tea' },
