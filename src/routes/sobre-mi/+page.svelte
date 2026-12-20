@@ -12,6 +12,8 @@
 
   let { intro, experience, education, tools, skills } = $derived(aboutFor($lang));
   const img = (src) => `${base}/images/sobre-mi/${src}`;
+  // Ajuste mobile de cada sticker (ver `m` en aboutStickers.js), como variables CSS
+  const mob = (st) => (st.m ? `--mx:${st.m.x}px;--my:${st.m.y}px;--ms:${st.m.s};--mr:${st.m.r}deg` : '');
   const tint = (st) => (st.holo ? '#ece6ff' : '#ffffff');
 
   // Cada .slot tiene su propio contexto de apilado (por la escala), así que el z-index que el motor
@@ -30,7 +32,7 @@
 
 <!-- Un sticker suelto: en web va en su posición (x, y, escala); en mobile, en fila -->
 {#snippet stk(st)}
-  <div class="slot" style="left:{st.x}px;top:{st.y}px;--s:{st.s};--w:{st.w}px" onpointerdowncapture={alFrente}>
+  <div class="slot" style="left:{st.x}px;top:{st.y}px;--s:{st.s};--w:{st.w}px;{mob(st)}" onpointerdowncapture={alFrente}>
     <Sticker material="chrome" tint={tint(st)} rotate={st.r}>
       <img src={img(st.src)} alt="" draggable="false" />
     </Sticker>
@@ -72,7 +74,7 @@
       <div class="edu-st">
         <div
           class="slot"
-          style="left:{EDU_STICKERS.polaroid.x}px;top:{EDU_STICKERS.polaroid.y}px;--s:{EDU_STICKERS.polaroid.s};--w:{EDU_STICKERS.polaroid.w}px"
+          style="left:{EDU_STICKERS.polaroid.x}px;top:{EDU_STICKERS.polaroid.y}px;--s:{EDU_STICKERS.polaroid.s};--w:{EDU_STICKERS.polaroid.w}px;{mob(EDU_STICKERS.polaroid)}"
           onpointerdowncapture={alFrente}
         >
           <Sticker peel={false} tint="rgba(255,255,255,.6)" rotate={EDU_STICKERS.polaroid.r}>
@@ -225,6 +227,8 @@
 
   /* En angosto los stickers pasan a una fila sobre el título */
   @media (max-width: 600px) {
+    /* en pantallas muy angostas un sticker desplazado no debe ensanchar la página */
+    .about { overflow-x: clip; }
     .edu-grid { grid-template-columns: 1fr; gap: var(--spacing-gap-xs); }
     .edu-st {
       order: -1;
@@ -233,9 +237,16 @@
       align-items: flex-end;
       margin-left: calc(-1 * var(--spacing-inset-2xs));
     }
-    .slot { position: relative; left: auto !important; top: auto !important; scale: 1; }
+    .slot {
+      position: relative;
+      left: auto !important;
+      top: auto !important;
+      translate: var(--mx, 0px) var(--my, 0px);
+      scale: var(--ms, 1);
+    }
+    .slot :global(.sticker) { --sticker-rot: var(--mr, 0deg) !important; }
     .slot:not(:first-child) { margin-left: -6px; }
-    .slot :global(img) { width: calc(var(--w) * 0.5); }
+    .slot :global(img) { width: calc(var(--w) * 0.75); }
     .edu-st .pola { width: 120px; }
     .edu-st .pola :global(img) { width: 100%; }
     .edu-st .slot:last-child :global(img) { width: 64px; }
