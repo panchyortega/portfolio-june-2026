@@ -9,7 +9,7 @@
    * @prop {'estrella' | 'destello'} [variant] - stickers de la casa (si no se pasa contenido propio)
    * @prop {number} [size] - lado en px de los stickers de la casa
    * @prop {number} [rotate] - giro base en grados (si no se pasa, usa la CSS var --sticker-rot del contenedor)
-   * @prop {'foil' | 'metal'} [material] - foil = vinilo brillante; metal = metálico/cromado
+   * @prop {'foil' | 'chrome' | 'metal'} [material] - foil = vinilo brillante; chrome = sticker impreso de Sobre mí; metal = metálico/cromado
    * @prop {string} [tint] - color del reflejo central del brillo
    * @prop {string} [label] - texto alternativo (si no, es decorativo)
    * @prop {boolean} [peel] - false = se levanta y arrastra sin despegarse (ej. la foto del hero)

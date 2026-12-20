@@ -74,6 +74,20 @@ export const education = [
   }
 ];
 
+// Herramientas del día a día (sus stickers viven en aboutStickers.js)
+export const tools = [
+  { id: 'claude', name: 'Claude', desc: 'IA para prototipar' },
+  { id: 'figma', name: 'Figma', desc: 'Diseño de interfaces' },
+  { id: 'useberry', name: 'Useberry', desc: 'Tests de usabilidad' },
+  { id: 'mobbin', name: 'Mobbin', desc: 'Referencias de UI' },
+  { id: 'github', name: 'GitHub', desc: 'Código y versiones' },
+  { id: 'slack', name: 'Slack', desc: 'Comunicación' },
+  { id: 'jira', name: 'Jira', desc: 'Tareas y sprints' },
+  { id: 'granola', name: 'Granola', desc: 'Notas de reuniones' },
+  { id: 'notion', name: 'Notion', desc: 'Documentación' },
+  { id: 'bigquery', name: 'BigQuery', desc: 'Datos de producto' },
+];
+
 export const skills = [
   { group: 'UX / Producto', items: ['User flows', 'Wireframing', 'Prototipado', 'Usability testing', 'Handoff'] },
   { group: 'UI / Visual', items: ['Interface design', 'Design systems', 'Tokens', 'Componentes'] },
@@ -85,5 +99,5 @@ export const skills = [
 import * as en from './about.en.js';
 
 export function aboutFor(lang = 'es') {
-  return lang === 'en' ? en : { intro, experience, education, skills };
+  return lang === 'en' ? en : { intro, experience, education, tools, skills };
 }

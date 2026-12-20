@@ -75,6 +75,20 @@ export const education = [
   }
 ];
 
+// Herramientas del día a día (sus stickers viven en aboutStickers.js)
+export const tools = [
+  { id: 'claude', name: 'Claude', desc: 'AI for prototyping' },
+  { id: 'figma', name: 'Figma', desc: 'Interface design' },
+  { id: 'useberry', name: 'Useberry', desc: 'Usability tests' },
+  { id: 'mobbin', name: 'Mobbin', desc: 'UI references' },
+  { id: 'github', name: 'GitHub', desc: 'Code and versions' },
+  { id: 'slack', name: 'Slack', desc: 'Communication' },
+  { id: 'jira', name: 'Jira', desc: 'Tasks and sprints' },
+  { id: 'granola', name: 'Granola', desc: 'Meeting notes' },
+  { id: 'notion', name: 'Notion', desc: 'Documentation' },
+  { id: 'bigquery', name: 'BigQuery', desc: 'Product data' },
+];
+
 export const skills = [
   { group: 'UX / Product', items: ['User flows', 'Wireframing', 'Prototyping', 'Usability testing', 'Handoff'] },
   { group: 'UI / Visual', items: ['Interface design', 'Design systems', 'Tokens', 'Components'] },

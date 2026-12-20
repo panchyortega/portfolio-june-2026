@@ -39,7 +39,9 @@ export const CONFIG = {
  * bands = bandas a lo largo del ángulo fijo, [desplazamiento en % respecto del cursor, color].
  * 'tint' se reemplaza por el color de reflejo del sticker (prop tint).
  * - foil: vinilo brillante (estrella, destello, pastilla de IA). Bandas blancas suaves.
- * - metal: stickers metálicos/cromados (Sobre mí). Bandas claras y oscuras con más contraste,
+ * - chrome: stickers impresos de Sobre mí. Bandas suaves y un reflejo tenue, para que se note
+ *   el material sin lavar los colores del sticker.
+ * - metal: stickers metálicos/cromados. Bandas claras y oscuras con más contraste,
  *   mezcladas en modo overlay para que tomen el color del metal que hay debajo.
  */
 export const MATERIALS = {
@@ -60,6 +62,16 @@ export const MATERIALS = {
       [-6, 'rgba(255,255,255,.95)'], [0, 'tint'], [6, 'rgba(255,255,255,.95)'],
       [16, 'rgba(0,0,0,0)'], [30, 'rgba(0,0,0,.5)'], [46, 'rgba(0,0,0,0)'],
       [58, 'rgba(255,255,255,.5)'], [70, 'rgba(255,255,255,0)']
+    ]
+  },
+  chrome: {
+    blend: 'normal',
+    glow: 0.22,
+    bands: [
+      [-50, 'rgba(0,0,0,0)'], [-34, 'rgba(20,20,40,.22)'], [-18, 'rgba(255,255,255,0)'],
+      [-7, 'rgba(255,255,255,.7)'], [0, 'tint'], [7, 'rgba(255,255,255,.7)'],
+      [18, 'rgba(255,255,255,0)'], [32, 'rgba(20,20,40,.26)'], [48, 'rgba(0,0,0,0)'],
+      [60, 'rgba(255,255,255,.4)'], [72, 'rgba(255,255,255,0)']
     ]
   }
 };
