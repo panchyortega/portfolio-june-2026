@@ -13,6 +13,14 @@
   let { intro, experience, education, tools, skills } = $derived(aboutFor($lang));
   const img = (src) => `${base}/images/sobre-mi/${src}`;
   const tint = (st) => (st.holo ? '#ece6ff' : '#ffffff');
+
+  // Cada .slot tiene su propio contexto de apilado (por la escala), así que el z-index que el motor
+  // le pone al sticker no alcanza para pasar sobre sus vecinos: se lo subimos también al .slot.
+  // Mismo contador y tope que el motor (bajo la nav, que es z 50).
+  function alFrente(e) {
+    window.__stickerZ = Math.min((window.__stickerZ ?? 10) + 1, 45);
+    e.currentTarget.style.zIndex = window.__stickerZ;
+  }
 </script>
 
 <svelte:head>
@@ -22,7 +30,7 @@
 
 <!-- Un sticker suelto: en web va en su posición (x, y, escala); en mobile, en fila -->
 {#snippet stk(st)}
-  <div class="slot" style="left:{st.x}px;top:{st.y}px;--s:{st.s};--w:{st.w}px">
+  <div class="slot" style="left:{st.x}px;top:{st.y}px;--s:{st.s};--w:{st.w}px" onpointerdowncapture={alFrente}>
     <Sticker material="chrome" tint={tint(st)} rotate={st.r}>
       <img src={img(st.src)} alt="" draggable="false" />
     </Sticker>
@@ -59,6 +67,7 @@
       <div
         class="slot"
         style="left:{EDU_STICKERS.polaroid.x}px;top:{EDU_STICKERS.polaroid.y}px;--s:{EDU_STICKERS.polaroid.s};--w:{EDU_STICKERS.polaroid.w}px"
+        onpointerdowncapture={alFrente}
       >
         <Sticker peel={false} tint="rgba(255,255,255,.6)" rotate={EDU_STICKERS.polaroid.r}>
           <div class="pola">
