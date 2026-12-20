@@ -26,7 +26,7 @@ export const experience = [
   },
   {
     id: 'freelance',
-    empresa: 'Freelance',
+    empresa: 'Part-time freelance',
     rol: 'Graphic & Web Designer',
     fecha: '2022 — 2024',
     tags: ['Web Design', 'Graphic design', 'Direct clients'],
