@@ -494,10 +494,10 @@ function photoCanvas(img) {
    Cada sticker holográfico trae una máscara (stickers/x.holo.png) que marca dónde va el arcoíris. El color no viene
    pintado en la imagen: se calcula aquí, igual para todos, con la paleta del portafolio, y cambia con el ángulo
    de la superficie y de la luz. Los ajustes viven en LAB (se mueven desde el Laboratorio del panel). */
-const LAB_DEFAULT = {
-  holo: 1, rainbow: 0.12, metalLight: '#F6F7FB', metalDark: '#9BA1AD', tint: '#FFFFFF', bands: 1.4,
-  freq: 0.35, angle: 3, glint: 1.2, holoGlow: 0.55, holoRough: 0.2,
-  vinylRough: 0.6, vinylGlow: 0.25, reflect: 0.3, light: 1.5, lightDir: 35, lightElev: 40, lightColor: '#FFFFFF', rimLight: 0.9, ambient: 0.3, exposure: 1
+const LAB_DEFAULT = {   /* ajustes que eligió Panchy en el Laboratorio (dic 2026) */
+  holo: 0.68, rainbow: 0.42, metalLight: '#F6F7FB', metalDark: '#9BA1AD', tint: '#FFFFFF', bands: 4,
+  freq: 0.4, angle: 2.4, glint: 1.65, holoGlow: 0.87, holoRough: 0.56,
+  vinylRough: 0.41, vinylGlow: 0.43, reflect: 0.09, light: 0.35, lightDir: 4, lightElev: 25, lightColor: '#FFFFFF', rimLight: 1.4, ambient: 0.33, exposure: 0.83
 };
 const LAB = { ...LAB_DEFAULT };
 const HOLO_PAL = ['#F9C6E6', '#D6CBFF', '#BFE3FB', '#C9F5D9', '#FFF1B8'].map((c) => new THREE.Color(c));
