@@ -20,6 +20,8 @@
   <div class="footer-bottom type-caption">
     © {year} {$t('site.fullName')} — {$t('footer.hecho')}
     <a class="footer-ds" href="{base}/sistema" title={$t('footer.sistema')}>DS</a>
+    <!-- crédito que pide la licencia CC-BY del modelo 3D de la botella del hero -->
+    <a class="footer-credit" href="https://sketchfab.com/3d-models/32oz-water-flask-8a5c0fd0d4bc45128f3ee5c65a32e54f" target="_blank" rel="noopener noreferrer">{$t('footer.termo')}</a>
   </div>
 </footer>
 
@@ -31,6 +33,13 @@
     text-decoration: none;
   }
   .footer-ds:hover { color: var(--text-secondary); }
+  .footer-credit {
+    display: block;
+    margin-top: var(--spacing-stack-2xs);
+    color: var(--text-disabled);
+    text-decoration: none;
+  }
+  .footer-credit:hover { color: var(--text-secondary); }
 
   footer {
     border-top: var(--border-width-sm) solid var(--border-neutral-primary);

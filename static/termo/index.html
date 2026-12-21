@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termo con stickers</title>
+<meta name="claude:search" content="Termo 3D que flota inclinado y gira sobre su propio eje, y se puede personalizar. Eliges el color y el acabado, pegas stickers (estrellas, corazones, texto o tus propias imágenes), los arrastras sobre la superficie curva, les cambias el tamaño y el giro. Parecido a un configurador de producto o a un tumbler tipo Stanley.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: panel claro a la derecha, escenario con degradado suave a la izquierda; el termo manda, la UI se queda quieta. */
+:root{
+  --bg:#F3F4F7; --panel:#FFFFFF; --ink:#1D1F27; --muted:#626879; --line:#E1E4EC;
+  --accent:#4C3FD1; --accent-ink:#FFFFFF; --chip:#F0F2F7;
+  --stage1:#F8F8FC; --stage2:#D9DEEA;
+  --font-d:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;
+  --font-b:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14161C; --panel:#1C1F27; --ink:#EEF0F6; --muted:#9AA1B2; --line:#2B3040;
+    --accent:#A094FF; --accent-ink:#14161C; --chip:#262A35;
+    --stage1:#2C3140; --stage2:#14161C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14161C; --panel:#1C1F27; --ink:#EEF0F6; --muted:#9AA1B2; --line:#2B3040;
+  --accent:#A094FF; --accent-ink:#14161C; --chip:#262A35;
+  --stage1:#2C3140; --stage2:#14161C; color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--font-d);margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* modo hero (?hero): solo la botella, sobre el fondo de la página que la contiene */
+html.hero{color-scheme:normal!important}
+html.hero,html.hero body{background:transparent}
+html.hero #app{grid-template-columns:1fr}
+html.hero #panel,html.hero .tools,html.hero .hint,html.hero #status{display:none!important}
+html.hero #stage{background:transparent}
+html.hero #gl{touch-action:pan-y;opacity:0;transition:opacity .9s ease}
+html.hero #gl.ready{opacity:1}
+</style>
+<style>
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+#stage{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,var(--stage1),var(--stage2) 78%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#status{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);pointer-events:none}
+.tools{position:absolute;top:14px;left:14px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:500;font-size:13.5px}
+.pill:hover{border-color:var(--accent)}
+.pill[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hint{position:absolute;left:16px;right:16px;bottom:12px;font-size:12.5px;color:var(--muted);pointer-events:none}
+</style>
+<style>
+#panel{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:20px 18px 28px;display:flex;flex-direction:column;gap:22px}
+#panel h1{font-size:23px;line-height:1.1}
+#panel h2{font-size:15px;margin-bottom:10px}
+.sub{color:var(--muted);margin:4px 0 0;font-size:13.5px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:12.5px;color:var(--muted);margin:12px 0 6px}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent)}
+.seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.18);font-weight:700}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.thumbs button{aspect-ratio:1;border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:6px;cursor:pointer}
+.thumbs button:hover{border-color:var(--accent)}
+.thumbs img{width:100%;height:100%;object-fit:contain;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:500;font-size:13.5px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.danger{color:#C9304B}
+.txt{display:flex;gap:8px;margin-top:10px}
+.txt input[type=text]{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit}
+.chips{display:flex;gap:6px;margin-top:8px}
+.chips .sw{width:24px;height:24px}
+.field{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:10px;margin:8px 0}
+.field span{font-size:13px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+#labFields .field{grid-template-columns:150px 1fr}
+#lab summary{cursor:pointer;list-style-position:inside}
+#editor.off .on-state{display:none}
+#editor:not(.off) .off-state{display:none}
+.hide{display:none!important}
+#shot{position:fixed;inset:0;background:rgba(10,12,18,.72);display:grid;place-items:center;padding:20px;z-index:10}
+#shot .card{background:var(--panel);border-radius:16px;padding:16px;max-width:min(560px,100%);display:flex;flex-direction:column;gap:12px}
+#shot img{width:100%;border-radius:10px;display:block}
+#modelMsg a{color:var(--accent)}
+button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#grip{display:none}
+@media (max-width:760px){
+  #app{grid-template-columns:1fr;grid-template-rows:100%}
+  .hint{bottom:calc(var(--peek) + 10px)}
+  :root{--peek:76px}
+  #panel{position:fixed;left:0;right:0;bottom:0;height:min(78vh,640px);z-index:5;border:1px solid var(--line);border-bottom:0;
+    border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.28);padding-top:0;overscroll-behavior:contain;
+    transform:translateY(calc(100% - var(--peek)));transition:transform .38s cubic-bezier(.32,.72,0,1);overflow-y:hidden}
+  #panel.open{transform:translateY(0);overflow-y:auto}
+  #panel.dragging{transition:none}
+  #grip{display:flex;flex-direction:column;align-items:center;gap:6px;position:sticky;top:0;z-index:1;margin:0 -18px;padding:10px 18px 12px;
+    background:var(--panel);border:0;width:calc(100% + 36px);cursor:grab;touch-action:none;text-align:left}
+  #grip::before{content:"";width:40px;height:5px;border-radius:99px;background:var(--line)}
+  #grip span{align-self:stretch;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--font-d);font-weight:700;font-size:18px}
+  #grip small{font-family:var(--font-b);font-weight:500;font-size:13px;color:var(--muted)}
+  #panelHead{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="gl" aria-label="Termo en 3D. Arrastra a los lados para girarlo; si la inclinas, vuelve sola."></canvas>
+    <div id="status">Cargando el termo…</div>
+    <div class="tools">
+      <button class="pill" id="spin" aria-pressed="true">Flotando</button>
+      <button class="pill" id="photo">Sacar foto</button>
+    </div>
+    <div class="hint">Arrastra a los lados para girarlo; si la inclinas, vuelve sola. Al tocar un sticker, el termo se queda quieto para que lo puedas mover.</div>
+  </main>
+  <aside id="panel" aria-label="Opciones del termo">
+    <button id="grip" type="button" aria-expanded="false" aria-controls="panel"><span>Tu termo <small id="gripTxt">Desliza hacia arriba</small></span></button>
+    <div id="panelHead">
+      <h1>Tu termo</h1>
+      <p class="sub">Elige cómo es y pega stickers encima.</p>
+    </div>
+
+    <section>
+      <h2>Modelo</h2>
+      <div class="seg" id="modelSeg" role="group" aria-label="Modelo"></div>
+      <p class="sub" id="modelMsg" style="margin-top:8px"></p>
+    </section>
+
+    <section>
+      <h2>Termo</h2>
+      <div class="lbl">Color</div>
+      <div class="row" id="bodyColors"></div>
+      <div class="lbl">Acabado</div>
+      <div class="seg" id="finish" role="group" aria-label="Acabado"></div>
+      <div id="lidRow">
+        <div class="lbl">Tapa</div>
+        <div class="seg" id="lidSeg" role="group" aria-label="Tipo de tapa"></div>
+      </div>
+      <div class="lbl">Color de tapa y asa</div>
+      <div class="row" id="lidColors"></div>
+      <div class="lbl">Base</div>
+      <div class="seg" id="baseSeg" role="group" aria-label="Base"></div>
+    </section>
+
+    <section>
+      <h2>Llavero</h2>
+      <div class="seg" id="charmSeg" role="group" aria-label="Llavero"></div>
+      <div id="charmColorRow">
+        <div class="lbl">Color de la ranita</div>
+        <div class="row" id="charmColors"></div>
+      </div>
+      <p class="sub" id="charmMsg" style="margin-top:8px"></p>
+    </section>
+
+    <section>
+      <details id="lab">
+        <summary><h2 style="display:inline">Laboratorio</h2> <span class="sub">material de los stickers y luz</span></summary>
+        <div id="labFields" style="margin-top:10px"></div>
+        <div class="row" style="gap:8px;margin-top:10px">
+          <button class="btn" id="labCopy">Copiar ajustes</button>
+          <button class="btn" id="labReset">Restablecer</button>
+        </div>
+        <p class="sub" id="labMsg"></p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Stickers</h2>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="lbl" style="margin-top:14px">De mi portafolio</div>
+      <div class="thumbs" id="thumbsPf"></div>
+      <div class="txt">
+        <input type="text" id="txtIn" maxlength="18" placeholder="Escribe algo" aria-label="Texto del sticker" value="djjdj">
+        <button class="btn" id="txtAdd">Agregar texto</button>
+      </div>
+      <div class="chips" id="txtColors" aria-label="Color del sticker de texto"></div>
+      <div class="row" style="margin-top:12px">
+        <label class="btn"><input type="file" id="file" accept="image/*" hidden>Subir tu imagen</label>
+        <button class="btn danger" id="clear">Quitar todos</button>
+      </div>
+      <button class="btn" id="copyDesign" style="margin-top:10px;width:100%">Copiar diseño</button>
+      <p class="sub" id="copyMsg"></p>
+    </section>
+
+    <section id="editor" class="off">
+      <h2>Sticker seleccionado</h2>
+      <p class="sub off-state">Toca un sticker en el termo para cambiarle el tamaño, girarlo o borrarlo. Arrástralo para moverlo.</p>
+      <div class="on-state">
+        <div class="field"><span>Tamaño</span><input type="range" id="size" min="1" max="5.2" step="0.05" aria-label="Tamaño"></div>
+        <div class="field"><span>Giro</span><input type="range" id="rot" min="-180" max="180" step="1" aria-label="Giro"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="dup">Duplicar</button>
+          <button class="btn danger" id="del">Eliminar</button>
+        </div>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<div id="designBox" class="hide" role="dialog" aria-modal="true" aria-label="Diseño copiado" style="position:fixed;inset:0;background:rgba(10,12,18,.72);display:grid;place-items:center;padding:20px;z-index:10">
+  <div class="card" style="background:var(--panel);border-radius:16px;padding:16px;width:min(560px,100%);display:flex;flex-direction:column;gap:10px">
+    <div class="sub">Si no se copió solo, mantén apretado el texto, selecciónalo todo y cópialo.</div>
+    <textarea id="designTxt" readonly style="width:100%;height:220px;box-sizing:border-box;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px;font:12px/1.4 ui-monospace,monospace"></textarea>
+    <button class="btn primary" id="designClose">Cerrar</button>
+  </div>
+</div>
+<div id="shot" class="hide" role="dialog" aria-modal="true" aria-label="Foto del termo">
+  <div class="card">
+    <img id="shotImg" alt="Foto del termo con tus stickers">
+    <div class="sub">Mantén apretada la imagen (o clic derecho) para guardarla.</div>
+    <button class="btn primary" id="shotClose">Cerrar</button>
+  </div>
+</div>
+
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const $ = (id) => document.getElementById(id);
+const HERO = new URLSearchParams(location.search).has('hero');
+if (HERO) document.documentElement.classList.add('hero');
+const stage = $('stage'), canvas = $('gl');
+const reduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- escena ---------- */
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 120);
+const aspect0 = Math.max(0.45, stage.clientWidth / Math.max(1, stage.clientHeight));
+const dist0 = Math.max(27, 9.5 / (0.536 * aspect0)) * (HERO ? 0.84 : 1);   /* en el hero, un poco más cerca */
+camera.position.set(0, 1.2, dist0);
+
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 0, 0);
+controls.enablePan = false;
+controls.enableRotate = false;   /* arrastrar gira la botella misma, para que la ranita reaccione */
+controls.enableDamping = true;
+controls.minDistance = 12;
+controls.maxDistance = 48;
+controls.update();
+
+const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(7, 12, 10);
+const rim = new THREE.DirectionalLight(0xbfd0ff, 0.9); rim.position.set(-9, 4, -8);
+scene.add(key, rim, new THREE.HemisphereLight(0xffffff, 0x8890a8, 0.3));
+
+/* polvo flotando en el fondo, da sensación de espacio */
+const dustN = 110, dustPos = new Float32Array(dustN * 3);
+for (let i = 0; i < dustN; i++) {
+  const r = 11 + Math.random() * 16, a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+  dustPos.set([r * Math.sin(b) * Math.cos(a), r * Math.cos(b) * 0.8, r * Math.sin(b) * Math.sin(a) - 4], i * 3);
+}
+const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+const dustMat = new THREE.PointsMaterial({ size: 0.11, transparent: true, opacity: 0.5, depthWrite: false });
+const dust = new THREE.Points(dustGeo, dustMat); scene.add(dust);
+dust.visible = !HERO;
+const dustTone = () => {
+  const t = document.documentElement.dataset.theme;
+  const dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme:dark)').matches;
+  dustMat.color.set(dark ? 0xffffff : 0x59607a);
+};
+dustTone(); window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', dustTone);
+
+/* ---------- el termo: cuerpo recto y alto + tres tipos de tapa ---------- */
+const V = (a) => a.map(([x, y]) => new THREE.Vector2(x, y));
+const lathe = (pts, mat) => new THREE.Mesh(new THREE.LatheGeometry(V(pts), 120), mat);
+
+const bodyMat = new THREE.MeshPhysicalMaterial({ color: '#F3F1EC' });
+const lidMat = new THREE.MeshStandardMaterial({ color: '#F2A3C2', roughness: 0.78, metalness: 0 });
+const steelMat = new THREE.MeshStandardMaterial({ color: '#CDD0D6', metalness: 1, roughness: 0.22 });
+const darkMat = new THREE.MeshStandardMaterial({ color: '#16171b', roughness: 0.8 });
+
+const body = lathe([[0, 0], [1.45, 0], [1.66, 0.03], [1.82, 0.14], [1.89, 0.32], [1.9, 0.6], [1.9, 7.6], [1.89, 7.8], [1.84, 7.96], [1.75, 8.06], [1.6, 8.1]], bodyMat);
+
+const steelBase = lathe([[0, 0], [1.5, 0], [1.72, 0.04], [1.88, 0.18], [1.93, 0.4], [1.93, 0.62], [1.9, 0.67]], steelMat);
+const steelRing = lathe([[1.91, 7.5], [1.95, 7.54], [1.95, 7.7], [1.91, 7.74]], steelMat);
+const boot = lathe([[0, -0.03], [1.6, -0.03], [1.86, 0], [1.97, 0.1], [2.0, 0.24], [2.0, 0.68], [1.98, 0.76], [1.94, 0.8], [1.92, 0.82]], lidMat);
+
+function tube(points, radius, zScale = 1, closed = false) {
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(([x, y, z = 0]) => new THREE.Vector3(x, y, z)), closed), 80, radius, 14, closed), lidMat);
+  m.scale.z = zScale; return m;
+}
+const LOOP = [[-1.05, 9.3], [-1.15, 10.1], [-0.75, 10.85], [0, 11.1], [0.75, 10.85], [1.15, 10.1], [1.05, 9.3]];
+
+function group(...parts) { const g = new THREE.Group(); g.add(...parts); return g; }
+/* A: tapa con asa grande arriba (tipo Yeti) */
+const capA = lathe([[1.88, 7.8], [1.96, 7.86], [1.96, 8.2], [1.96, 9.15], [1.9, 9.4], [1.7, 9.52], [0, 9.54]], lidMat);
+const loopA = tube(LOOP, 0.24, 2.3);
+/* B: tapa con pitillo y argolla (tipo Owala) */
+const capB = lathe([[1.88, 7.8], [1.96, 7.86], [1.96, 8.3], [1.96, 8.75], [1.9, 9.05], [1.75, 9.25], [1.4, 9.37], [0, 9.4]], lidMat);
+const spout = new THREE.Mesh(new THREE.CapsuleGeometry(0.62, 1.2, 8, 20), lidMat);
+spout.rotation.x = Math.PI / 2 - 0.3; spout.scale.set(1.3, 1, 0.85); spout.position.set(0, 9.55, 0.75);
+const loopB = tube(LOOP.map(([x, y]) => [x * 0.78, 9.3 + (y - 9.3) * 0.86, -0.55]), 0.17, 1.25);
+loopB.rotation.x = -0.12;
+/* C: tapa de rosca con argolla lateral (tipo gocase) */
+const capC = lathe([[1.94, 7.98], [2.02, 8.05], [2.02, 8.7], [1.92, 8.82], [1.5, 8.9], [1.26, 8.96], [1.22, 9.02], [1.22, 9.28]], lidMat);
+class Helix extends THREE.Curve {
+  constructor(r, y0, y1, turns) { super(); Object.assign(this, { r, y0, y1, turns }); }
+  getPoint(t, out = new THREE.Vector3()) { const a = t * this.turns * Math.PI * 2; return out.set(Math.cos(a) * this.r, this.y0 + (this.y1 - this.y0) * t, Math.sin(a) * this.r); }
+}
+const thread = new THREE.Mesh(new THREE.TubeGeometry(new Helix(1.245, 9.0, 9.27, 1.7), 200, 0.072, 10, false), lidMat);
+function knurled(profile, y0, y1, rMin, n = 40, amp = 0.03) {
+  let g = new THREE.LatheGeometry(V(profile), 240);
+  g.deleteAttribute('normal'); g.deleteAttribute('uv');
+  g = mergeVertices(g, 1e-4);
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), r = Math.hypot(x, z);
+    if (r >= rMin && y >= y0 && y <= y1) { const k = 1 + amp * Math.cos(n * Math.atan2(z, x)); pos.setX(i, x * k); pos.setZ(i, z * k); }
+  }
+  g.computeVertexNormals();
+  return new THREE.Mesh(g, lidMat);
+}
+const screwCap = knurled([[0, 9.3], [1.38, 9.3], [1.5, 9.36], [1.5, 10.0], [1.46, 10.1], [1.3, 10.18], [0, 10.2]], 9.36, 10.0, 1.4);
+const gasket = lathe([[1.84, 7.8], [1.92, 7.84], [1.92, 7.96], [1.9, 8.0]], darkMat);
+const ringPts = Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2; return [2.46 + Math.cos(a) * 0.6, 8.42 + Math.sin(a) * 0.42, 0]; });
+const sideLoop = tube(ringPts, 0.14, 1, true);
+const boss = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.16, 32), lidMat);
+boss.rotation.z = Math.PI / 2; boss.position.set(2.0, 8.42, 0);
+
+const LIDS = {
+  pitillo: { g: group(capB, spout, loopB), cap: capB, center: 5.3 },
+  asa: { g: group(capA, loopA), cap: capA, center: 5.7 },
+  rosca: { g: group(capC, gasket, thread, screwCap, sideLoop, boss), cap: capC, center: 5.1 }
+};
+
+/* rig: inclinación y flote; spin: giro sobre su propio eje; thermos: el objeto */
+const rig = new THREE.Group(), spin = new THREE.Group(), thermos = new THREE.Group();
+const grab = new THREE.Group(), yawG = new THREE.Group();
+grab.add(yawG); yawG.add(rig); rig.add(spin); spin.add(thermos);
+const procParts = new THREE.Group();
+procParts.add(body, steelRing, ...Object.values(LIDS).map((l) => l.g));
+thermos.add(procParts, steelBase, boot);
+scene.add(grab);
+
+let lidType = 'pitillo', baseType = 'none';
+/* modelo activo: el termo armado con código o un .glb descargado; todos comparten colores, base y stickers */
+const proc = {
+  group: procParts, hasLid: true,
+  surfaces: () => [body, LIDS[lidType].cap],
+  occluders: () => [body, ...LIDS[lidType].g.children, ...(baseType === 'steel' ? [steelRing] : [])],
+  center: () => LIDS[lidType].center,
+  maxY: () => 7.2,
+  attach: () => (lidType === 'rosca' ? ROSCA_STRAP : null)
+};
+const toStrap = (a, yaw = 0) => ({ pts: a.pts.map((q) => new THREE.Vector3(...q).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw)), top: a.top, bar: a.bar });
+const ROSCA_STRAP = toStrap({ pts: [[2.000, 8.690, 0], [2.255, 8.815, 0], [2.564, 8.834, 0], [2.846, 8.742, 0], [3.024, 8.564, 0], [3.051, 8.347, 0], [2.920, 8.150, 0], [2.665, 8.025, 0], [2.356, 8.006, 0], [2.074, 8.098, 0]], top: 10.2, bar: 0.14 });
+let active = proc, activeId = 'termo';
+let onModelChange = () => {};
+const surfaces = () => active.surfaces();
+const occluders = () => [...active.occluders(), ...(baseType === 'steel' ? [steelBase] : []), ...(baseType === 'boot' ? [boot] : [])];
+const minY = () => (baseType === 'boot' ? 1.0 : baseType === 'steel' ? 0.85 : 0.5);
+const maxY = () => active.maxY();
+const applyCenter = () => { thermos.position.y = -active.center(); };
+/* de frente, con el asa hacia la derecha y un poco hacia la cámara, para que se vea el llavero */
+spin.rotation.y = -0.35;
+
+/* los decals se calculan con el termo en su sistema local (sin inclinación ni giro) */
+function local(fn) {
+  const nodes = [grab, yawG, rig, spin, thermos], saved = nodes.map((n) => [n.position.clone(), n.quaternion.clone()]);
+  nodes.forEach((n) => { n.position.set(0, 0, 0); n.quaternion.identity(); });
+  scene.updateMatrixWorld(true);
+  const r = fn();
+  nodes.forEach((n, i) => { n.position.copy(saved[i][0]); n.quaternion.copy(saved[i][1]); });
+  scene.updateMatrixWorld(true);
+  return r;
+}
+
+const FINISH = {
+  mate:      { metalness: 0.3,  roughness: 0.55, clearcoat: 0,   clearcoatRoughness: 0.3 },
+  brillante: { metalness: 0.35, roughness: 0.28, clearcoat: 1,   clearcoatRoughness: 0.14 },
+  metalico:  { metalness: 0.92, roughness: 0.3,  clearcoat: 0.2, clearcoatRoughness: 0.2 }
+};
+let finishKey = 'mate';
+const setFinish = (k) => { finishKey = k; Object.assign(bodyMat, FINISH[k]); };
+setFinish('mate');
+
+/* ---------- stickers dibujados con canvas ---------- */
+const S = 512;
+const cv = (w = S, h = S) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+function rr(c, x, y, w, h, r) {
+  c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+function die(ctx, path, fill, lw = 30) {
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.beginPath(); path(ctx); ctx.lineWidth = lw * 2; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.fill();
+  ctx.beginPath(); path(ctx); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+}
+function face(ctx, x, y, k = 1) {
+  ctx.save(); ctx.fillStyle = '#3b2a20'; ctx.strokeStyle = '#3b2a20'; ctx.lineCap = 'round';
+  [-1, 1].forEach((d) => { ctx.beginPath(); ctx.arc(x + d * 40 * k, y, 10 * k, 0, 7); ctx.fill(); });
+  ctx.lineWidth = 8 * k; ctx.beginPath(); ctx.arc(x, y + 14 * k, 26 * k, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,90,120,.35)';
+  [-1, 1].forEach((d) => { ctx.beginPath(); ctx.ellipse(x + d * 66 * k, y + 22 * k, 15 * k, 9 * k, 0, 0, 7); ctx.fill(); });
+  ctx.restore();
+}
+const BUILTIN = [
+  { name: 'Estrella', make() {
+    const c = cv(), x = c.getContext('2d');
+    die(x, (g) => { for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 88 : 190; const px = 256 + Math.cos(a) * r, py = 268 + Math.sin(a) * r; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); }, '#FFC83D');
+    face(x, 256, 276, 1.1); return c; } },
+  { name: 'Corazón', make() {
+    const c = cv(), x = c.getContext('2d');
+    die(x, (g) => { g.moveTo(256, 420); g.bezierCurveTo(70, 300, 90, 110, 256, 190); g.bezierCurveTo(422, 110, 442, 300, 256, 420); g.closePath(); }, '#FF5C8A');
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.ellipse(176, 210, 34, 20, -0.7, 0, 7); x.fill(); return c; } },
+  { name: 'Rayo', make() {
+    const c = cv(), x = c.getContext('2d');
+    die(x, (g) => { [[290, 70], [150, 290], [240, 290], [212, 450], [366, 220], [272, 220]].forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); g.closePath(); }, '#FFD23F'); return c; } },
+  { name: 'Sol', make() {
+    const c = cv(), x = c.getContext('2d');
+    die(x, (g) => { g.moveTo(376, 256); g.arc(256, 256, 120, 0, Math.PI * 2);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, d = 0.2; g.moveTo(256 + Math.cos(a - d) * 140, 256 + Math.sin(a - d) * 140); g.lineTo(256 + Math.cos(a) * 205, 256 + Math.sin(a) * 205); g.lineTo(256 + Math.cos(a + d) * 140, 256 + Math.sin(a + d) * 140); g.closePath(); } }, '#FFB020');
+    face(x, 256, 250, 1.2); return c; } },
+  { name: 'Flor', make() {
+    const c = cv(), x = c.getContext('2d');
+    die(x, (g) => { for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5, px = 256 + Math.cos(a) * 95, py = 256 + Math.sin(a) * 95; g.moveTo(px + 78, py); g.arc(px, py, 78, 0, Math.PI * 2); } }, '#FF8FB8');
+    x.fillStyle = '#FFD84D'; x.beginPath(); x.arc(256, 256, 64, 0, 7); x.fill(); return c; } },
+  { name: 'Nube', make() {
+    const c = cv(), x = c.getContext('2d');
+    die(x, (g) => { [[180, 300, 85], [262, 236, 105], [345, 298, 80]].forEach(([px, py, r]) => { g.moveTo(px + r, py); g.arc(px, py, r, 0, Math.PI * 2); }); rr(g, 110, 300, 300, 85, 42); }, '#8FD3F4');
+    face(x, 256, 300, 1.1); return c; } },
+  { name: 'Cactus', make() {
+    const c = cv(), x = c.getContext('2d');
+    die(x, (g) => { rr(g, 206, 90, 100, 320, 50); rr(g, 120, 250, 110, 44, 22); rr(g, 120, 190, 44, 104, 22); rr(g, 282, 210, 110, 44, 22); rr(g, 348, 150, 44, 104, 22); rr(g, 176, 380, 160, 80, 18); }, '#4FAE6B');
+    x.fillStyle = '#E07A5F'; x.beginPath(); rr(x, 176, 380, 160, 80, 18); x.fill();
+    x.strokeStyle = '#3a8f55'; x.lineWidth = 6; x.lineCap = 'round';
+    [-26, 26].forEach((d) => { x.beginPath(); x.moveTo(256 + d, 130); x.lineTo(256 + d, 350); x.stroke(); });
+    face(x, 256, 250, 0.9); return c; } },
+  { name: 'Carita', make() {
+    const c = cv(), x = c.getContext('2d');
+    die(x, (g) => { g.moveTo(441, 256); g.arc(256, 256, 185, 0, Math.PI * 2); }, '#FFD84D');
+    face(x, 256, 240, 1.8); return c; } }
+];
+
+/* cada sticker recuerda de dónde salió, para poder copiar el diseño */
+BUILTIN.forEach((b) => { const mk = b.make; b.make = () => { const c = mk(); c._src = { tipo: 'sticker', nombre: b.name }; return c; }; });
+const PILLS = [
+  { bg: '#FF5C8A', fg: '#FFFFFF' }, { bg: '#26262B', fg: '#FFFFFF' }, { bg: '#FFD84D', fg: '#26262B' },
+  { bg: '#6C5CE7', fg: '#FFFFFF' }, { bg: '#FFFFFF', fg: '#26262B' }
+];
+function textCanvas(text, bg, fg) {
+  const c = textCanvasRaw(text, bg, fg); c._src = { tipo: 'texto', texto: text, fondo: bg, letra: fg }; return c;
+}
+function textCanvasRaw(text, bg, fg) {
+  const fs = 150, font = `700 ${fs}px "DM Sans", system-ui, sans-serif`, b = 26;
+  const m = cv(8, 8).getContext('2d'); m.font = font;
+  const tw = Math.ceil(m.measureText(text).width);
+  const W = Math.min(2048, tw + 140 + b * 2), H = fs + 80 + b * 2;
+  const c = cv(W, H), x = c.getContext('2d');
+  die(x, (g) => rr(g, b, b, W - b * 2, H - b * 2, (H - b * 2) / 2), bg, b);
+  x.font = font; x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText(text, W / 2, H / 2 + fs * 0.05);
+  return c;
+}
+function photoCanvas(img) {
+  const max = 720, k = Math.min(1, max / Math.max(img.width, img.height));
+  const w = Math.round(img.width * k), h = Math.round(img.height * k), pad = 22;
+  const c = cv(w + pad * 2, h + pad * 2), x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.beginPath(); rr(x, 0, 0, c.width, c.height, 38); x.fill();
+  x.save(); x.beginPath(); rr(x, pad, pad, w, h, 22); x.clip(); x.drawImage(img, pad, pad, w, h); x.restore();
+  return c;
+}
+
+/* ---------- material de los stickers: vinilo + holográfico en vivo ----------
+   Cada sticker holográfico trae una máscara (stickers/x.holo.png) que marca dónde va el arcoíris. El color no viene
+   pintado en la imagen: se calcula aquí, igual para todos, con la paleta del portafolio, y cambia con el ángulo
+   de la superficie y de la luz. Los ajustes viven en LAB (se mueven desde el Laboratorio del panel). */
+const LAB_DEFAULT = {
+  holo: 1, rainbow: 0.12, metalLight: '#F6F7FB', metalDark: '#9BA1AD', tint: '#FFFFFF', bands: 1.4,
+  freq: 0.35, angle: 3, glint: 1.2, holoGlow: 0.55, holoRough: 0.2,
+  vinylRough: 0.6, vinylGlow: 0.25, reflect: 0.3, light: 1.5, lightDir: 35, exposure: 1
+};
+const LAB = { ...LAB_DEFAULT };
+const HOLO_PAL = ['#F9C6E6', '#D6CBFF', '#BFE3FB', '#C9F5D9', '#FFF1B8'].map((c) => new THREE.Color(c));
+const holoU = {
+  uHolo: { value: LAB.holo }, uFreq: { value: LAB.freq }, uAngle: { value: LAB.angle }, uGlint: { value: LAB.glint },
+  uHoloGlow: { value: LAB.holoGlow }, uHoloRough: { value: LAB.holoRough }, uPal: { value: HOLO_PAL }, uLightV: { value: new THREE.Vector3(0.4, 0.6, 0.7) },
+  uRainbow: { value: LAB.rainbow }, uBands: { value: LAB.bands },
+  uMetalL: { value: new THREE.Color(LAB.metalLight) }, uMetalD: { value: new THREE.Color(LAB.metalDark) }, uTint: { value: new THREE.Color(LAB.tint) }
+};
+const NO_HOLO = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); NO_HOLO.needsUpdate = true;
+function stickerMaterial(tex, holoCanvas) {
+  const holoTex = holoCanvas ? new THREE.CanvasTexture(holoCanvas) : NO_HOLO;
+  const mat = new THREE.MeshStandardMaterial({
+    map: tex, transparent: true, roughness: LAB.vinylRough, metalness: 0, depthWrite: false, toneMapped: false, envMapIntensity: LAB.reflect,
+    emissiveMap: tex, emissive: new THREE.Color('#ffffff'), emissiveIntensity: LAB.vinylGlow,
+    polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4
+  });
+  const uSize = { value: new THREE.Vector2(3, 3) };
+  mat.userData.uSize = uSize;
+  if (!holoCanvas) return mat;
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, holoU, { holoMap: { value: holoTex }, uSize });
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+uniform sampler2D holoMap; uniform float uHolo, uFreq, uAngle, uGlint, uHoloGlow, uHoloRough, uRainbow, uBands; uniform vec3 uPal[5]; uniform vec3 uLightV, uMetalL, uMetalD, uTint; uniform vec2 uSize;
+vec3 holoPal(float t) { t = fract(t) * 5.0; int i = int(floor(t)); float f = smoothstep(0.0, 1.0, fract(t));
+  vec3 a = uPal[0], b = uPal[1];
+  if (i == 1) { a = uPal[1]; b = uPal[2]; } else if (i == 2) { a = uPal[2]; b = uPal[3]; } else if (i == 3) { a = uPal[3]; b = uPal[4]; } else if (i == 4) { a = uPal[4]; b = uPal[0]; }
+  return mix(a, b, f); }
+float hm = 0.0; vec3 holoCol = vec3(0.0);`)
+      .replace('#include <map_fragment>', `#include <map_fragment>
+hm = texture2D(holoMap, vMapUv).r * uHolo;
+{
+  vec3 nV = normalize(vNormal);
+  /* fase del arcoíris: diagonal sobre el sticker (en unidades del mundo, así todos repiten igual de seguido)
+     + cuánto se inclina la superficie respecto de la cámara */
+  float ph = (vMapUv.x * uSize.x + (1.0 - vMapUv.y) * uSize.y) * uFreq + (nV.x * 0.9 + nV.y * 0.6) * uAngle;
+  /* metal: bandas claras y oscuras que corren con el ángulo; el arcoíris se mezcla encima según uRainbow */
+  float band = pow(0.5 + 0.5 * cos(ph * 6.2831853), uBands);
+  vec3 metal = mix(uMetalD, uMetalL, band) * uTint;
+  holoCol = mix(metal, holoPal(ph), uRainbow);
+  diffuseColor.rgb = mix(diffuseColor.rgb, holoCol, hm);
+}`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+roughnessFactor = mix(roughnessFactor, uHoloRough, hm);`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+{
+  vec3 nV = normalize(vNormal), vV = normalize(vViewPosition);
+  /* destello: donde el reflejo de la luz principal pega en la lámina, brilla más y más blanco */
+  float g = pow(max(0.0, dot(reflect(-vV, nV), normalize(uLightV))), 14.0);
+  totalEmissiveRadiance = mix(totalEmissiveRadiance, holoCol * uHoloGlow + mix(holoCol, vec3(1.0), 0.5) * g * uGlint, hm);
+}`);
+  };
+  return mat;
+}
+/* la dirección de la luz principal en coordenadas de la cámara (para el destello), cada cuadro */
+const _lv = new THREE.Vector3();
+function updateHoloLight() { _lv.copy(key.position).normalize().transformDirection(camera.matrixWorldInverse); holoU.uLightV.value.copy(_lv); }
+function applyLab() {
+  holoU.uHolo.value = LAB.holo; holoU.uFreq.value = LAB.freq; holoU.uAngle.value = LAB.angle; holoU.uGlint.value = LAB.glint;
+  holoU.uHoloGlow.value = LAB.holoGlow; holoU.uHoloRough.value = LAB.holoRough;
+  holoU.uRainbow.value = LAB.rainbow; holoU.uBands.value = LAB.bands;
+  holoU.uMetalL.value.set(LAB.metalLight); holoU.uMetalD.value.set(LAB.metalDark); holoU.uTint.value.set(LAB.tint);
+  stickers.forEach((s) => { const m = s.mesh.material; m.roughness = LAB.vinylRough; m.emissiveIntensity = LAB.vinylGlow; m.envMapIntensity = LAB.reflect; });
+  key.intensity = LAB.light;
+  const a = THREE.MathUtils.degToRad(LAB.lightDir), r = Math.hypot(7, 10);
+  key.position.set(Math.sin(a) * r, 12, Math.cos(a) * r);
+  renderer.toneMappingExposure = LAB.exposure;
+}
+
+/* ---------- stickers sobre el termo (decals) ---------- */
+const stickers = [];
+let selected = null, uid = 0, order = 10;
+const ray = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+const projector = new THREE.Object3D();
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+
+const frame = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({
+  transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -8, toneMapped: false
+}));
+frame.renderOrder = 99999; frame.visible = false; thermos.add(frame);
+const frameTex = {};
+function frameFor(aspect) {
+  const k = aspect.toFixed(2);
+  if (frameTex[k]) return frameTex[k];
+  const w = 512, h = Math.max(64, Math.round(512 / aspect)), c = cv(w, h), x = c.getContext('2d');
+  const stroke = () => { x.beginPath(); rr(x, 8, 8, w - 16, h - 16, 18); x.stroke(); };
+  x.lineWidth = 12; x.strokeStyle = '#fff'; stroke();
+  x.lineWidth = 6; x.strokeStyle = '#4C3FD1'; x.setLineDash([22, 14]); stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return (frameTex[k] = t);
+}
+
+function dims(s) { return s.aspect >= 1 ? [s.size, s.size / s.aspect] : [s.size * s.aspect, s.size]; }
+
+function rebuild(s) {
+  s.y = Math.min(maxY(), Math.max(minY(), s.y));
+  s.mesh.material.userData.uSize?.value.set(s.size, s.size / s.aspect);
+  const geo = local(() => {
+    const o = new THREE.Vector3(Math.sin(s.theta) * 14, s.y, Math.cos(s.theta) * 14);
+    ray.set(o, new THREE.Vector3(-Math.sin(s.theta), 0, -Math.cos(s.theta)));
+    const hit = ray.intersectObjects(surfaces(), false)[0];
+    if (!hit) return null;
+    const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld).normalize();
+    projector.position.copy(hit.point);
+    projector.up.set(0, 1, 0);
+    projector.lookAt(hit.point.clone().add(n));
+    projector.rotateZ(s.rot);
+    const [w, h] = dims(s);
+    const depth = Math.min(3.6, Math.max(w, h) * 0.7 + 1.0);
+    return new DecalGeometry(hit.object, hit.point, projector.rotation.clone(), new THREE.Vector3(w, h, depth));
+  });
+  if (!geo) return;
+  const old = s.mesh.geometry;
+  s.mesh.geometry = geo;
+  if (selected === s) frame.geometry = geo;
+  old.dispose();
+}
+const rebuildAll = () => stickers.forEach(rebuild);
+
+function createSticker({ canvas: c, size = 3, theta, y, rot = 0, select = true }) {
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  /* vinilo: brillo suave, sin el tone mapping (que desatura) y con un poco de luz propia; si trae máscara, holográfico en vivo */
+  const mat = stickerMaterial(tex, c._holo);
+  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat);
+  const s = { id: ++uid, canvas: c, ctx: c.getContext('2d', { willReadFrequently: true }), aspect: c.width / c.height, size, theta, y, rot, mesh };
+  mesh.userData.s = s; mesh.renderOrder = ++order;
+  thermos.add(mesh); stickers.push(s); rebuild(s);
+  if (select) selectSticker(s);
+  return s;
+}
+
+function alphaAt(s, uv) {
+  if (!uv) return 255;
+  const x = Math.min(s.canvas.width - 1, Math.max(0, Math.floor(uv.x * s.canvas.width)));
+  const y = Math.min(s.canvas.height - 1, Math.max(0, Math.floor((1 - uv.y) * s.canvas.height)));
+  return s.ctx.getImageData(x, y, 1, 1).data[3];
+}
+
+function setRay(e) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+}
+function pickSticker(e) {
+  if (HERO) return null;   /* en el hero los stickers no se mueven */
+  if (!stickers.length) return null;
+  setRay(e);
+  const near = ray.intersectObjects(occluders(), false)[0];
+  const hits = ray.intersectObjects(stickers.map((s) => s.mesh), false)
+    .filter((h) => (!near || h.distance <= near.distance + 0.06) && alphaAt(h.object.userData.s, h.uv) > 30);
+  hits.sort((a, b) => b.object.renderOrder - a.object.renderOrder);
+  return hits[0] || null;
+}
+const toLocal = (p) => thermos.worldToLocal(p.clone());
+
+/* ---------- selección y panel ---------- */
+const editor = $('editor'), sizeIn = $('size'), rotIn = $('rot');
+function selectSticker(s) {
+  selected = s;
+  if (s) {
+    s.mesh.renderOrder = ++order;
+    frame.geometry = s.mesh.geometry;
+    frame.material.map = frameFor(s.aspect);
+    frame.material.needsUpdate = true;
+    frame.visible = true;
+    sizeIn.value = s.size; rotIn.value = Math.round(s.rot * 180 / Math.PI);
+    editor.classList.remove('off');
+  } else {
+    frame.visible = false;
+    editor.classList.add('off');
+  }
+}
+function removeSticker(s) {
+  thermos.remove(s.mesh); s.mesh.geometry.dispose();
+  stickers.splice(stickers.indexOf(s), 1);
+  if (selected === s) selectSticker(null);
+}
+
+sizeIn.addEventListener('input', () => { if (selected) { selected.size = +sizeIn.value; rebuild(selected); } });
+rotIn.addEventListener('input', () => { if (selected) { selected.rot = (+rotIn.value) * Math.PI / 180; rebuild(selected); } });
+$('del').addEventListener('click', () => selected && removeSticker(selected));
+$('dup').addEventListener('click', () => {
+  if (!selected) return;
+  const s = selected;
+  createSticker({ canvas: s.canvas, size: s.size, theta: s.theta + 0.4, y: s.y - 0.4, rot: s.rot });
+});
+$('clear').addEventListener('click', () => { [...stickers].forEach(removeSticker); });
+window.addEventListener('keydown', (e) => {
+  if ((e.key === 'Delete' || e.key === 'Backspace') && selected && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+    e.preventDefault(); removeSticker(selected);
+  }
+});
+
+/* ---------- arrastrar stickers sobre la superficie ---------- */
+let drag = null, down = null, dirty = null;
+stage.addEventListener('pointerdown', (e) => {
+  if (e.target !== canvas) return;
+  const h = pickSticker(e);
+  if (h) {
+    const s = h.object.userData.s, p = toLocal(h.point);
+    selectSticker(s);
+    drag = { s, pid: e.pointerId, dT: wrap(Math.atan2(p.x, p.z) - s.theta), dY: p.y - s.y };
+    controls.enabled = false;
+    canvas.setPointerCapture(e.pointerId);
+    canvas.style.cursor = 'grabbing';
+  } else {
+    down = { x: e.clientX, y: e.clientY };
+    spinDrag = { x: e.clientX, y: e.clientY, t: performance.now() };
+    grabVel.set(0, 0);
+    canvas.setPointerCapture(e.pointerId);
+    canvas.style.cursor = 'grabbing';
+  }
+}, true);
+canvas.addEventListener('pointermove', (e) => {
+  if (drag) {
+    setRay(e);
+    const hit = ray.intersectObjects(occluders(), false)[0];
+    if (hit && surfaces().includes(hit.object)) {
+      const p = toLocal(hit.point);
+      drag.s.theta = wrap(Math.atan2(p.x, p.z) - drag.dT);
+      drag.s.y = p.y - drag.dY;
+      dirty = drag.s;
+    }
+  } else if (spinDrag) {
+    const now = performance.now(), dts = Math.max(0.008, (now - spinDrag.t) / 1000);
+    const dx = e.clientX - spinDrag.x, dy = e.clientY - spinDrag.y;
+    turnGrab(dx * TURN, dy * TURN);
+    /* velocidad de giro para la inercia al soltar */
+    grabVel.x += ((dy * TURN) / dts - grabVel.x) * 0.5; grabVel.y += ((dx * TURN) / dts - grabVel.y) * 0.5;
+    Object.assign(spinDrag, { x: e.clientX, y: e.clientY, t: now });
+  } else if (!e.buttons) {
+    canvas.style.cursor = pickSticker(e) ? 'move' : 'grab';
+  }
+});
+/* giro con el dedo: a los lados gira 360° y se queda donde la dejas (con un poco de inercia);
+   hacia arriba o abajo se inclina con un límite y, al soltar, vuelve derecha con entrada y salida suaves */
+let spinDrag = null, sinceRelease = 9;
+const TURN = 0.009, TILT_MAX = 0.42, grabVel = new THREE.Vector2();
+const view = { yaw: 0, tilt: 0 };
+/* más allá del límite cuesta cada vez más (como el rebote de una lista en el celular) */
+const rubber = (x) => (Math.abs(x) <= TILT_MAX ? x : Math.sign(x) * (TILT_MAX + (Math.abs(x) - TILT_MAX) * 0.25));
+function turnGrab(ay, ax) {
+  view.yaw += ay;
+  view.tilt = Math.max(-TILT_MAX * 1.25, Math.min(TILT_MAX * 1.25, rubber(view.tilt + ax)));
+}
+let back = null;   /* animación de vuelta de la inclinación: { from, t, dur } */
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eView = new THREE.Euler(0, 0, 0, 'XYZ');
+function stepGrab(dt) {
+  if (spinDrag) { sinceRelease = 0; back = null; }
+  else {
+    sinceRelease += dt;
+    if (Math.abs(grabVel.y) > 9) grabVel.y = Math.sign(grabVel.y) * 9;
+    view.yaw += grabVel.y * dt; grabVel.y *= Math.exp(-dt * 4);
+    if (HERO && !reduced) view.yaw += dt * 0.32;   /* en el hero gira sola, despacio */   /* el giro a los lados sigue un poquito y se frena */
+    if (!back && Math.abs(view.tilt) > 0.001) back = { from: view.tilt, t: 0, dur: 0.45 + 0.35 * Math.min(1, Math.abs(view.tilt) / TILT_MAX) };
+    if (back) {
+      back.t += dt; const k = Math.min(1, back.t / back.dur);
+      view.tilt = back.from * (1 - easeInOut(k));
+      if (k >= 1) { view.tilt = 0; back = null; }
+    }
+  }
+  grab.quaternion.setFromEuler(eView.set(view.tilt, view.yaw, 0));
+}
+const endDrag = (e) => {
+  if (spinDrag) {
+    if (performance.now() - spinDrag.t > 90) grabVel.set(0, 0);   /* si se quedó quieto antes de soltar, no hay inercia */
+    grabVel.x = 0;
+    spinDrag = null; canvas.style.cursor = 'grab';
+  }
+  if (drag) { drag = null; controls.enabled = true; canvas.style.cursor = 'grab'; }
+  else if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) selectSticker(null);
+  down = null;
+};
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+
+/* ---------- panel: colores, acabado, tapa, base ---------- */
+const BODY_COLORS = [['Blanco', '#F3F1EC'], ['Vino', '#7A2B3F'], ['Crema', '#D8D3C0'], ['Negro', '#26262B'], ['Fucsia', '#A52A7C'], ['Lavanda', '#B7A5EC'], ['Menta', '#9BD8BD'], ['Azul noche', '#2C4A8F'], ['Verde bosque', '#2F5F4F']];
+const LID_COLORS = [['Rosa', '#F2A3C2'], ['Vino claro', '#8C2A44'], ['Crema', '#E9E5D6'], ['Negra', '#2A2A30'], ['Fucsia', '#C23A9A'], ['Blanca', '#F5F3EE'],
+  /* los morados de mi portafolio (primary-300 y primary-500) */
+  ['Lila portafolio', '#A2A9FF'], ['Morado portafolio', '#7373F2']];
+
+function swatches(host, list, onPick, initial) {
+  list.forEach(([name, hex], i) => {
+    const b = document.createElement('button');
+    b.className = 'sw'; b.style.background = hex; b.title = name; b.setAttribute('aria-label', name);
+    b.setAttribute('aria-pressed', i === initial);
+    b.addEventListener('click', () => {
+      host.querySelectorAll('.sw').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true'); onPick(hex);
+    });
+    host.appendChild(b);
+  });
+}
+swatches($('bodyColors'), BODY_COLORS, (c) => bodyMat.color.set(c), 0);
+swatches($('lidColors'), LID_COLORS, (c) => lidMat.color.set(c), 0);
+
+function segment(host, items, onPick, initial = 0) {
+  items.forEach(([v, label], i) => {
+    const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', i === initial);
+    b.addEventListener('click', () => { host.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); onPick(v); });
+    host.appendChild(b);
+  });
+}
+segment($('finish'), [['mate', 'Mate'], ['brillante', 'Brillante'], ['metalico', 'Metálico']], setFinish, 0);
+
+function setLid(t) {
+  lidType = t;
+  Object.entries(LIDS).forEach(([k, l]) => { l.g.visible = k === t; });
+  applyCenter();
+  onModelChange();
+  rebuildAll();
+}
+function setBase(t) {
+  baseType = t;
+  steelBase.visible = steelRing.visible = t === 'steel';
+  boot.visible = t === 'boot';
+  rebuildAll();
+}
+segment($('lidSeg'), [['pitillo', 'Pitillo'], ['asa', 'Asa grande'], ['rosca', 'Rosca']], setLid, 2);
+segment($('baseSeg'), [['none', 'Sin base'], ['steel', 'Acero'], ['boot', 'Silicona']], setBase, 2);
+setLid('rosca'); setBase('boot');
+
+/* ---------- modelos: el termo de código y los .glb que se agreguen a la lista ---------- */
+const MODELS = [
+  { id: 'termo', name: 'Mi termo' },
+  { id: 'boca-ancha', name: 'Botella boca ancha', url: 'models/botella-boca-ancha.glb.txt', yaw: -Math.PI / 2, straw: { hide: /Box002/, at: [0, 10.14, 0], pod: [1.13, 0.52, 0.34], strawX: -0.45, lean: 0.14 }, attach: { top: 10.35, bar: 0.1, pts: [[0, 10.22, -1.45], [0, 10.24, -1.9], [0, 10.05, -2.25], [0, 9.65, -2.33], [0, 9.25, -2.26], [0, 9.12, -2.0], [0, 9.15, -1.7]] },
+    credit: { text: '"water bottle , plastic bottle" de cgboyabhay (Sketchfab), licencia CC-BY 4.0', href: 'https://sketchfab.com/3d-models/water-bottle-plastic-bottle-614b381b18e54aae95833b630104ce78' } },
+  { id: 'flask-32oz', name: 'Flask 32 oz', url: 'models/flask-32oz.glb.txt', yaw: -Math.PI / 2, attach: { top: 10.45, bar: 0.18, pts: [[-1.05, 10.18, -2.15], [-0.9, 10.18, -2.38], [-0.6, 10.18, -2.58], [-0.3, 10.18, -2.65], [0, 10.18, -2.67], [0.3, 10.18, -2.65], [0.6, 10.18, -2.58], [0.9, 10.18, -2.38], [1.05, 10.18, -2.15]] },
+    credit: { text: '"32oz Water Flask" de Discover (Sketchfab), licencia CC-BY 4.0', href: 'https://sketchfab.com/3d-models/32oz-water-flask-8a5c0fd0d4bc45128f3ee5c65a32e54f' } }
+];
+const gltfLoader = new GLTFLoader(), loaded = {};
+async function loadModel(def) {
+  if (loaded[def.id]) return loaded[def.id];
+  /* los .glb viajan como texto base64 (el servidor no sirve .glb) y se decodifican aquí */
+  let root;
+  if (def.url.endsWith('.txt')) {
+    const txt = await (await fetch(def.url)).text();
+    const bin = atob(txt.trim()), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    root = (await gltfLoader.parseAsync(u8.buffer, '')).scene;
+  } else root = (await gltfLoader.loadAsync(def.url)).scene;
+  root.updateMatrixWorld(true);
+  const infos = [];
+  root.traverse((o) => { if (o.isMesh) infos.push({ m: o, box: new THREE.Box3().setFromObject(o) }); });
+  const vol = (b) => { const s = b.getSize(new THREE.Vector3()); return s.x * s.y * s.z; };
+  const bodyInfo = infos.reduce((a, b) => (vol(b.box) > vol(a.box) ? b : a));
+  const bodyOrig = bodyInfo.m.material;
+  infos.forEach(({ m }) => {
+    const mat = m.material, metal = /chrome|metal|steel|alu/i.test((mat.name || '') + ' ' + (m.name || ''));
+    if (m === bodyInfo.m) m.material = bodyMat; else if (mat === bodyOrig) m.material = steelMat; else if (!metal) m.material = lidMat;
+  });
+  /* se centra en el eje, se apoya en y=0 y se escala para que el cuerpo mida lo mismo que el termo de código */
+  const bb = bodyInfo.box, c = bb.getCenter(new THREE.Vector3());
+  const k = 1.9 / (Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) / 2);
+  const holder = new THREE.Group(); holder.add(root);
+  holder.scale.setScalar(k); holder.position.set(-c.x * k, -bb.min.y * k, -c.z * k);
+  holder.updateMatrixWorld(true);
+  const wrap = new THREE.Group(); wrap.rotation.y = def.yaw || 0; wrap.add(holder);
+  if (def.straw) {
+    /* bombilla abierta: se esconde la pieza que viene doblada, se tapa su ranura con una base de silicona
+       y de ahí sale una bombilla de sección ovalada (aplastada), más angosta arriba, con hoyo redondo y un topecito */
+    root.traverse((o) => { if (o.isMesh && def.straw.hide.test(o.name)) o.visible = false; });
+    const s = def.straw, g = new THREE.Group();
+    /* base: un óvalo alargado que cubre la ranura, con bordes redondeados y la cara de arriba un poco abombada */
+    const L = s.pod[0] - 0.07, W = s.pod[1] - 0.07, shape = new THREE.Shape();
+    shape.moveTo(-L + W, -W); shape.lineTo(L - W, -W); shape.absarc(L - W, 0, W, -Math.PI / 2, Math.PI / 2, false);
+    shape.lineTo(-L + W, W); shape.absarc(-L + W, 0, W, Math.PI / 2, Math.PI * 1.5, false);
+    const podG = new THREE.ExtrudeGeometry(shape, { depth: s.pod[2], bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.07, bevelSegments: 5, curveSegments: 28 });
+    podG.rotateX(-Math.PI / 2);
+    const pp = podG.attributes.position;
+    for (let i = 0; i < pp.count; i++) {
+      const x = pp.getX(i), y = pp.getY(i);
+      if (y > s.pod[2] * 0.5) pp.setY(i, y - 0.17 * (x / s.pod[0]) ** 2);
+    }
+    podG.computeVertexNormals();
+    const pod = new THREE.Mesh(podG, lidMat); pod.position.y = -s.pod[2] + 0.07;
+    g.add(pod);
+    /* bombilla: anillos ovalados uno sobre otro [alto, semieje x, semieje z]; al final baja por dentro (el hoyo) */
+    const rings = [[-0.35, 0.36, 0.27], [0.02, 0.36, 0.27], [0.1, 0.4, 0.31], [0.13, 0.43, 0.34], [0.24, 0.43, 0.34], [0.27, 0.38, 0.29],
+      [0.31, 0.34, 0.25], [0.7, 0.315, 0.225], [1.05, 0.29, 0.205], [1.22, 0.284, 0.2], [1.29, 0.27, 0.19], [1.325, 0.235, 0.165],
+      [1.34, 0.18, 0.13], [1.345, 0.12, 0.105], [1.315, 0.085, 0.085], [1.25, 0.08, 0.08], [0.9, 0.078, 0.078]];
+    const SEG = 48, vtx = [], idx = [];
+    /* como en el flask: angosta en la dirección en que se inclina y ancha de lado a lado (el hoyo sigue redondo) */
+    rings.forEach(([y, bz, ax]) => {
+      const round = bz === ax;   /* el hoyo es redondo; el resto, un rectángulo de esquinas redondeadas */
+      if (!round) ax *= 0.85;
+      for (let k = 0; k < SEG; k++) {
+        const t = (k / SEG) * Math.PI * 2, c = Math.cos(t), s2 = Math.sin(t), e = round ? 1 : 0.55;
+        vtx.push(ax * Math.sign(c) * Math.abs(c) ** e, y, bz * Math.sign(s2) * Math.abs(s2) ** e);
+      }
+    });
+    for (let r = 0; r < rings.length - 1; r++) for (let k = 0; k < SEG; k++) {
+      const a0 = r * SEG + k, a1 = r * SEG + ((k + 1) % SEG), b0 = a0 + SEG, b1 = a1 + SEG;
+      idx.push(a0, b0, a1, a1, b0, b1);
+    }
+    const strawG = new THREE.BufferGeometry();
+    strawG.setAttribute('position', new THREE.Float32BufferAttribute(vtx, 3)); strawG.setIndex(idx); strawG.computeVertexNormals();
+    const straw = new THREE.Group(), tube = new THREE.Mesh(strawG, lidMat);
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.08, 32), new THREE.MeshStandardMaterial({ color: '#2a1d24', roughness: 1 }));
+    hole.rotation.x = -Math.PI / 2; hole.position.y = 0.95;
+    straw.add(tube, hole);
+    straw.position.set(s.strawX, 0.12 - 0.17 * (s.strawX / s.pod[0]) ** 2, 0);
+    straw.rotation.z = s.lean;   /* un poco inclinada hacia afuera, como la del flask */
+    g.add(straw);
+    const pos = new THREE.Vector3(...s.at).applyAxisAngle(new THREE.Vector3(0, 1, 0), -(def.yaw || 0));
+    const outer = new THREE.Group(); outer.rotation.y = -(def.yaw || 0); outer.position.copy(pos); outer.add(g);
+    wrap.add(outer);
+  }
+  const top = new THREE.Box3().setFromObject(holder).max.y, bodyTop = (bb.max.y - bb.min.y) * k;
+  const model = {
+    group: wrap, hasLid: false,
+    surfaces: () => [bodyInfo.m],
+    occluders: () => { const a = []; holder.traverse((o) => { if (o.isMesh) a.push(o); }); return a; },
+    center: () => top / 2, maxY: () => bodyTop - 1.7,
+    attach: ((s) => () => s)(def.attach ? toStrap(def.attach, def.yaw) : null)
+  };
+  wrap.visible = false; thermos.add(wrap);
+  return (loaded[def.id] = model);
+}
+async function selectModel(def) {
+  const model = def.url ? await loadModel(def) : proc;
+  [proc, ...Object.values(loaded)].forEach((m) => { m.group.visible = false; });
+  model.group.visible = true; active = model; activeId = def.id;
+  $('lidRow').classList.toggle('hide', !model.hasLid);
+  applyCenter(); onModelChange(); rebuildAll();
+  if (selected) selectSticker(selected);
+}
+/* ---------- llavero: ranita a crochet colgando de una argolla con cadena ---------- */
+/* ---------- ranita amigurumi: cada pieza se teje por vueltas de punto bajo, con el relieve en la geometría ---------- */
+function crochetPiece(profile, { s = 0.13, depth = 0.4, drift = 0.13, perStitch = 7, perRow = 7, seed = 1, open = false } = {}) {
+  /* profile: puntos [r, y] desde el anillo mágico (r = 0) hasta el cierre (r = 0) o el borde abierto */
+  const curve = new THREE.CatmullRomCurve3(profile.map(([r, y]) => new THREE.Vector3(r, y, 0)), false, 'centripetal');
+  const L = curve.getLength(), rows = Math.max(2, Math.round(L / s)), h = L / rows;
+  const at = (a) => curve.getPointAt(Math.min(1, Math.max(0, a / L)));
+  const tan = (a) => curve.getTangentAt(Math.min(1, Math.max(0, a / L)));
+  /* puntos por vuelta: lo que cabe en la circunferencia (así se calculan los aumentos y disminuciones) */
+  const counts = Array.from({ length: rows }, (_, k) => {
+    const r = at((k + 0.5) * h).x;
+    return k === 0 && !open ? 6 : Math.max(6, Math.round((2 * Math.PI * r) / (s * 1.06)));
+  });
+  const nMax = Math.max(...counts), U = nMax * perStitch, V = rows * perRow;
+  const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7 + seed * 74.7) * 43758.5453; return x - Math.floor(x); };
+  const pos = new Float32Array((U + 1) * (V + 1) * 3), col = new Float32Array((U + 1) * (V + 1) * 3);
+  const amp = s * depth;
+  /* si la pieza se teje de arriba hacia abajo, la normal y el sentido de las caras se invierten */
+  const dirSign = profile[profile.length - 1][1] < profile[0][1] ? -1 : 1;
+  for (let vi = 0; vi <= V; vi++) {
+    const a = (vi / V) * L, p = at(a), tg = tan(a);
+    const nr = tg.y * dirSign, ny = -tg.x * dirSign;   /* normal hacia afuera del perfil */
+    const k = Math.min(rows - 1, Math.floor(a / h)), t = a / h - k, n = counts[k];
+    const y = t - 0.5;
+    for (let ui = 0; ui <= U; ui++) {
+      const u = ui / U, th = u * Math.PI * 2;
+      /* coordenada dentro del punto; la espiral hace que cada vuelta se corra un poco */
+      const sig = u * n + k * drift + y * 0.18;
+      const j = ((Math.floor(sig) % n) + n) % n, x = sig - Math.floor(sig) - 0.5;
+      /* punto bajo: una fila redondeada (el surco entre vueltas es lo más hondo)
+         y encima dos hebras gorditas que forman la V, cada una con sus cabos torcidos */
+      const row = Math.sqrt(Math.max(0, 1 - (2 * y) ** 2));
+      let strands = 0, ply = 0;
+      for (const side of [-1, 1]) {
+        const dx = side * 0.36, dl = Math.hypot(dx, 1);
+        const px = x - side * 0.03, py = y + 0.5;                 /* desde abajo al centro */
+        const along = (px * dx + py) / dl, cross = (px - py * dx) / dl;
+        const w = 0.25, q = Math.max(0, 1 - (cross / w) ** 2);
+        const sH = Math.sqrt(q) * Math.min(1, along * 3.2 + 0.15) * (1 - 0.35 * Math.max(0, along - 0.75) / 0.35);
+        if (sH > strands) { strands = sH; ply = Math.sin((along * 3.1 + side * cross * 1.6 + hash(j, k)) * Math.PI * 2) * q; }
+      }
+      const gap = Math.pow(Math.max(0, 1 - (2 * x) ** 2), 0.5);      /* separación suave entre puntos vecinos */
+      const fuzz = (hash(ui * 1.3 + j, vi * 0.7 + k) - 0.5) * 0.03;
+      let hgt = row * (0.18 + 0.82 * strands + 0.07 * ply) * (0.5 + 0.5 * gap) + fuzz * row;
+      if (!open || k < rows - 1 || t < 0.6) { /* el borde abierto queda plano para coserlo */ } else hgt *= Math.max(0, (1 - t) / 0.4);
+      const d = (hgt - 0.32) * amp * Math.min(1, p.x / (s * 0.6) + 0.15);
+      const R = p.x + nr * d, Y = p.y + ny * d;
+      const i3 = (vi * (U + 1) + ui) * 3;
+      pos[i3] = R * Math.cos(th); pos[i3 + 1] = Y; pos[i3 + 2] = R * Math.sin(th);
+      /* color: sombra en surcos y una leve variación de tono por punto, como la lana real */
+      const shade = (0.42 + 0.58 * Math.min(1, Math.max(0, hgt))) * (0.94 + 0.12 * hash(j, k + 31));
+      col[i3] = col[i3 + 1] = col[i3 + 2] = shade;
+    }
+  }
+  const idx = [];
+  for (let vi = 0; vi < V; vi++) for (let ui = 0; ui < U; ui++) {
+    const a = vi * (U + 1) + ui, b = a + 1, c = a + U + 1, d = c + 1;
+    if (dirSign > 0) idx.push(a, c, b, b, c, d); else idx.push(a, b, c, b, d, c);
+  }
+  let g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setIndex(idx);
+  g = mergeVertices(g, 1e-4);
+  g.computeVertexNormals();
+  return { geometry: g, rows, counts };
+}
+
+/* hebra de dos cabos torcidos que sigue una curva (bordados y costuras) */
+class Twist extends THREE.Curve {
+  constructor(base, frames, r, turns, phase) { super(); Object.assign(this, { base, frames, r, turns, phase }); }
+  getPoint(u, out = new THREE.Vector3()) {
+    const n = this.frames.normals.length - 1, i = Math.min(n, Math.round(u * n));
+    const a = u * this.turns * Math.PI * 2 + this.phase;
+    return out.copy(this.base.getPointAt(u))
+      .addScaledVector(this.frames.normals[i], Math.cos(a) * this.r)
+      .addScaledVector(this.frames.binormals[i], Math.sin(a) * this.r);
+  }
+}
+function yarnStrand(points, radius, mat, turnsPerUnit = 22) {
+  const base = new THREE.CatmullRomCurve3(points, false, 'centripetal');
+  const len = base.getLength(), segs = Math.max(24, Math.round(len * 160));
+  const frames = base.computeFrenetFrames(segs, false), g = new THREE.Group();
+  for (const ph of [0, Math.PI]) {
+    const c = new Twist(base, frames, radius * 0.55, Math.max(1, len * turnsPerUnit), ph);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(c, segs, radius * 0.62, 6, false), mat));
+  }
+  return g;
+}
+
+const yarnMat = (color) => new THREE.MeshPhysicalMaterial({
+  color, vertexColors: true, roughness: 0.95, metalness: 0, sheen: 1, sheenRoughness: 0.55, sheenColor: new THREE.Color('#ffffff').multiplyScalar(0.35)
+});
+
+function buildCrochetFrog(color) {
+  const frogG = new THREE.Group(), skins = [];
+  const skin = yarnMat(color); skins.push(skin);
+  const S = 0.12;   /* tamaño de un punto */
+
+  /* cuerpo: se teje desde abajo (anillo mágico) hacia arriba y se rellena; queda achatado y ancho */
+  const bodyProf = [[0, 0], [0.34, 0.005], [0.58, 0.05], [0.74, 0.16], [0.8, 0.32], [0.79, 0.48], [0.7, 0.64], [0.52, 0.77], [0.28, 0.85], [0, 0.875]];
+  const body = new THREE.Mesh(crochetPiece(bodyProf, { s: S, seed: 3 }).geometry, skin);
+  body.position.y = -0.44; body.scale.z = 0.72;   /* menos potito: más plana de adelante hacia atrás */
+  frogG.add(body);
+  frogG.updateMatrixWorld(true);
+
+  const ray = new THREE.Raycaster();
+  /* punto y normal sobre la superficie tejida, mirando desde una dirección */
+  const onSurface = (from, dir) => {
+    ray.set(from, dir.clone().normalize());
+    const hit = ray.intersectObject(body, false)[0];
+    if (!hit) return null;
+    const nrm = hit.face.normal.clone().transformDirection(body.matrixWorld);
+    return { p: hit.point.clone(), n: nrm };
+  };
+  const toward = (target) => onSurface(target.clone().multiplyScalar(3).add(new THREE.Vector3(0, 0, 0)), target.clone().multiplyScalar(-1));
+
+  /* piezas cosidas: se apoyan en la superficie, orientadas con la normal, hundidas un poco */
+  const sew = (geo, at, sink, tiltTo, scale = [1, 1, 1]) => {
+    const m = new THREE.Mesh(geo, skin);
+    const up = at.n.clone();
+    if (tiltTo) up.lerp(tiltTo, 0.45).normalize();
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
+    m.position.copy(at.p).addScaledVector(up, -sink);
+    m.scale.set(...scale);
+    frogG.add(m); return m;
+  };
+
+  /* bolitas de los ojos: se tejen desde arriba y quedan abiertas abajo para coserlas */
+  const eyeProf = [[0, 0.36], [0.12, 0.345], [0.195, 0.295], [0.235, 0.21], [0.245, 0.1], [0.235, 0]];
+  const eyeGeo = crochetPiece(eyeProf.map(([r, y]) => [r, y]), { s: S * 0.92, seed: 7, open: true }).geometry;
+  const beadMatF = new THREE.MeshPhysicalMaterial({ color: '#070708', roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 });
+  const eyes = [];
+  for (const sx of [-1, 1]) {
+    const at = toward(new THREE.Vector3(sx * 0.47, 0.9, 0.42));
+    const bump = sew(eyeGeo, at, 0.05, new THREE.Vector3(0, 1, 0.25).normalize());
+    eyes.push(bump);
+    /* ojo de seguridad: media esfera brillante con su arandela escondida */
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.085, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), beadMatF);
+    const front = new THREE.Vector3(0, 0.3, 1).normalize();
+    eye.position.set(0, 0.23, 0.222);
+    eye.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), front);
+    bump.add(eye);
+  }
+
+  /* bracitos y patitas: tubitos cortos tejidos, cerrados en la punta y cosidos por el borde abierto */
+  const nubProf = [[0, 0.24], [0.09, 0.225], [0.135, 0.17], [0.14, 0.08], [0.13, 0]];
+  const nubGeo = crochetPiece(nubProf, { s: S * 0.85, seed: 11, open: true }).geometry;
+  for (const sx of [-1, 1]) {
+    const arm = toward(new THREE.Vector3(sx * 0.95, -0.02, 0.45));
+    sew(nubGeo, arm, 0.1, new THREE.Vector3(sx * 0.6, -0.55, 0.6).normalize());
+    const foot = toward(new THREE.Vector3(sx * 0.5, -0.55, 0.75));
+    sew(nubGeo, foot, 0.1, new THREE.Vector3(sx * 0.2, -0.35, 1).normalize(), [1.1, 0.85, 1]);
+  }
+
+  /* bordados: mejillas en punto relleno y la boca en hebra negra, siguiendo la superficie */
+  const cheekMat = new THREE.MeshStandardMaterial({ color: '#E8915A', roughness: 0.95 });
+  const mouthMat = new THREE.MeshStandardMaterial({ color: '#141416', roughness: 0.9 });
+  const surf = (x, y, lift) => { const h = onSurface(new THREE.Vector3(x, y, 3), new THREE.Vector3(0, 0, -1)); return h.p.addScaledVector(h.n, lift); };
+  for (const sx of [-1, 1]) {
+    for (let i = 0; i < 7; i++) {
+      const yy = 0.06 + (i - 3) * 0.022, w = 0.09 - Math.abs(i - 3) ** 1.6 * 0.011;
+      const cx = sx * 0.5;
+      frogG.add(yarnStrand([surf(cx - w, yy + 0.008, 0.01), surf(cx, yy, 0.014), surf(cx + w, yy - 0.008, 0.01)], 0.013, cheekMat, 30));
+    }
+  }
+  /* la hebra va un poco sobre el tejido para que los relieves no se coman un lado de la v */
+  /* la hebra se apoya sobre las crestas del tejido (lo más alto alrededor), igual a ambos lados, para que la v quede pareja */
+  const zAt = (x, y) => onSurface(new THREE.Vector3(x, y, 3), new THREE.Vector3(0, 0, -1)).p.z;
+  const front = (x, y) => {
+    let z = -9;
+    for (const sx of [x, -x]) for (let dx = -0.03; dx <= 0.031; dx += 0.015) for (let dy = -0.03; dy <= 0.031; dy += 0.015) z = Math.max(z, zAt(sx + dx, y + dy));
+    return new THREE.Vector3(x, y, z + 0.008);
+  };
+  const vTip = front(0, -0.03);
+  frogG.add(yarnStrand([front(-0.1, 0.05), front(-0.05, 0.01), vTip], 0.02, mouthMat));
+  frogG.add(yarnStrand([front(0.1, 0.05), front(0.05, 0.01), vTip], 0.02, mouthMat));
+
+  /* argollita metálica atornillada arriba, de donde cuelga la cadena */
+  const top = onSurface(new THREE.Vector3(0, 3, 0), new THREE.Vector3(0, -1, 0));
+  const metal = new THREE.MeshStandardMaterial({ color: '#cfd2d8', metalness: 1, roughness: 0.3 });
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.12, 12), metal);
+  pin.position.copy(top.p).add(new THREE.Vector3(0, 0.02, 0)); frogG.add(pin);
+  const eyelet = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.024, 10, 28), metal);
+  eyelet.position.copy(top.p).add(new THREE.Vector3(0, 0.155, 0)); eyelet.rotation.y = Math.PI / 2; frogG.add(eyelet);
+
+  frogG.userData.skins = skins;
+  frogG.userData.hangY = top.p.y + 0.22;   /* dónde pasa el eslabón por la argollita */
+  return frogG;
+}
+
+const metalMat = new THREE.MeshStandardMaterial({ color: '#cfd2d8', metalness: 1, roughness: 0.3 });
+const FROG_COLORS = [['Verde', '#7FB23B'], ['Menta', '#9DD3B2']];
+const frog = buildCrochetFrog(FROG_COLORS[0][1]);
+/* ---------- llavero: física al estilo "spring bones" de los videojuegos ----------
+   Verlet con paso fijo + restricciones de distancia resueltas por relajación (Jakobsen, Hitman) y
+   choques contra formas simples (una cápsula para la botella), como hacen los sistemas de jiggle/spring bones.
+   La argolla se apoya encima del asa y se desliza por ella si la botella se inclina (con roce estático y dinámico); de su fondo cuelgan tiras: eslabones de cadena (se doblan, no se estiran)
+   y al final un charm con su peso. Para sumar otro charm: addCharm({ mesh, hangY, radius, links }). */
+const charm = new THREE.Group(); charm.visible = false; scene.add(charm);
+const RING_R = 0.4, WIRE = 0.045;
+let BAR = 0.15, RING_IN = 2 * RING_R - BAR - WIRE;   /* BAR: medio grosor del asa; RING_IN: del centro del asa al fondo de la argolla */
+const ringMesh = new THREE.Mesh(new THREE.TorusGeometry(RING_R, WIRE, 12, 48), metalMat);
+charm.add(ringMesh);
+const LINK_LEN = 0.3;
+const linkGeo = (() => {
+  const pts = Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return new THREE.Vector3(Math.cos(a) * 0.075, Math.sin(a) * (LINK_LEN * 0.62), 0); });
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 36, 0.03, 8, true);
+})();
+
+/* gravedad real: el termo mide ~9,3 cm de diámetro (radio 1,9), o sea 1 unidad ≈ 2,45 cm y g = 981 / 2,45 ≈ 400 u/s².
+   Siempre apunta hacia abajo de la pantalla: la botella no cae, solo lo que cuelga. */
+const GRAV = 400, AIR = 0.9, H = 1 / 480, ITER = 8;   /* roce con el aire (por segundo), paso fijo y pasadas del solver */
+const V3n = () => new THREE.Vector3();
+const ring = { p: V3n(), q: V3n(), A: V3n(), T: new THREE.Vector3(1, 0, 0), axis: new THREE.Vector3(1, 0, 0), s: 0, sv: 0, n: V3n(), hit: false };
+const MU_S = 0.3, MU_K = 0.2;   /* roce de la argolla contra el asa: el estático la deja quieta si la inclinación es poca */
+const strands = [];
+/* el charm es un cuerpo rígido: su argollita, su centro y su base forman una línea que no se dobla.
+   Centro y base chocan por separado, así que si la base topa con la botella, el charm se ladea desde la argollita. */
+function addCharm({ mesh, hangY, radius, foot, footRadius, links = 4 }) {
+  const n = links + 2;   /* puntos de la cadena + centro + base del charm */
+  const st = {
+    mesh, links, foot, hangY, p: Array.from({ length: n }, V3n), q: Array.from({ length: n }, V3n),
+    inv: [...Array(links).fill(1), 0.25, 0.25], rad: [...Array(links).fill(0.05), radius, footRadius],
+    n: Array.from({ length: n }, V3n), hit: Array(n).fill(false),
+    linkMeshes: Array.from({ length: links }, () => new THREE.Mesh(linkGeo, metalMat)), face: new THREE.Quaternion()
+  };
+  charm.add(mesh, ...st.linkMeshes);
+  strands.push(st); return st;
+}
+/* distancia exacta (para las partes rígidas) */
+function sameDist(a, b, L, wa, wb) {
+  tmp.copy(b).sub(a); const d = tmp.length() || 1e-6;
+  const k = (d - L) / d / (wa + wb);
+  a.addScaledVector(tmp, wa * k); b.addScaledVector(tmp, -wb * k);
+}
+addCharm({ mesh: frog, hangY: frog.userData.hangY, radius: 0.46, foot: 0.32, footRadius: 0.36, links: 4 });
+
+const tmp = V3n(), tmp2 = V3n(), tmp3 = V3n(), invM = new THREE.Matrix4(), outW = new THREE.Vector3(0, 0, 1);
+const anchorLocal = () => (active.attach && active.attach()) || null;
+let strapPrev = [], strapNow = [], strapStep = [], strapLen = 0;
+/* el asa (en coordenadas del termo) pasada al mundo en este cuadro */
+function strapWorld(out) {
+  const a = anchorLocal(); if (!a) return false;
+  grab.updateMatrixWorld(true);
+  while (out.length < a.pts.length) out.push(V3n());
+  out.length = a.pts.length;
+  a.pts.forEach((p, i) => out[i].copy(p).applyMatrix4(thermos.matrixWorld));
+  const mid = a.pts[a.pts.length >> 1];
+  tmp.set(mid.x, 0, mid.z).normalize(); if (tmp.lengthSq() < 0.5) tmp.set(0, 0, 1);
+  outW.copy(tmp).transformDirection(thermos.matrixWorld);
+  return true;
+}
+/* punto y dirección del asa a una distancia s medida a lo largo de ella */
+function strapAt(pts, s, outA, outT) {
+  let acc = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const L = pts[i].distanceTo(pts[i + 1]);
+    if (s <= acc + L || i === pts.length - 2) {
+      const u = Math.min(1, Math.max(0, (s - acc) / L));
+      outA.copy(pts[i]).lerp(pts[i + 1], u); outT.copy(pts[i + 1]).sub(pts[i]).normalize(); return;
+    }
+    acc += L;
+  }
+}
+const lengthOf = (pts) => pts.reduce((t, p, i) => (i ? t + p.distanceTo(pts[i - 1]) : 0), 0);
+/* la botella como una cápsula (cuerpo redondeado arriba y abajo): las normales son suaves y nada se queda pegado de lado */
+let capTop = 10;
+function collide(p, q, rad, nOut) {
+  tmp.copy(p).applyMatrix4(invM);
+  const R = 2.0 + rad, y0 = 1.0, y1 = capTop - 1.0;
+  const cy = Math.min(y1, Math.max(y0, tmp.y));
+  let dx = tmp.x, dy = tmp.y - cy, dz = tmp.z, d = Math.hypot(dx, dy, dz);
+  if (d >= R) return false;
+  if (d < 1e-5) { dx = 0; dy = 0; dz = 1; d = 1; }
+  const k = R / d; tmp.set(dx * k, cy + dy * k, dz * k);
+  tmp.applyMatrix4(thermos.matrixWorld).sub(p);   /* se corrige por proyección, sin inventar velocidad */
+  p.add(tmp); q.add(tmp);
+  nOut.set(dx, dy, dz).normalize().transformDirection(thermos.matrixWorld);
+  return true;
+}
+/* al tocar la botella: no rebota hacia adentro y pierde un poco de velocidad al deslizar (una vez por paso) */
+function friction(p, q, n) {
+  const v = tmp.copy(p).sub(q), vn = v.dot(n);
+  const vt = tmp2.copy(v).addScaledVector(n, -vn).multiplyScalar(0.96);
+  q.copy(p).sub(vt).addScaledVector(n, -Math.max(0, vn));
+}
+/* restricción de cadena: los puntos no se alejan más que el largo, pero sí se pueden acercar (se dobla) */
+function maxDist(a, b, L, wa, wb) {
+  tmp.copy(b).sub(a); const d = tmp.length();
+  if (d <= L || wa + wb === 0) return;
+  const k = (d - L) / d / (wa + wb);
+  a.addScaledVector(tmp, wa * k); b.addScaledVector(tmp, -wb * k);
+}
+function integrate(p, q) {
+  const damp = 1 - AIR * H;
+  const vx = (p.x - q.x) * damp, vy = (p.y - q.y) * damp, vz = (p.z - q.z) * damp;
+  q.copy(p); p.x += vx; p.y += vy - GRAV * H * H; p.z += vz;
+}
+function substep(f) {
+  strapNow.forEach((v, i) => strapStep[i].copy(strapPrev[i]).lerp(v, f));
+  /* la argolla corre por el asa: avanza hacia donde cuelga, con roce estático y dinámico, y se frena en los extremos */
+  strapAt(strapStep, ring.s, ring.A, ring.T);
+  const dh = tmp.copy(ring.p).sub(ring.A), dl = dh.length();
+  if (dl > 1e-4) {
+    const gt = dh.dot(ring.T) / dl, gn = Math.sqrt(Math.max(0, 1 - gt * gt));
+    if (Math.abs(ring.sv) < 0.05 && Math.abs(gt) < MU_S * gn) ring.sv = 0;
+    else {
+      const dir = Math.abs(ring.sv) > 1e-4 ? Math.sign(ring.sv) : Math.sign(gt);
+      ring.sv += H * GRAV * 0.5 * (gt - dir * MU_K * gn);
+      if (Math.sign(ring.sv) !== dir && Math.abs(gt) < MU_S * gn) ring.sv = 0;
+    }
+  }
+  ring.s += ring.sv * H;
+  const sMin = 0.3, sMax = strapLen - 0.3;
+  if (ring.s < sMin) { ring.s = sMin; ring.sv = 0; } else if (ring.s > sMax) { ring.s = sMax; ring.sv = 0; }
+  strapAt(strapStep, ring.s, ring.A, ring.T);
+  integrate(ring.p, ring.q);
+  strands.forEach((st) => st.p.forEach((p, i) => integrate(p, st.q[i])));
+  ring.hit = false; strands.forEach((st) => st.hit.fill(false));
+  for (let it = 0; it < ITER; it++) {
+    /* argolla: su fondo no se aleja del asa más que su tamaño, y se ladea hasta un límite (el asa la atraviesa) */
+    tmp.copy(ring.p).sub(ring.A);
+    const along = tmp.dot(ring.T), lim = 0.6 * tmp.length();
+    if (Math.abs(along) > lim) tmp.addScaledVector(ring.T, Math.sign(along) * lim - along);
+    if (tmp.length() > RING_IN) tmp.setLength(RING_IN);
+    ring.p.copy(ring.A).add(tmp);
+    strands.forEach((st) => {
+      const P = st.p, L = st.links, w = st.inv;
+      let prev = ring.p, wPrev = 0.5;
+      for (let i = 0; i < L; i++) { maxDist(prev, P[i], LINK_LEN, wPrev, w[i]); prev = P[i]; wPrev = w[i]; }
+      /* charm rígido: argollita–centro, centro–base y argollita–base */
+      sameDist(P[L - 1], P[L], st.hangY, w[L - 1], w[L]);
+      sameDist(P[L], P[L + 1], st.foot, w[L], w[L + 1]);
+      sameDist(P[L - 1], P[L + 1], st.hangY + st.foot, w[L - 1], w[L + 1]);
+    });
+    if (collide(ring.p, ring.q, 0.05, ring.n)) ring.hit = true;
+    strands.forEach((st) => st.p.forEach((p, i) => { if (collide(p, st.q[i], st.rad[i], st.n[i])) st.hit[i] = true; }));
+  }
+  if (ring.hit) friction(ring.p, ring.q, ring.n);
+  strands.forEach((st) => st.p.forEach((p, i) => { if (st.hit[i]) friction(p, st.q[i], st.n[i]); }));
+}
+let needReset = false, acc = 0;
+function stepCharm(dt) {
+  if (!charm.visible) return;
+  /* se acomoda con la pose que la botella tiene en este cuadro, para no partir con un tirón */
+  if (needReset) { needReset = false; resetCharm(); return; }
+  if (!strapWorld(strapNow)) return;
+  if (strapPrev.length !== strapNow.length) strapPrev = strapNow.map((v) => v.clone());
+  invM.copy(thermos.matrixWorld).invert();
+  /* paso fijo ("fix your timestep"): la física no cambia si el celular va a 30 o a 120 cuadros por segundo */
+  acc += Math.min(dt, 0.1);
+  const n = Math.min(64, Math.floor(acc / H)); acc -= n * H; if (acc > H) acc = 0;
+  for (let s = 0; s < n; s++) substep((s + 1) / n);
+  strapNow.forEach((v, i) => strapPrev[i].copy(v));
+  placeCharm(dt);
+}
+const bas = new THREE.Matrix4(), Z = new THREE.Vector3(0, 0, 1), tq = new THREE.Quaternion();
+const TWIST_K = 14, TWIST_C = 1.6;   /* resorte de torsión de la cadena (oscila un par de veces antes de calmarse) */
+function orient(mesh, a, b, hint) {
+  const dir = tmp2.copy(b).sub(a); if (dir.lengthSq() < 1e-8) dir.set(0, -1, 0); dir.normalize();
+  const z = tmp3.copy(hint).addScaledVector(dir, -hint.dot(dir));
+  if (z.lengthSq() < 1e-6) z.set(1, 0, 0).addScaledVector(dir, -dir.x);
+  z.normalize();
+  bas.makeBasis(tmp.crossVectors(dir, z), dir, z); mesh.quaternion.setFromRotationMatrix(bas);
+  mesh.position.copy(a).add(b).multiplyScalar(0.5);
+}
+function placeCharm(dt) {
+  /* argolla: el asa la atraviesa, así que su eje queda casi en la dirección de la barra */
+  const d = tmp.copy(ring.p).sub(ring.A); if (d.lengthSq() < 1e-8) d.set(0, -1, 0); d.normalize();
+  const ax = tmp2.copy(ring.T).addScaledVector(d, -ring.T.dot(d));
+  if (ax.lengthSq() > 1e-6) ring.axis.lerp(ax.normalize(), 0.5).normalize();
+  ringMesh.quaternion.setFromUnitVectors(Z, ring.axis);
+  ringMesh.position.copy(ring.A).addScaledVector(d, RING_R - BAR - WIRE);   /* apoyada encima del asa, no metida en ella */
+  const ringBottom = V3n().copy(ring.A).addScaledVector(d, RING_IN);
+  strands.forEach((st) => {
+    let prev = ringBottom, hint = ring.axis.clone();
+    st.linkMeshes.forEach((m, i) => {
+      orient(m, prev, st.p[i], hint);
+      hint = V3n().crossVectors(V3n().copy(st.p[i]).sub(prev), hint).normalize();   /* cada eslabón gira 90° respecto del anterior */
+      prev = st.p[i];
+    });
+    /* el charm cuelga desde su argollita: el "arriba" lo manda la cadena; hacia dónde mira, con algo de atraso */
+    const L = st.links, last = st.p[L], up = V3n().copy(st.p[L - 1]).sub(st.p[L + 1]).normalize();
+    /* giro sobre su propio eje, con inercia: la cadena hace de resorte de torsión suave hacia una posición de reposo
+       que va pegada a la botella (al frente de la botella y un poco hacia afuera). Si giras la botella, la ranita la sigue
+       con atraso y se pasa un poco; si está apoyada en la botella, la espalda tiende a quedar contra ella. */
+    const rest = V3n().set(Math.sin(-spin.rotation.y), 0, Math.cos(-spin.rotation.y)).transformDirection(thermos.matrixWorld).multiplyScalar(0.7).addScaledVector(outW, 0.3);
+    if (st.hit[L] || st.hit[L + 1]) rest.normalize().lerp(st.hit[L + 1] ? st.n[L + 1] : st.n[L], 0.6);
+    rest.addScaledVector(up, -rest.dot(up)).normalize();
+    if (!st.dir) { st.dir = rest.clone(); st.w = 0; }
+    st.dir.addScaledVector(up, -st.dir.dot(up)).normalize();
+    const err = Math.atan2(V3n().crossVectors(st.dir, rest).dot(up), st.dir.dot(rest));
+    const h = Math.min(dt, 1 / 30);
+    st.w += (TWIST_K * err - TWIST_C * st.w) * h;
+    st.dir.applyAxisAngle(up, st.w * h);
+    bas.makeBasis(V3n().crossVectors(up, st.dir), up, st.dir); st.face.setFromRotationMatrix(bas);
+    st.mesh.quaternion.copy(st.face); st.mesh.position.copy(last);
+  });
+}
+function resetCharm() {
+  if (!strapWorld(strapNow)) return;
+  const a = anchorLocal();
+  BAR = a.bar; RING_IN = 2 * RING_R - BAR - WIRE; capTop = a.top; acc = 0;
+  strapPrev = strapNow.map((v) => v.clone()); strapStep = strapNow.map((v) => v.clone());
+  strapLen = lengthOf(strapNow); ring.s = strapLen / 2; ring.sv = 0;
+  strapAt(strapNow, ring.s, ring.A, ring.T);
+  invM.copy(thermos.matrixWorld).invert();
+  ring.p.copy(ring.A).add(V3n().set(0, -RING_IN, 0)); ring.q.copy(ring.p);
+  strands.forEach((st, k) => {
+    let y = ring.p.y;
+    const lens = [...Array(st.links).fill(LINK_LEN), st.hangY, st.foot];
+    st.p.forEach((p, i) => { y -= lens[i]; p.set(ring.p.x + k * 0.05, y, ring.p.z).addScaledVector(outW, 0.5); st.q[i].copy(p); });
+    st.face.identity(); st.dir = null; st.w = 0;
+  });
+  for (let i = 0; i < 960; i++) substep(1);   /* 2 segundos para que se asiente colgando antes de mostrarse */
+  placeCharm(1);
+}
+let charmOn = true;
+function refreshCharm() {
+  const ok = !!anchorLocal(), on = charmOn && ok;
+  charm.visible = on;
+  $('charmMsg').textContent = !ok ? 'Esta tapa no tiene argolla para colgarlo. Prueba con la Rosca o con los otros modelos.' : '';
+  if (on) needReset = true;
+}
+onModelChange = refreshCharm;
+
+segment($('charmSeg'), [['si', 'Ranita'], ['no', 'Sin llavero']], (v) => { charmOn = v === 'si'; refreshCharm(); }, 0);
+swatches($('charmColors'), FROG_COLORS, (c) => frog.userData.skins.forEach((m) => m.color.set(c)), 0);
+refreshCharm();
+
+
+/* ---------- hoja de opciones en el celular: se arrastra desde la manija o se abre con un toque ---------- */
+{
+  const panel = $('panel'), grip = $('grip'), mq = matchMedia('(max-width:760px)');
+  let sd = null;
+  const setOpen = (o) => { panel.classList.toggle('open', o); grip.setAttribute('aria-expanded', o); $('gripTxt').textContent = o ? 'Desliza hacia abajo' : 'Desliza hacia arriba'; if (!o) panel.scrollTop = 0; };
+  const closedY = () => panel.offsetHeight - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--peek'));
+  grip.addEventListener('pointerdown', (e) => {
+    if (!mq.matches) return;
+    sd = { y: e.clientY, t: performance.now(), base: panel.classList.contains('open') ? 0 : closedY(), moved: false, last: e.clientY, lt: performance.now(), v: 0 };
+    grip.setPointerCapture(e.pointerId); panel.classList.add('dragging');
+  });
+  grip.addEventListener('pointermove', (e) => {
+    if (!sd) return;
+    const dy = e.clientY - sd.y; if (Math.abs(dy) > 4) sd.moved = true;
+    const now = performance.now(); sd.v = (e.clientY - sd.last) / Math.max(1, now - sd.lt); sd.last = e.clientY; sd.lt = now;
+    const y = Math.min(closedY(), Math.max(0, sd.base + dy));
+    panel.style.transform = `translateY(${y}px)`;
+  });
+  const end = (e) => {
+    if (!sd) return;
+    panel.classList.remove('dragging'); panel.style.transform = '';
+    if (!sd.moved) setOpen(!panel.classList.contains('open'));
+    else {
+      const y = Math.min(closedY(), Math.max(0, sd.base + e.clientY - sd.y));
+      /* decide por la velocidad del gesto, y si fue lento, por dónde quedó */
+      setOpen(Math.abs(sd.v) > 0.45 ? sd.v < 0 : y < closedY() / 2);
+    }
+    sd = null;
+  };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+const modelSeg = $('modelSeg'), modelMsg = $('modelMsg');
+MODELS.forEach((def, i) => {
+  const b = document.createElement('button'); b.textContent = def.name; b.setAttribute('aria-pressed', i === 0);
+  b.addEventListener('click', async () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    b.disabled = true; modelMsg.textContent = def.url && !loaded[def.id] ? 'Cargando el modelo…' : '';
+    try {
+      await selectModel(def);
+      modelSeg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      modelMsg.textContent = '';
+      if (def.credit) {
+        modelMsg.append('Modelo: ');
+        const a = document.createElement('a'); a.href = def.credit.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = def.credit.text;
+        modelMsg.append(a);
+      }
+    } catch (err) { modelMsg.textContent = 'No pude cargar este modelo.'; }
+    b.disabled = false;
+  });
+  modelSeg.appendChild(b);
+});
+modelSeg.children[2].click();
+
+
+/* ---------- copiar el diseño: stickers (qué son, dónde están, tamaño y giro) y cómo está armado el termo ---------- */
+const hex = (c) => '#' + c.getHexString().toUpperCase();
+function designText() {
+  const small = (c) => { const k = Math.min(1, 200 / Math.max(c.width, c.height)), o = cv(Math.round(c.width * k), Math.round(c.height * k)); o.getContext('2d').drawImage(c, 0, 0, o.width, o.height); return o.toDataURL('image/png'); };
+  const r = (n, d = 3) => +n.toFixed(d);
+  const data = {
+    modelo: activeId, colorCuerpo: hex(bodyMat.color), acabado: finishKey, colorTapa: hex(lidMat.color), tapa: lidType, base: baseType,
+    laboratorio: LAB,
+    llavero: charmOn ? { charm: 'ranita', color: hex(frog.userData.skins[0].color) } : null,
+    stickers: stickers.map((s) => {
+      const src = s.canvas._src || { tipo: 'imagen' };
+      return { ...src, ...(src.tipo === 'imagen' ? { datos: small(s.canvas) } : {}), theta: r(s.theta), y: r(s.y), tamano: r(s.size), giro: r(s.rot) };
+    })
+  };
+  return 'DISEÑO TERMO\n' + JSON.stringify(data, null, 1);
+}
+$('copyDesign').addEventListener('click', async () => {
+  const txt = designText();
+  $('designTxt').value = txt;
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) { /* el navegador no dejó copiar directo */ }
+  $('copyMsg').textContent = ok ? 'Copiado. Pégamelo en el chat.' : '';
+  if (!ok) { $('designBox').classList.remove('hide'); $('designTxt').focus(); $('designTxt').select(); }
+});
+$('designClose').addEventListener('click', () => $('designBox').classList.add('hide'));
+
+/* ---------- laboratorio: perillas del material de los stickers y de la luz ---------- */
+const LAB_FIELDS = [
+  ['Efecto (cuánto)', 'holo', 0, 1, 0.01], ['Arcoíris', 'rainbow', 0, 1, 0.01], ['Contraste de bandas', 'bands', 0.3, 4, 0.05], ['Frecuencia del arcoíris', 'freq', 0.1, 2, 0.01], ['Cambio con el ángulo', 'angle', 0, 6, 0.05],
+  ['Destello', 'glint', 0, 2.5, 0.05], ['Luz propia del holo', 'holoGlow', 0, 1.2, 0.01], ['Lisura del holo', 'holoRough', 0.05, 1, 0.01, true],
+  ['Lisura del vinilo', 'vinylRough', 0.1, 1, 0.01, true], ['Luz propia del vinilo', 'vinylGlow', 0, 0.8, 0.01], ['Reflejos del entorno', 'reflect', 0, 1.5, 0.01],
+  ['Luz principal', 'light', 0, 3.5, 0.05], ['Dirección de la luz', 'lightDir', -180, 180, 1], ['Exposición', 'exposure', 0.5, 1.8, 0.01]
+];
+const labInputs = {};
+LAB_FIELDS.forEach(([label, k, min, max, step, inv]) => {
+  const f = document.createElement('div'); f.className = 'field';
+  const span = document.createElement('span'); span.textContent = label;
+  const inp = document.createElement('input'); Object.assign(inp, { type: 'range', min, max, step }); inp.setAttribute('aria-label', label);
+  /* "lisura" es lo contrario de rugosidad: más a la derecha, más brillante */
+  const toUI = (v) => (inv ? min + max - v : v), fromUI = (v) => (inv ? min + max - v : v);
+  inp.value = toUI(LAB[k]);
+  inp.addEventListener('input', () => { LAB[k] = fromUI(+inp.value); applyLab(); });
+  labInputs[k] = { inp, toUI };
+  f.append(span, inp); $('labFields').appendChild(f);
+});
+$('labReset').addEventListener('click', () => {
+  Object.assign(LAB, LAB_DEFAULT); applyLab();
+  Object.entries(labInputs).forEach(([k, { inp, toUI }]) => { inp.value = toUI(LAB[k]); });
+});
+$('labCopy').addEventListener('click', async () => {
+  const txt = 'AJUSTES LABORATORIO\n' + JSON.stringify(LAB, null, 1);
+  try { await navigator.clipboard.writeText(txt); $('labMsg').textContent = 'Copiado. Pégamelo en el chat.'; }
+  catch (e) { $('designTxt').value = txt; $('designBox').classList.remove('hide'); $('designTxt').select(); }
+});
+applyLab();
+
+const facing = () => { const p = toLocal(camera.position); return Math.atan2(p.x, p.z); };
+let placed = 0;
+function addAtView(c, size) {
+  const n = placed++;
+  createSticker({ canvas: c, size, theta: facing() + ((n % 5) - 2) * 0.42, y: 4.2 + ((n % 3) - 1) * 1.3, rot: 0 });
+}
+BUILTIN.forEach((b) => {
+  const btn = document.createElement('button'); btn.title = b.name; btn.setAttribute('aria-label', 'Agregar sticker: ' + b.name);
+  const img = new Image(); img.alt = ''; img.src = b.make().toDataURL(); btn.appendChild(img);
+  btn.addEventListener('click', () => addAtView(b.make(), 3));
+  $('thumbs').appendChild(btn);
+});
+
+/* stickers de mi portafolio (página Sobre mí): imágenes en stickers/, con su borde holográfico incluido */
+const PF = [['st-gc', 'Racional'], ['st-gn', 'Racional oscuro'], ['st-r2', 'Racional 2.0'], ['st-ul', 'Ulern'], ['st-uh', 'Mejor hecho que perfecto'],
+  ['st-ue', 'Modo estudio'], ['st-ai', 'Illustrator'], ['st-ps', 'Photoshop'], ['st-id', 'InDesign'], ['st-an', 'Analitic'], ['st-cx', 'Cortexia'],
+  ['st-pv', 'PUCV'], ['tool-claude', 'Claude'], ['tool-figma', 'Figma'], ['tool-useberry', 'Useberry'], ['tool-mobbin', 'Mobbin'], ['tool-github', 'GitHub'],
+  ['tool-slack', 'Slack'], ['tool-jira', 'Jira'], ['tool-granola', 'Granola'], ['tool-notion', 'Notion'], ['tool-bigquery', 'BigQuery']];
+const PF_PLAIN = new Set(['st-gc', 'st-uh', 'st-ue']);   /* estos no son holográficos */
+const pfImgs = {};
+const loadImg = (src) => pfImgs[src] || (pfImgs[src] = new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; }));
+async function pfCanvas(file) {
+  const img = await loadImg(`stickers/${file}.png`);
+  const c = cv(img.naturalWidth + 8, img.naturalHeight + 8); c.getContext('2d').drawImage(img, 4, 4);
+  c._src = { tipo: 'portafolio', archivo: file };
+  if (!PF_PLAIN.has(file)) {
+    const m = await loadImg(`stickers/${file}.holo.png`);
+    const mc = cv(c.width, c.height), x = mc.getContext('2d');
+    x.fillStyle = '#000'; x.fillRect(0, 0, mc.width, mc.height); x.drawImage(m, 4, 4);
+    c._holo = mc;
+  }
+  return c;
+}
+PF.forEach(([file, name]) => {
+  const btn = document.createElement('button'); btn.title = name; btn.setAttribute('aria-label', 'Agregar sticker: ' + name);
+  const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.src = `stickers/${file}.png`; btn.appendChild(img);
+  btn.addEventListener('click', async () => { try { addAtView(await pfCanvas(file), 3); } catch (e) { /* no cargó la imagen */ } });
+  $('thumbsPf').appendChild(btn);
+});
+
+let pill = 0;
+PILLS.forEach((p, i) => {
+  const b = document.createElement('button'); b.className = 'sw'; b.style.background = p.bg; b.setAttribute('aria-label', 'Color de fondo ' + (i + 1));
+  b.setAttribute('aria-pressed', i === 0);
+  b.addEventListener('click', () => { $('txtColors').querySelectorAll('.sw').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); pill = i; });
+  $('txtColors').appendChild(b);
+});
+function addText() {
+  const t = $('txtIn').value.trim(); if (!t) return;
+  const p = PILLS[pill], c = textCanvas(t, p.bg, p.fg);
+  addAtView(c, Math.min(4.8, 1.6 * c.width / c.height));
+}
+$('txtAdd').addEventListener('click', addText);
+$('txtIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') addText(); });
+
+$('file').addEventListener('change', (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => { const c = photoCanvas(img); c._src = { tipo: 'imagen' }; addAtView(c, 3); URL.revokeObjectURL(url); };
+  img.src = url; e.target.value = '';
+});
+
+let moving = !reduced;
+$('spin').setAttribute('aria-pressed', moving);
+$('spin').addEventListener('click', (e) => {
+  moving = !moving; e.currentTarget.setAttribute('aria-pressed', moving);
+});
+$('photo').addEventListener('click', () => {
+  const was = frame.visible; frame.visible = false;
+  renderer.render(scene, camera);
+  const out = cv(canvas.width, canvas.height), x = out.getContext('2d');
+  const cs = getComputedStyle(document.documentElement);
+  const g = x.createRadialGradient(out.width / 2, out.height * 0.4, 10, out.width / 2, out.height * 0.4, out.width * 0.7);
+  g.addColorStop(0, cs.getPropertyValue('--stage1').trim() || '#f8f8fc');
+  g.addColorStop(1, cs.getPropertyValue('--stage2').trim() || '#d9deea');
+  x.fillStyle = g; x.fillRect(0, 0, out.width, out.height); x.drawImage(canvas, 0, 0);
+  frame.visible = was;
+  $('shotImg').src = out.toDataURL('image/png');
+  $('shot').classList.remove('hide');
+});
+$('shotClose').addEventListener('click', () => $('shot').classList.add('hide'));
+
+/* ---------- tamaño y bucle ---------- */
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage); resize();
+if (reduced) controls.enableDamping = false;
+if (HERO) controls.enabled = false;   /* sin zoom: la rueda del mouse sigue bajando la página */
+
+/* movimiento: de frente y derecha, con un flote suave; los giros los hace la persona */
+const clock = new THREE.Clock();
+let t = 0, spinA = 0.5, m = reduced ? 0 : 1;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05); t += dt;
+  const target = moving && !selected && !drag ? 1 : 0;
+  m += (target - m) * Math.min(1, dt * 2.2);
+  rig.rotation.set(0, 0, 0);
+  rig.position.set(0, m * 0.22 * Math.sin(t * 0.9), 0);
+  dust.rotation.y += dt * 0.012;
+  if (dirty) { rebuild(dirty); dirty = null; }
+  stepGrab(dt);
+  controls.update();
+  stepCharm(dt);
+  updateHoloLight();
+  renderer.render(scene, camera);
+});
+
+/* ---------- stickers de ejemplo ---------- */
+try { await document.fonts.load('700 120px "DM Sans"'); } catch (e) { /* sigue con la fuente de respaldo */ }
+scene.updateMatrixWorld(true);
+const f0 = facing();
+/* diseño inicial: stickers de mi portafolio [archivo, tamaño, giro desde el frente, alto, rotación] */
+const START = [
+  /* fila de arriba: cinco, repartidos en toda la vuelta */
+  ['st-r2', 2.6, 0, 6.55, -0.06], ['st-ai', 1.6, 1.26, 6.6, 0.12], ['tool-github', 1.65, 2.51, 6.5, -0.1],
+  ['st-gn', 2.5, -2.51, 6.45, 0.08], ['tool-claude', 1.65, -1.26, 6.6, -0.12],
+  /* fila del medio: cinco, corridos medio paso */
+  ['st-pv', 2.05, 0.63, 4.4, 0.14], ['tool-figma', 1.4, 1.88, 4.5, 0.1], ['st-ul', 2.8, 3.14, 4.45, 0.05],
+  ['tool-granola', 1.6, -1.88, 4.35, -0.12], ['st-gc', 2.5, -0.63, 4.4, -0.1],
+  /* fila de abajo: cuatro */
+  ['st-uh', 1.95, -0.05, 2.25, 0.15], ['tool-mobbin', 1.75, 1.57, 2.3, -0.14], ['st-ue', 1.85, 3.14, 2.2, -0.08],
+  ['tool-notion', 1.6, -1.57, 2.25, 0.1]
+];
+const startCanvases = await Promise.all(START.map(([f]) => pfCanvas(f).catch(() => null)));
+if (HERO) await selectModel(MODELS[2]).catch(() => {});
+START.forEach(([, size, th, y, rot], i) => { if (startCanvases[i]) createSticker({ canvas: startCanvases[i], size: size * 1.15, theta: f0 + th, y, rot, select: false }); });
+$('status').remove();
+if (HERO) requestAnimationFrame(() => requestAnimationFrame(() => canvas.classList.add('ready')));
+</script>
+</body>
+</html>

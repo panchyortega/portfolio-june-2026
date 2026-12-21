@@ -12,6 +12,7 @@
   import HeroDesk from '$lib/components/HeroDesk.svelte';
   import ProjectRow from '$lib/components/ProjectRow.svelte';
   import HeroClasico from '$lib/components/HeroClasico.svelte';
+  import HeroTermo from '$lib/components/HeroTermo.svelte';
   import { heroVersion } from '$lib/stores/heroVersion.js';
 
   // Propuesta 'minimo': el hero mantiene el texto y deja solo la foto, el cursor y los dos
@@ -25,7 +26,7 @@
   const MIN_H = '640px';
   const MIN_H_MOBILE = '590px';
   let projects = $derived(localizedProjects($lang));
-  let enColumna = $derived($heroVersion === 'columna' || $heroVersion === 'minimo');
+  let enColumna = $derived($heroVersion === 'columna' || $heroVersion === 'minimo' || $heroVersion === 'termo');
 </script>
 
 <svelte:head>
@@ -33,7 +34,9 @@
   <meta name="description" content={$t('site.description')} />
 </svelte:head>
 
-{#if $heroVersion === 'clasico'}
+{#if $heroVersion === 'termo'}
+  <HeroTermo />
+{:else if $heroVersion === 'clasico'}
   <HeroClasico />
 {:else if $heroVersion === 'minimo'}
   <HeroDesk textWidth={COL} only={MIN_OBJS} layout={MIN_LAYOUT} height={MIN_H} heightMobile={MIN_H_MOBILE} textTop="56.9%" textTopMobile="47.8%" minScale={0.8} flowMobile />
