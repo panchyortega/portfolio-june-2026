@@ -77,11 +77,13 @@
     padding: 24px var(--spacing-gutter) 8px;
     min-height: clamp(560px, calc(100svh - var(--nav-height)), 760px);
     display: grid;
-    /* texto y termo como un solo grupo centrado en la pantalla (el termo ocupa una columna angosta, del ancho de la botella) */
-    grid-template-columns: minmax(0, 580px) minmax(0, 380px);
-    justify-content: center;
+    /* el grupo mide lo mismo que la columna de proyectos de abajo (880px, COL_PROYECTOS en routes/+page.svelte) y va centrado:
+       el texto parte justo en el borde izquierdo de la columna y la botella queda contra el derecho */
+    grid-template-columns: minmax(0, 1fr) 340px;
+    width: min(100%, calc(880px + 2 * var(--spacing-gutter)));
+    box-sizing: border-box;
     align-items: center;
-    gap: 40px;
+    gap: 24px;
     color: var(--text-primary);
   }
   .line {
@@ -134,7 +136,7 @@
   }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; justify-content: stretch; min-height: 0; gap: 8px; padding-top: 32px; }
+    .hero { grid-template-columns: 1fr; width: auto; min-height: 0; gap: 8px; padding-top: 32px; }
     .termo { height: 460px; }
   }
   @media (max-width: 420px) {
