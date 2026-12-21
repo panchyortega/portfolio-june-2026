@@ -540,7 +540,8 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
     };
 
     /* bolitas de los ojos: se tejen desde arriba y quedan abiertas abajo para coserlas */
-    const eyeProf = [[0, 0.36], [0.12, 0.345], [0.195, 0.295], [0.235, 0.21], [0.245, 0.1], [0.235, 0]];
+    /* el borde baja y se mete en el cuerpo: así por detrás (donde la espalda se curva) no queda un hueco bajo el ojo */
+    const eyeProf = [[0, 0.36], [0.12, 0.345], [0.195, 0.295], [0.235, 0.21], [0.245, 0.1], [0.235, 0], [0.215, -0.1], [0.185, -0.2]];
     const eyeGeo = crochetPiece(eyeProf.map(([r, y]) => [r, y]), { s: S * 0.92, seed: 7, open: true }).geometry;
     const beadMatF = new THREE.MeshPhysicalMaterial({ color: '#070708', roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 });
     const eyes = [];
@@ -604,7 +605,6 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
 
   const metalMat = new THREE.MeshStandardMaterial({ color: '#cfd2d8', metalness: 1, roughness: 0.3 });
   const FROG_COLORS = [['Verde', '#7FB23B'], ['Menta', '#9DD3B2']];
-  const frog = buildCrochetFrog(FROG_COLORS[0][1]);
   /* ---------- llavero: física al estilo "spring bones" de los videojuegos ----------
      Verlet con paso fijo + restricciones de distancia resueltas por relajación (Jakobsen, Hitman) y
      choques contra formas simples (una cápsula para la botella), como hacen los sistemas de jiggle/spring bones.
@@ -647,7 +647,13 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
     const k = (d - L) / d / (wa + wb);
     a.addScaledVector(tmp, wa * k); b.addScaledVector(tmp, -wb * k);
   }
-  addCharm({ mesh: frog, hangY: frog.userData.hangY, radius: 0.46, foot: 0.32, footRadius: 0.36, links: 4 });
+  /* la ranita se teje después de mostrar la botella (tejerla toma un rato, sobre todo en el celular):
+     primero aparece el termo y la ranita se cuelga un momento después */
+  function armarRanita() {
+    const frog = buildCrochetFrog(FROG_COLORS[0][1]);
+    addCharm({ mesh: frog, hangY: frog.userData.hangY, radius: 0.46, foot: 0.32, footRadius: 0.36, links: 4 });
+    refreshCharm();
+  }
 
   const tmp = V3n(), tmp2 = V3n(), tmp3 = V3n(), invM = new THREE.Matrix4(), outW = new THREE.Vector3(0, 0, 1);
   const anchorLocal = () => (active.attach && active.attach()) || null;
@@ -926,8 +932,12 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
     const p = thermos.worldToLocal(camera.position.clone()), f0 = Math.atan2(p.x, p.z);
     START.forEach(([, size, th, y, rot], i) => { if (canvases[i]) addSticker(canvases[i], size * 1.15, f0 + th, y, rot); });
     applyLab();
-    refreshCharm();
-    requestAnimationFrame(() => requestAnimationFrame(() => { if (!alive) return; started = true; onReady(); }));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!alive) return;
+      started = true; onReady();
+      /* espera a que termine el fade de la botella para no trabarlo */
+      setTimeout(() => { if (alive) armarRanita(); }, 1000);
+    }));
   })().catch(() => onReady());
 
   return () => {
