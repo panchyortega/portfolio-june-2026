@@ -14,23 +14,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-/* diseño de los stickers: [archivo, tamaño, giro desde el frente, alto, rotación] — tres filas que dan la vuelta */
-const START = [
-  ['st-r2', 2.6, 0, 6.55, -0.06], ['st-ai', 1.6, 1.26, 6.6, 0.12], ['tool-github', 1.65, 2.51, 6.5, -0.1],
-  ['st-gn', 2.5, -2.51, 6.45, 0.08], ['tool-claude', 1.65, -1.26, 6.6, -0.12],
-  ['st-pv', 2.05, 0.63, 4.4, 0.14], ['tool-figma', 1.4, 1.88, 4.5, 0.1], ['st-ul', 2.8, 3.14, 4.45, 0.05],
-  ['tool-granola', 1.6, -1.88, 4.35, -0.12], ['st-gc', 2.5, -0.63, 4.4, -0.1],
-  ['st-uh', 1.95, -0.05, 2.25, 0.15], ['tool-mobbin', 1.75, 1.57, 2.3, -0.14], ['st-ue', 1.85, 3.14, 2.2, -0.08],
-  ['tool-notion', 1.6, -1.57, 2.25, 0.1]
-];
-const PLAIN = new Set(['st-gc', 'st-uh', 'st-ue']);   /* sin borde metálico */
-
-/* descarga el modelo y los stickers apenas se puede (el termo se arma después, cuando el texto terminó de entrar);
-   después el armado los toma del caché del navegador */
-const archivos = (base) => [`${base}/termo/models/flask-32oz.glb`, ...START.flatMap(([f]) => [`${base}/termo/stickers/${f}.webp`, ...(PLAIN.has(f) ? [] : [`${base}/termo/stickers/${f}.holo.webp`])])];
-export function precargarTermo(base = '') {
-  archivos(base).forEach((u) => fetch(u).catch(() => {}));
-}
+import { START, PLAIN } from './archivos.js';
 /* el asa del flask como línea (en coordenadas del modelo, antes de girarlo FLASK_YAW) y el alto de la tapa */
 const STRAP = { top: 10.45, bar: 0.18, pts: [[-1.05, 10.18, -2.15], [-0.9, 10.18, -2.38], [-0.6, 10.18, -2.58], [-0.3, 10.18, -2.65], [0, 10.18, -2.67], [0.3, 10.18, -2.65], [0.6, 10.18, -2.58], [0.9, 10.18, -2.38], [1.05, 10.18, -2.15]] };
 const FLASK_YAW = -Math.PI / 2;
@@ -213,7 +197,7 @@ const SURF = {
   '0,3,0,0,-1,0': [0, 0.432752, 0, -0.205732, 0.899394, -0.3857]
 };
 
-export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
+export function mountTermo(host, { base = '', onReady = () => {}, onGrab = () => {} } = {}) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* el canvas se sale de la columna (BLEED por lado) para que la ranita, al balancearse, nunca se corte en un borde;
      no recibe clics: el arrastre se toma sobre la columna (host) */
@@ -223,7 +207,7 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
   host.appendChild(canvas);
   host.style.touchAction = 'pan-y';
   const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-  let alive = true, started = false;   /* started: ya se ve; recién ahí parte a girar sola, desde la pose inicial */
+  let alive = true, mostrando = false, ranitaLista = false;   /* mostrando: ya se ve; hasta entonces el termo se arma pero no se dibuja */
 
   /* ---------- escena ---------- */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -263,7 +247,7 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
 
   /* ---------- materiales y grupos ---------- */
   /* pintura en polvo mate: no es metal (con metal el blanco se veía gris y sucio) */
-  const bodyMat = new THREE.MeshPhysicalMaterial({ color: '#F5F4F0', metalness: 0, roughness: 0.62, clearcoat: 0 });
+  const bodyMat = new THREE.MeshPhysicalMaterial({ color: '#F3F1EC', metalness: 0, roughness: 0.62, clearcoat: 0 });
   const lidMat = new THREE.MeshStandardMaterial({ color: '#F2A3C2', roughness: 0.78, metalness: 0 });
   const steelMat = new THREE.MeshStandardMaterial({ color: '#CDD0D6', metalness: 1, roughness: 0.22 });
   /* base de silicona */
@@ -884,7 +868,7 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
     drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), touch: e.pointerType !== 'mouse', pending: e.pointerType !== 'mouse', id: e.pointerId };
     if (!drag.pending) start(e);
   };
-  const start = (e) => { drag.pending = false; vel.yaw = 0; back = null; try { host.setPointerCapture(drag.id); } catch (_) {} host.style.cursor = 'grabbing'; };
+  const start = (e) => { onGrab(); drag.pending = false; vel.yaw = 0; back = null; try { host.setPointerCapture(drag.id); } catch (_) {} host.style.cursor = 'grabbing'; };
   const onMove = (e) => {
     if (!drag) { if (e.pointerType === 'mouse') host.style.cursor = onBottle(e) ? 'grab' : ''; return; }
     if (drag.pending) {
@@ -910,7 +894,6 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
     if (!drag) {
       vel.yaw = Math.max(-9, Math.min(9, vel.yaw));
       view.yaw += vel.yaw * dt; vel.yaw *= Math.exp(-dt * 4);   /* sigue un poquito y se frena */
-      if (!reduced && started) view.yaw += dt * 0.32;            /* gira sola, despacio */
       if (!back && Math.abs(view.tilt) > 0.001) back = { from: view.tilt, t: 0, dur: 0.45 + 0.35 * Math.min(1, Math.abs(view.tilt) / TILT_MAX) };
       if (back) { back.t += dt; const k = Math.min(1, back.t / back.dur); view.tilt = back.from * (1 - easeInOut(k)); if (k >= 1) { view.tilt = 0; back = null; } }
     }
@@ -935,7 +918,7 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
   let visible = true;
   const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; clock.getDelta(); }); io.observe(host);
   renderer.setAnimationLoop(() => {
-    if (!visible) return;
+    if (!visible || !mostrando) return;
     const dt = Math.min(clock.getDelta(), 0.05); t += dt;
     rig.position.set(0, reduced ? 0 : 0.22 * Math.sin(t * 0.9), 0);
     stepGrab(dt);
@@ -944,26 +927,44 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
     renderer.render(scene, camera);
   });
 
-  /* ---------- armar: flask, stickers y llavero; recién ahí se muestra ---------- */
+  /* ---------- armar: flask y stickers (la ranita, después de mostrarse) ---------- */
+  /* Todo esto corre desde que abre la página, mientras entra el texto, pero cediéndole el hilo al navegador entre
+     pasos para no trabar las palabras; los shaders se compilan sin bloquear y las texturas se suben de a una.
+     Cuando termina avisa (onReady) y espera: no se dibuja hasta que el hero llama a mostrar(). */
+  const libre = () => new Promise((ok) => (globalThis.scheduler?.yield ? globalThis.scheduler.yield().then(ok) : setTimeout(ok, 0)));
   (async () => {
     await loadFlask();
     if (!alive) return;
+    await libre();
     const canvases = await Promise.all(START.map(([f]) => stickerCanvas(f).catch(() => null)));
     if (!alive) return;
     scene.updateMatrixWorld(true);
     /* frente = hacia la cámara, en coordenadas del termo */
     const p = thermos.worldToLocal(camera.position.clone()), f0 = Math.atan2(p.x, p.z);
-    START.forEach(([, size, th, y, rot], i) => { if (canvases[i]) addSticker(canvases[i], size * 1.15, f0 + th, y, rot); });
-    applyLab();
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    for (let i = 0; i < START.length; i++) {
+      const [, size, th, y, rot] = START[i];
+      if (canvases[i]) addSticker(canvases[i], size, f0 + th, y, rot);
+      await libre();
       if (!alive) return;
-      started = true; onReady();
-      /* espera a que termine el fade de la botella para no trabarlo */
-      setTimeout(() => { if (alive) armarRanita(); }, 1000);
-    }));
+    }
+    applyLab();
+    await libre();
+    try { await renderer.compileAsync(scene, camera); } catch (_) { /* sin compileAsync: se compila al primer dibujo */ }
+    if (!alive) return;
+    for (const s of stickers) { try { renderer.initTexture(s.mesh.material.map || s.mesh.material.uniforms?.map?.value); } catch (_) {} await libre(); if (!alive) return; }
+    renderer.render(scene, camera);   /* primer dibujo ya, sin que se vea: sube la geometría y deja todo caliente */
+    onReady();
   })().catch(() => onReady());
 
-  return () => {
+  /* el hero lo llama cuando el texto ya terminó de entrar: de ahí en adelante flota y se puede girar */
+  function mostrar() {
+    if (mostrando) return;
+    mostrando = true; clock.getDelta();
+    /* la ranita se teje un poco después, para no trabar el fade de la botella (pedido de Panchy, dic 2026) */
+    setTimeout(() => { if (alive && !ranitaLista) { ranitaLista = true; armarRanita(); } }, 1000);
+  }
+
+  const desmontar = () => {
     alive = false;
     renderer.setAnimationLoop(null);
     ro.disconnect(); io.disconnect();
@@ -973,4 +974,6 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
     scene.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); [].concat(o.material).forEach((m) => { m.map?.dispose(); m.dispose(); }); } });
     pmrem.dispose(); renderer.dispose(); canvas.remove();
   };
+  desmontar.mostrar = mostrar;
+  return desmontar;
 }

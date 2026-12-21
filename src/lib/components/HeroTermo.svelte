@@ -16,6 +16,7 @@
   import { lang } from '$lib/stores/lang.js';
   import { base } from '$app/paths';
   import { onMount } from 'svelte';
+  import { precargarTermo } from '$lib/termo/archivos.js';
 
   // Las palabras entran una tras otra (suben apenas y aparecen). Cada pieza lleva su número de orden (--i).
   const palabras = (s) => s.split(' ').filter(Boolean);
@@ -29,29 +30,46 @@
   const iResto = $derived(iCargo + 3);
   const iCta = $derived(iResto + resto.length + 2);
 
-  // El termo 3D se carga aparte (three.js en su propio archivo) y aparece recién cuando está armado
-  let listo = $state(false);
-  let caja;
+  // El termo 3D se arma desde que abre la página, en paralelo con el texto (three.js en su propio archivo), pero
+  // recién se muestra cuando el texto terminó de entrar Y el termo está listo: así aparece justo después del
+  // texto, sin esperar de más, y armarlo no le quita fluidez a las palabras (termo.js cede el hilo entre pasos).
+  let listo = $state(false);       // el termo ya está armado (invisible)
+  let textoListo = $state(false);  // las palabras y los botones terminaron de entrar
+  let visto = $state(false);       // ya se muestra
+  let agarrado = $state(false);    // la persona ya lo giró alguna vez: la notita se va
+  let caja, txt, termo = null;
+
+  // espera a que no quede ninguna animación del texto corriendo. Se deja pasar un cuadro al inicio para que, al cargar
+  // en inglés, el texto ya se haya armado de nuevo; después, apenas termina la última, resuelve en el mismo instante
+  // (sin cuadros de más) para que la botella aparezca justo cuando el texto termina.
+  async function esperarTexto() {
+    await new Promise((r) => requestAnimationFrame(() => r()));
+    for (;;) {
+      const corriendo = txt ? txt.getAnimations({ subtree: true }).filter((a) => a.playState === 'running' || a.playState === 'pending') : [];
+      if (!corriendo.length) return;
+      await Promise.allSettled(corriendo.map((a) => a.finished));
+    }
+  }
+
   onMount(() => {
-    let desmontar = null, vivo = true;
-    /* armar el termo ocupa el navegador un par de segundos: se espera a que el texto termine de entrar,
-       si no las palabras se congelan a medio camino (sobre todo en inglés, donde el texto se arma de nuevo al cargar) */
-    const espera = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : iCta * 35 + 900;
-    const timer = setTimeout(() => {
-      import('$lib/termo/termo.js').then(({ mountTermo }) => {
-        if (vivo) desmontar = mountTermo(caja, { base, onReady: () => (listo = true) });
-      }).catch(() => {});
-    }, espera);
-    /* el archivo de three.js se pide desde ya, para no sumarle la descarga a la espera */
-    import('$lib/termo/termo.js').then(({ precargarTermo }) => vivo && precargarTermo(base)).catch(() => {});
-    return () => { vivo = false; clearTimeout(timer); desmontar?.(); };
+    let vivo = true;
+    /* modelo y stickers se piden ya, en paralelo con el archivo de three.js */
+    precargarTermo(base);
+    import('$lib/termo/termo.js').then(({ mountTermo }) => {
+      if (vivo) termo = mountTermo(caja, { base, onReady: () => (listo = true), onGrab: () => (agarrado = true) });
+    }).catch(() => {});
+    esperarTexto().then(() => { if (vivo) textoListo = true; });
+    return () => { vivo = false; termo?.(); };
+  });
+  $effect(() => {
+    if (listo && textoListo && !visto) { termo?.mostrar(); visto = true; }
   });
 </script>
 
 <!-- el canvas del termo se sale de su columna: el recorte va al ancho de la ventana, no al del hero -->
 <div class="hero-wrap">
 <section class="hero" aria-label={$t('heroT.aria')}>
-  <div class="txt">
+  <div class="txt" bind:this={txt}>
     <!-- al cambiar el idioma (también al cargar en inglés, porque el HTML viene en español) el texto se arma de nuevo
          y las palabras entran desde cero, en vez de mezclar palabras ya animadas con otras nuevas -->
     {#key $lang}
@@ -65,7 +83,14 @@
     </div>
     {/key}
   </div>
-  <div class="termo" class:listo bind:this={caja} role="img" aria-label={$t('heroT.termo')}></div>
+  <div class="termo-col">
+    <div class="termo" class:listo={visto} bind:this={caja} role="img" aria-label={$t('heroT.termo')}></div>
+    <!-- notita sutil: solo flota, no gira solo; se va cuando la persona lo gira -->
+    <p class="nota" class:on={visto && !agarrado} aria-hidden="true">
+      <span>{$t('heroT.arrastra')}</span>
+      <svg viewBox="0 0 56 40" width="44" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5 C 6 24, 24 35, 49 20" /><path d="M41 18.5 L49.5 19.8 L45.5 27.5" /></svg>
+    </p>
+  </div>
 </section>
 </div>
 
@@ -74,8 +99,11 @@
   .hero {
     max-width: var(--site-max);
     margin: 0 auto;
-    padding: 24px var(--spacing-gutter) 8px;
-    min-height: clamp(560px, calc(100svh - var(--nav-height)), 760px);
+    padding: 0 var(--spacing-gutter);
+    /* el alto sale de la pantalla: abajo se asoman ~80px del primer proyecto para que se note que se puede seguir
+       bajando. 91px = título "Proyectos" (43) + su separación con el primer proyecto (48); el aire de arriba y de
+       abajo del hero es el que sobra (decisión de Panchy, dic 2026) */
+    min-height: clamp(540px, calc(100svh - var(--nav-height) - 80px - 91px), 720px);
     display: grid;
     /* el grupo mide lo mismo que la columna de proyectos de abajo (880px, COL_PROYECTOS en routes/+page.svelte) y va centrado:
        el texto parte justo en el borde izquierdo de la columna y la botella queda contra el derecho */
@@ -122,25 +150,40 @@
   .hd { position: absolute; width: 7px; height: 7px; background: #fff; border: 1.5px solid #8b5cf6; }
   .hd.a { top: -7px; left: -7px; } .hd.b { top: -7px; right: -7px; } .hd.c { bottom: -7px; left: -7px; } .hd.d { bottom: -7px; right: -7px; }
   .cta { display: flex; gap: 12px; align-items: flex-start; justify-content: flex-start; margin-top: 28px; flex-wrap: wrap; }
-  .termo { position: relative; z-index: 1; height: clamp(520px, 72vh, 680px); }
+  /* el canvas tiene aire vacío arriba y abajo de la botella: el margen negativo deja que ese aire se salga del hero
+     sin estirarlo. top: -18px sube la botella un poco sobre el centro de la columna de texto (efecto visual) */
+  .termo-col { position: relative; z-index: 1; height: clamp(520px, 72vh, 680px); margin-block: -50px; top: -18px; }
+  .termo { position: absolute; inset: 0; }
+  /* notita "Arrastra para girar": sutil, a la derecha de la botella (pedido de Panchy), en dos líneas para caber
+     entre la botella y el borde, con una flecha que vuelve hacia la botella */
+  .termo { z-index: 0; }
+  .nota {
+    position: absolute; right: -14px; bottom: 22%; width: 6.4em; margin: 0; z-index: 2; pointer-events: none;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+    font: italic 400 15px/1.2 var(--font-display); color: var(--text-secondary);
+    opacity: 0; translate: 0 6px; transition: opacity 0.6s ease, translate 0.6s ease;
+  }
+  .nota svg { margin-left: -6px; opacity: 0.8; transform: scaleX(-1); }
+  .nota.on { opacity: 0.6; translate: 0 0; transition-delay: 0.7s, 0.7s; }
   /* entrada: cada palabra sube apenas y aparece, una tras otra; después los botones */
   .w { display: inline-block; animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 35ms + 0.1s); }
   .cta { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 35ms + 0.15s); }
   @keyframes rise { from { opacity: 0; translate: 0 0.35em; } }
   /* el termo aparece con un fade suave cuando ya está armado */
-  .termo { opacity: 0; translate: 0 12px; transition: opacity 0.9s ease, translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .termo { opacity: 0; translate: 0 12px; transition: opacity 0.6s ease, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .termo.listo { opacity: 1; translate: 0 0; }
   @media (prefers-reduced-motion: reduce) {
     .w, .cta { animation: none; }
     .termo { translate: none; transition: opacity 0.3s ease; }
+    .nota { translate: none; transition: opacity 0.3s ease; }
   }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; width: auto; min-height: 0; gap: 8px; padding-top: 32px; }
-    .termo { height: 460px; }
+    .hero { grid-template-columns: 1fr; width: auto; min-height: 0; gap: 8px; padding: 32px var(--spacing-gutter) 8px; }
+    .termo-col { height: 460px; margin-block: 0; top: 0; }
   }
   @media (max-width: 420px) {
     .line { font-size: 26px; }
-    .termo { height: 420px; }
+    .termo-col { height: 420px; margin-block: 0; top: 0; }
   }
 </style>

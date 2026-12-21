@@ -48,7 +48,7 @@
 
 <main>
   <section class="projects">
-    <h2 class="projects-title type-h1" class:projects-title--col={enColumna} style={enColumna ? `--col:${COL_PROYECTOS}` : undefined}>{$t('home.proyectos')}</h2>
+    <h2 class="projects-title type-h2" class:projects-title--col={enColumna} style={enColumna ? `--col:${COL_PROYECTOS}` : undefined}>{$t('home.proyectos')}</h2>
     {#if enColumna}
       <div class="projects-col" style="--col:{COL_PROYECTOS}">
         {#each projects as p}
@@ -118,8 +118,8 @@
     max-width: var(--col);
     margin-left: auto;
     margin-right: auto;
-    margin-bottom: 80px; /* título → primer proyecto en web */
-    padding-top: 65px;    /* + ~67px de aire al final del hero = ~132px desde el último objeto */
+    margin-bottom: 48px; /* título → primer proyecto en web (más cerca que entre proyectos, pedido de Panchy dic 2026) */
+    padding-top: 0;       /* el aire entre el hero y el título lo da el hero (HeroTermo, min-height) */
   }
 
   @media (max-width: 700px) {
