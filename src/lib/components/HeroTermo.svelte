@@ -2,9 +2,9 @@
   Hero de la home (dic 2026): texto a la izquierda y el termo 3D a la derecha.
   - El texto lleva la foto de Panchi como "componente" (marco de selección) dentro de la frase.
     "Panchi" y "Product Designer" van en DM Serif Display italic; el resto en DM Sans.
-  - El termo es la página static/termo/index.html en modo hero (?hero): fondo transparente, gira sola y flota,
-    se puede girar con el dedo (la inclinación vuelve sola) y los stickers no se mueven. Es la misma página del
-    artefacto "Termo con stickers": para actualizarla se copia de ahí (ver AGENTS.md).
+  - El termo es un elemento 3D nativo (three.js, src/lib/termo/termo.js), cargado aparte al montar la página:
+    fondo transparente, gira sola y flota, se puede girar con el dedo (la inclinación vuelve sola) y los stickers
+    no se mueven. Aparece con un fade cuando ya está armado (flask, stickers y ranita).
   Excepción de tokens: el home puede usar valores propios (ver AGENTS.md).
 -->
 <script>
@@ -28,16 +28,20 @@
   const iResto = $derived(iCargo + 3);
   const iCta = $derived(iResto + resto.length + 2);
 
-  // El termo aparece recién cuando avisa que está armado (con stickers), así no se ve cargando
+  // El termo 3D se carga aparte (three.js en su propio archivo) y aparece recién cuando está armado
   let listo = $state(false);
+  let caja;
   onMount(() => {
-    const alListo = (e) => { if (e.data?.termo === 'ready') listo = true; };
-    window.addEventListener('message', alListo);
-    const tope = setTimeout(() => (listo = true), 9000);   // por si el aviso no llega
-    return () => { window.removeEventListener('message', alListo); clearTimeout(tope); };
+    let desmontar = null, vivo = true;
+    import('$lib/termo/termo.js').then(({ mountTermo }) => {
+      if (vivo) desmontar = mountTermo(caja, { base, onReady: () => (listo = true) });
+    }).catch(() => {});
+    return () => { vivo = false; desmontar?.(); };
   });
 </script>
 
+<!-- el canvas del termo se sale de su columna: el recorte va al ancho de la ventana, no al del hero -->
+<div class="hero-wrap">
 <section class="hero" aria-label={$t('heroT.aria')}>
   <div class="txt">
     <h1 class="line">
@@ -49,12 +53,12 @@
       <Button variant="ghost" size="sm" href={contact.linkedin} external>LinkedIn</Button>
     </div>
   </div>
-  <div class="termo" class:listo>
-    <iframe src="{base}/termo/index.html?hero" title={$t('heroT.termo')} allowtransparency="true"></iframe>
-  </div>
+  <div class="termo" class:listo bind:this={caja} role="img" aria-label={$t('heroT.termo')}></div>
 </section>
+</div>
 
 <style>
+  .hero-wrap { overflow-x: clip; }
   .hero {
     max-width: var(--site-max);
     margin: 0 auto;
@@ -98,11 +102,7 @@
   .hd { position: absolute; width: 7px; height: 7px; background: #fff; border: 1.5px solid #8b5cf6; }
   .hd.a { top: -7px; left: -7px; } .hd.b { top: -7px; right: -7px; } .hd.c { bottom: -7px; left: -7px; } .hd.d { bottom: -7px; right: -7px; }
   .cta { display: flex; gap: 12px; align-items: flex-start; justify-content: flex-start; margin-top: 28px; flex-wrap: wrap; }
-  .termo { position: relative; height: clamp(520px, 72vh, 680px); }
-  .termo iframe {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    border: 0; background: transparent; color-scheme: normal; display: block;
-  }
+  .termo { position: relative; z-index: 1; height: clamp(520px, 72vh, 680px); }
   /* entrada: cada palabra sube apenas y aparece, una tras otra; después los botones */
   .w { display: inline-block; animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 35ms + 0.1s); }
   .cta { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 35ms + 0.15s); }
