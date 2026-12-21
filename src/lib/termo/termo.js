@@ -35,7 +35,7 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
   const canvas = document.createElement('canvas');
   canvas.style.cssText = `position:absolute;left:${-BLEED.x * 100}%;top:${-BLEED.y * 100}%;width:${(1 + 2 * BLEED.x) * 100}%;height:${(1 + 2 * BLEED.y) * 100}%;display:block;pointer-events:none`;
   host.appendChild(canvas);
-  host.style.touchAction = 'pan-y'; host.style.cursor = 'grab';
+  host.style.touchAction = 'pan-y';
   const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   let alive = true, started = false;   /* started: ya se ve; recién ahí parte a girar sola, desde la pose inicial */
 
@@ -651,17 +651,37 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
   let drag = null, back = null;
   const rubber = (x) => (Math.abs(x) <= TILT_MAX ? x : Math.sign(x) * (TILT_MAX + (Math.abs(x) - TILT_MAX) * 0.25));
   const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-  const onDown = (e) => { drag = { x: e.clientX, y: e.clientY, t: performance.now() }; vel.yaw = 0; back = null; host.setPointerCapture(e.pointerId); host.style.cursor = 'grabbing'; };
+  /* solo se agarra si el dedo o el mouse está sobre la botella o la ranita; tocar el fondo no hace nada */
+  const hitRay = new THREE.Raycaster(), hitNdc = new THREE.Vector2();
+  function onBottle(e) {
+    const r = canvas.getBoundingClientRect();
+    hitNdc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    hitRay.setFromCamera(hitNdc, camera);
+    return hitRay.intersectObjects([thermos, charm], true).some((h) => h.object.visible);
+  }
+  const onDown = (e) => {
+    if (!onBottle(e)) return;
+    /* con el dedo se espera a ver hacia dónde va: si es hacia arriba o abajo, es scroll de la página */
+    drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), touch: e.pointerType !== 'mouse', pending: e.pointerType !== 'mouse', id: e.pointerId };
+    if (!drag.pending) start(e);
+  };
+  const start = (e) => { drag.pending = false; vel.yaw = 0; back = null; try { host.setPointerCapture(drag.id); } catch (_) {} host.style.cursor = 'grabbing'; };
   const onMove = (e) => {
-    if (!drag) return;
+    if (!drag) { if (e.pointerType === 'mouse') host.style.cursor = onBottle(e) ? 'grab' : ''; return; }
+    if (drag.pending) {
+      const ax = Math.abs(e.clientX - drag.x0), ay = Math.abs(e.clientY - drag.y0);
+      if (Math.max(ax, ay) < 8) return;
+      if (ay > ax) { drag = null; return; }   /* vertical: se deja el scroll a la página */
+      start(e); drag.x = e.clientX; drag.y = e.clientY; return;
+    }
     const now = performance.now(), dts = Math.max(0.008, (now - drag.t) / 1000);
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    const dx = e.clientX - drag.x, dy = drag.touch ? 0 : e.clientY - drag.y;   /* con el dedo no se inclina (compite con el scroll) */
     view.yaw += dx * TURN;
     view.tilt = Math.max(-TILT_MAX * 1.25, Math.min(TILT_MAX * 1.25, rubber(view.tilt + dy * TURN)));
     vel.yaw += ((dx * TURN) / dts - vel.yaw) * 0.5;
     Object.assign(drag, { x: e.clientX, y: e.clientY, t: now });
   };
-  const onUp = () => { if (!drag) return; if (performance.now() - drag.t > 90) vel.yaw = 0; drag = null; host.style.cursor = 'grab'; };
+  const onUp = () => { if (!drag) return; if (performance.now() - drag.t > 90) vel.yaw = 0; drag = null; host.style.cursor = ''; };
   host.addEventListener('pointerdown', onDown);
   host.addEventListener('pointermove', onMove);
   host.addEventListener('pointerup', onUp);
