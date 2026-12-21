@@ -228,7 +228,29 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
   /* ---------- escena ---------- */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  /* tono "Khronos PBR Neutral": el estándar para fotos de producto. ACES (el de antes) oscurece y desatura,
+     y dejaba el blanco grisáceo y las sombras sucias; este respeta el color real y solo comprime las luces altas */
+  if (!THREE.ShaderChunk.tonemapping_pars_fragment.includes('StartCompression')) {
+    THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(
+      'vec3 CustomToneMapping( vec3 color ) { return color; }',
+      `vec3 CustomToneMapping( vec3 color ) {
+        const float StartCompression = 0.8 - 0.04;
+        const float Desaturation = 0.15;
+        color *= toneMappingExposure;
+        float x = min( color.r, min( color.g, color.b ) );
+        float offset = x < 0.08 ? x - 6.25 * x * x : 0.04;
+        color -= offset;
+        float peak = max( color.r, max( color.g, color.b ) );
+        if ( peak < StartCompression ) return color;
+        float d = 1. - StartCompression;
+        float newPeak = 1. - d * d / ( peak + d - StartCompression );
+        color *= newPeak / peak;
+        float g = 1. - 1. / ( Desaturation * ( peak - newPeak ) + 1. );
+        return mix( color, vec3( newPeak ), g );
+      }`);
+  }
+  renderer.toneMapping = THREE.CustomToneMapping;
+  const EXPOSICION = 1.0;   /* propia del tono neutral (los stickers no pasan por el tono: se ven igual) */
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -236,11 +258,12 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
   camera.position.set(0, 1.2, 27); camera.lookAt(0, 0, 0);
   const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(7, 12, 10);
   const rim = new THREE.DirectionalLight(0xbfd0ff, 0.9); rim.position.set(-9, 4, -8);
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x8890a8, 0.3);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xeae4e8, 0.3);   /* el suelo claro y tibio: sombras de color, no grises */
   scene.add(key, rim, hemi);
 
   /* ---------- materiales y grupos ---------- */
-  const bodyMat = new THREE.MeshPhysicalMaterial({ color: '#F3F1EC', metalness: 0.3, roughness: 0.55, clearcoat: 0, clearcoatRoughness: 0.3 });
+  /* pintura en polvo mate: no es metal (con metal el blanco se veía gris y sucio) */
+  const bodyMat = new THREE.MeshPhysicalMaterial({ color: '#F5F4F0', metalness: 0, roughness: 0.62, clearcoat: 0 });
   const lidMat = new THREE.MeshStandardMaterial({ color: '#F2A3C2', roughness: 0.78, metalness: 0 });
   const steelMat = new THREE.MeshStandardMaterial({ color: '#CDD0D6', metalness: 1, roughness: 0.22 });
   /* base de silicona */
@@ -339,7 +362,7 @@ export function mountTermo(host, { base = '', onReady = () => {} } = {}) {
     key.intensity = LAB.light; key.color.set(LAB.lightColor); rim.intensity = LAB.rimLight; hemi.intensity = LAB.ambient;
     const a = THREE.MathUtils.degToRad(LAB.lightDir), e = THREE.MathUtils.degToRad(LAB.lightElev), r = 16;
     key.position.set(Math.sin(a) * Math.cos(e) * r, Math.sin(e) * r, Math.cos(a) * Math.cos(e) * r);
-    renderer.toneMappingExposure = LAB.exposure;
+    renderer.toneMappingExposure = EXPOSICION;
   }
 
 
