@@ -850,7 +850,10 @@ export function mountTermo(host, { base = '', onReady = () => {}, onGrab = () =>
   }
 
   /* ---------- girar con el dedo o el mouse ---------- */
-  const TURN = 0.009, TILT_MAX = 0.42, view = { yaw: 0, tilt: 0 }, vel = { yaw: 0 };
+  /* pose inicial (Panchy, dic 2026): un poco girada respecto al frente con que se pegan los stickers, con R 2.0 al centro.
+     Va en el giro de la persona (view.yaw) y no en spin, porque los stickers se ubican respecto a la cámara al armarse */
+  const YAW_INICIAL = 0.33;
+  const TURN = 0.009, TILT_MAX = 0.42, view = { yaw: YAW_INICIAL, tilt: 0 }, vel = { yaw: 0 };
   let drag = null, back = null;
   const rubber = (x) => (Math.abs(x) <= TILT_MAX ? x : Math.sign(x) * (TILT_MAX + (Math.abs(x) - TILT_MAX) * 0.25));
   const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
