@@ -23,13 +23,13 @@ export const projects = [
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {
-      resumen: 'Rediseño completo del flujo para su versión 2.0. Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo.',
+      resumen: 'Rediseñé el flujo completo para su versión 2.0. Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'Mi rol', value: 'Product Designer' }, { label: 'Etapa', value: 'Lanzado · dic 2026' }, { label: 'Referidos que depositan', value: 'casi ×3' }, { label: 'Códigos usados', value: '+70%' }]
     },
     label: 'Racional: Referidos',
     title: 'Programa de referidos de Racional',
-    desc: 'Rediseño completo del flujo para su versión 2.0. Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo.',
+    desc: 'Rediseñé el flujo completo para su versión 2.0. Antes, quien llegaba invitado a Racional recibía dinero para invertir, pero como era nuevo, no sabía en qué. Hoy el premio es una acción al azar que elimina esa decisión, y la animación que la revela hace que el primer contacto con invertir se sienta como abrir un regalo.',
     imageLabel: 'imagen — Racional: programa de referidos',
     image: '/videos/proyectos/racional-referidos/portada.mp4',
     tags: [{ label: 'Racional', variant: 'primary' }, { label: '2026', variant: 'primary' }],

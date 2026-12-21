@@ -16,13 +16,13 @@ const professional = { label: 'Professional', variant: 'primary' };
 export const projectsEn = {
   'racional-referidos': {
     ficha: {
-      resumen: 'Complete flow redesign for its 2.0 release. Previously, referred users received money to invest but, as newcomers, often didn’t know what to invest in. The new reward is a randomly selected stock that removes that decision, while its reveal animation makes the first investing experience feel like opening a gift.',
+      resumen: 'I redesigned the complete flow for its 2.0 release. Previously, referred users received money to invest but, as newcomers, often didn’t know what to invest in. The new reward is a randomly selected stock that removes that decision, while its reveal animation makes the first investing experience feel like opening a gift.',
       chips: ['Mobile', 'Fintech'],
       datos: [{ label: 'My role', value: 'Product Designer' }, { label: 'Stage', value: 'Launched · Dec 2026' }, { label: 'Referrals who deposit', value: 'almost ×3' }, { label: 'Codes used', value: '+70%' }]
     },
     label: 'Racional: Referrals',
     title: 'Racional’s Referral Program',
-    desc: 'Complete flow redesign for its 2.0 release. Previously, referred users received money to invest but, as newcomers, often didn’t know what to invest in. The new reward is a randomly selected stock that removes that decision, while its reveal animation makes the first investing experience feel like opening a gift.',
+    desc: 'I redesigned the complete flow for its 2.0 release. Previously, referred users received money to invest but, as newcomers, often didn’t know what to invest in. The new reward is a randomly selected stock that removes that decision, while its reveal animation makes the first investing experience feel like opening a gift.',
     imageLabel: 'image — Racional: referral program',
     meta: [
       { label: 'Company', value: 'Racional / Fintech' },
