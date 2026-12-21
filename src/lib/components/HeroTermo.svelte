@@ -56,7 +56,7 @@
          y las palabras entran desde cero, en vez de mezclar palabras ya animadas con otras nuevas -->
     {#key $lang}
     <h1 class="line">
-      {#each hola as w, i}<span class="w" style="--i:{i}">{w}</span>{' '}{/each}<em class="w" style="--i:{iPanchi}">Panchi</em><span class="w" style="--i:{iPanchi + 1}"><span class="comp" aria-hidden="true"><span class="ph" style="background-image:url({base}/images/home/escritorio/foto-panchi.jpg)"></span><b class="hd a"></b><b class="hd b"></b><b class="hd c"></b><b class="hd d"></b></span>.</span>
+      {#each hola as w, i}<span class="w" style="--i:{i}">{w}</span>{' '}{/each}<em class="w" style="--i:{iPanchi}">Panchi</em><span class="w" style="--i:{iPanchi + 1}"><a class="comp" href="{base}/sobre-mi" aria-label={$t('heroT.fotoLink')}><span class="ph" style="background-image:url({base}/images/home/escritorio/foto-panchi.jpg)"></span><b class="hd a"></b><b class="hd b"></b><b class="hd c"></b><b class="hd d"></b></a>.</span>
       <span class="rest">{#each trabajo as w, i}<span class="w" style="--i:{iTrabajo + i}">{w}</span>{' '}{/each}<em class="w" style="--i:{iCargo}">Product Designer</em> <span class="w" style="--i:{iCargo + 1}">{$t('heroT.en')}</span> <span class="w" style="--i:{iCargo + 2}"><LinkPreview href="https://racional.cl/" image="{base}/images/home/racional-preview.webp" alt={$t('hero.racionalPreview')}>Racional</LinkPreview></span> {#each resto as w, i}<span class="w" style="--i:{iResto + i}">{w}</span>{' '}{/each}</span>
     </h1>
     <div class="cta" style="--i:{iCta}">
@@ -77,9 +77,11 @@
     padding: 24px var(--spacing-gutter) 8px;
     min-height: clamp(560px, calc(100svh - var(--nav-height)), 760px);
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    /* texto y termo como un solo grupo centrado en la pantalla (el termo ocupa una columna angosta, del ancho de la botella) */
+    grid-template-columns: minmax(0, 580px) minmax(0, 380px);
+    justify-content: center;
     align-items: center;
-    gap: 32px;
+    gap: 40px;
     color: var(--text-primary);
   }
   .line {
@@ -110,6 +112,10 @@
     outline-offset: 3px;
     border-radius: 3px;
   }
+  /* la foto lleva a Sobre mí: al pasar el mouse se endereza y crece apenas */
+  a.comp { transition: rotate 0.25s ease, scale 0.25s ease; }
+  a.comp:hover { rotate: 0deg; scale: 1.08; }
+  a.comp:focus-visible { outline-width: 2.5px; }
   .ph { position: absolute; inset: 0; border-radius: 3px; background: #d9d7e0 center/cover no-repeat; }
   .hd { position: absolute; width: 7px; height: 7px; background: #fff; border: 1.5px solid #8b5cf6; }
   .hd.a { top: -7px; left: -7px; } .hd.b { top: -7px; right: -7px; } .hd.c { bottom: -7px; left: -7px; } .hd.d { bottom: -7px; right: -7px; }
@@ -128,7 +134,7 @@
   }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; min-height: 0; gap: 8px; padding-top: 32px; }
+    .hero { grid-template-columns: 1fr; justify-content: stretch; min-height: 0; gap: 8px; padding-top: 32px; }
     .termo { height: 460px; }
   }
   @media (max-width: 420px) {
