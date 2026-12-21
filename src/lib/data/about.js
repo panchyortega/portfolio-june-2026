@@ -2,9 +2,9 @@
 
 export const intro = {
   name: 'Francisca Ortega',
-  bio: 'Soy Product Designer con 2 años de experiencia en fintech y edtech, titulada en Diseño de Interacción en la PUCV.',
+  bio: 'Mi nombre es Francisca Ortega, aunque todos me dicen Panchi. Soy Product Designer con 2 años de experiencia en fintech y edtech, titulada en Diseño de Interacción (UX) en la PUCV.',
   parrafos: [
-    'Soy Product Designer con 2 años de experiencia en fintech y edtech, titulada en Diseño de Interacción en la PUCV.',
+    'Mi nombre es Francisca Ortega, aunque todos me dicen Panchi. Soy Product Designer con 2 años de experiencia en fintech y edtech, titulada en Diseño de Interacción (UX) en la PUCV.',
     'Hoy diseño productos financieros en Racional con autonomía, en colaboración con Producto e Ingeniería. Soy una persona inquieta y me gusta el momento que está viviendo el diseño y cómo las nuevas tecnologías nos permiten ampliar lo que somos capaces de hacer. Por eso trabajo con un enfoque AI-first que potencia mi criterio.',
     'Fuera del trabajo me encanta viajar, descubrir cafés y restaurantes, visitar museos y pintar. Hace poco también empecé clases de HYROX para moverme un poco más.',
   ],

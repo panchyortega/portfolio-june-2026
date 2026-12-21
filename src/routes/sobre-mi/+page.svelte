@@ -177,9 +177,13 @@
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 432px;
-    gap: var(--spacing-gap-2xl);
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: var(--spacing-gap-xl);
     align-items: center; /* las polaroids quedan centradas verticalmente respecto al texto */
+  }
+  /* Escritorio: la pila se alinea al borde derecho de su columna (PhotoStack se escala solo al ancho) */
+  @media (min-width: 761px) {
+    .hero-grid :global(.lienzo) { left: auto; right: 0; margin-left: 0; transform-origin: top right; }
   }
   .hero-txt { color: var(--text-secondary); }
   .hero-txt p + p { margin-top: var(--spacing-stack-md); }

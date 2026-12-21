@@ -3,9 +3,9 @@
 
 export const intro = {
   name: 'Francisca Ortega',
-  bio: 'Product Designer with 2 years of experience in fintech and edtech, with a degree in Interaction Design from PUCV.',
+  bio: 'My name is Francisca Ortega, but everyone calls me Panchi. I am a Product Designer with 2 years of experience in fintech and edtech, with a degree in Interaction Design (UX) from PUCV.',
   parrafos: [
-    'Product Designer with 2 years of experience in fintech and edtech, with a degree in Interaction Design from PUCV.',
+    'My name is Francisca Ortega, but everyone calls me Panchi. I am a Product Designer with 2 years of experience in fintech and edtech, with a degree in Interaction Design (UX) from PUCV.',
     'Today I design financial products at Racional with autonomy, working alongside Product and Engineering. I am restless and I enjoy this moment in design, and how new technologies let us expand what we are capable of. That is why I work with an AI-first approach that strengthens my judgment.',
     'Outside of work I love traveling, discovering cafés and restaurants, visiting museums and painting. I also recently started HYROX classes to move a bit more.',
   ],
