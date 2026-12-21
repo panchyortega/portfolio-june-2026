@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<!-- modo hero: se marca antes de pintar, así nunca se alcanza a ver el panel ni el fondo -->
+<script>if (new URLSearchParams(location.search).has('hero')) document.documentElement.classList.add('hero');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Termo con stickers</title>
 <meta name="claude:search" content="Termo 3D que flota inclinado y gira sobre su propio eje, y se puede personalizar. Eliges el color y el acabado, pegas stickers (estrellas, corazones, texto o tus propias imágenes), los arrastras sobre la superficie curva, les cambias el tamaño y el giro. Parecido a un configurador de producto o a un tumbler tipo Stanley.">
@@ -163,7 +165,7 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid va
 
     <section>
       <details id="lab">
-        <summary><h2 style="display:inline">Laboratorio</h2> <span class="sub">material de los stickers y luz</span></summary>
+        <summary><h2 style="display:inline">Laboratorio</h2> <span class="sub">borde metálico, vinilo y luz</span></summary>
         <div id="labFields" style="margin-top:10px"></div>
         <div class="row" style="gap:8px;margin-top:10px">
           <button class="btn" id="labCopy">Copiar ajustes</button>
@@ -251,7 +253,9 @@ scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnviron
 
 const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 120);
 const aspect0 = Math.max(0.45, stage.clientWidth / Math.max(1, stage.clientHeight));
-const dist0 = Math.max(27, 9.5 / (0.536 * aspect0)) * (HERO ? 0.84 : 1);   /* en el hero, un poco más cerca */
+/* distancia para que la botella quepa entera (alto ~13,8 con el flote; ancho ~8,4 con el asa y la ranita) */
+const fitDist = (aspect) => { const tv = Math.tan(THREE.MathUtils.degToRad(15)); return Math.max(6.9 / tv, 4.2 / (tv * aspect)); };
+const dist0 = HERO ? fitDist(aspect0) : Math.max(27, 9.5 / (0.536 * aspect0));
 camera.position.set(0, 1.2, dist0);
 
 const controls = new OrbitControls(camera, canvas);
@@ -265,7 +269,8 @@ controls.update();
 
 const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(7, 12, 10);
 const rim = new THREE.DirectionalLight(0xbfd0ff, 0.9); rim.position.set(-9, 4, -8);
-scene.add(key, rim, new THREE.HemisphereLight(0xffffff, 0x8890a8, 0.3));
+const hemi = new THREE.HemisphereLight(0xffffff, 0x8890a8, 0.3);
+scene.add(key, rim, hemi);
 
 /* polvo flotando en el fondo, da sensación de espacio */
 const dustN = 110, dustPos = new Float32Array(dustN * 3);
@@ -492,7 +497,7 @@ function photoCanvas(img) {
 const LAB_DEFAULT = {
   holo: 1, rainbow: 0.12, metalLight: '#F6F7FB', metalDark: '#9BA1AD', tint: '#FFFFFF', bands: 1.4,
   freq: 0.35, angle: 3, glint: 1.2, holoGlow: 0.55, holoRough: 0.2,
-  vinylRough: 0.6, vinylGlow: 0.25, reflect: 0.3, light: 1.5, lightDir: 35, exposure: 1
+  vinylRough: 0.6, vinylGlow: 0.25, reflect: 0.3, light: 1.5, lightDir: 35, lightElev: 40, lightColor: '#FFFFFF', rimLight: 0.9, ambient: 0.3, exposure: 1
 };
 const LAB = { ...LAB_DEFAULT };
 const HOLO_PAL = ['#F9C6E6', '#D6CBFF', '#BFE3FB', '#C9F5D9', '#FFF1B8'].map((c) => new THREE.Color(c));
@@ -557,9 +562,9 @@ function applyLab() {
   holoU.uRainbow.value = LAB.rainbow; holoU.uBands.value = LAB.bands;
   holoU.uMetalL.value.set(LAB.metalLight); holoU.uMetalD.value.set(LAB.metalDark); holoU.uTint.value.set(LAB.tint);
   stickers.forEach((s) => { const m = s.mesh.material; m.roughness = LAB.vinylRough; m.emissiveIntensity = LAB.vinylGlow; m.envMapIntensity = LAB.reflect; });
-  key.intensity = LAB.light;
-  const a = THREE.MathUtils.degToRad(LAB.lightDir), r = Math.hypot(7, 10);
-  key.position.set(Math.sin(a) * r, 12, Math.cos(a) * r);
+  key.intensity = LAB.light; key.color.set(LAB.lightColor); rim.intensity = LAB.rimLight; hemi.intensity = LAB.ambient;
+  const a = THREE.MathUtils.degToRad(LAB.lightDir), e = THREE.MathUtils.degToRad(LAB.lightElev), r = 16;
+  key.position.set(Math.sin(a) * Math.cos(e) * r, Math.sin(e) * r, Math.cos(a) * Math.cos(e) * r);
   renderer.toneMappingExposure = LAB.exposure;
 }
 
@@ -1440,27 +1445,53 @@ $('designClose').addEventListener('click', () => $('designBox').classList.add('h
 
 /* ---------- laboratorio: perillas del material de los stickers y de la luz ---------- */
 const LAB_FIELDS = [
-  ['Efecto (cuánto)', 'holo', 0, 1, 0.01], ['Arcoíris', 'rainbow', 0, 1, 0.01], ['Contraste de bandas', 'bands', 0.3, 4, 0.05], ['Frecuencia del arcoíris', 'freq', 0.1, 2, 0.01], ['Cambio con el ángulo', 'angle', 0, 6, 0.05],
-  ['Destello', 'glint', 0, 2.5, 0.05], ['Luz propia del holo', 'holoGlow', 0, 1.2, 0.01], ['Lisura del holo', 'holoRough', 0.05, 1, 0.01, true],
+  ['Borde metálico'],
+  ['Efecto (cuánto)', 'holo', 0, 1, 0.01], ['Color claro del metal', 'metalLight', 'color'], ['Color oscuro del metal', 'metalDark', 'color'],
+  ['Tinte', 'tint', 'color'], ['Arcoíris', 'rainbow', 0, 1, 0.01], ['Contraste de bandas', 'bands', 0.3, 4, 0.05],
+  ['Frecuencia de bandas', 'freq', 0.1, 2, 0.01], ['Cambio con el ángulo', 'angle', 0, 6, 0.05], ['Destello', 'glint', 0, 2.5, 0.05],
+  ['Luz propia del metal', 'holoGlow', 0, 1.2, 0.01], ['Lisura del metal', 'holoRough', 0.05, 1, 0.01, true],
+  ['Vinilo (todos los stickers)'],
   ['Lisura del vinilo', 'vinylRough', 0.1, 1, 0.01, true], ['Luz propia del vinilo', 'vinylGlow', 0, 0.8, 0.01], ['Reflejos del entorno', 'reflect', 0, 1.5, 0.01],
-  ['Luz principal', 'light', 0, 3.5, 0.05], ['Dirección de la luz', 'lightDir', -180, 180, 1], ['Exposición', 'exposure', 0.5, 1.8, 0.01]
+  ['Luz de la escena'],
+  ['Luz principal', 'light', 0, 3.5, 0.05], ['Color de la luz', 'lightColor', 'color'], ['Dirección de la luz', 'lightDir', -180, 180, 1],
+  ['Altura de la luz', 'lightElev', 0, 85, 1], ['Luz de contorno', 'rimLight', 0, 2.5, 0.05], ['Luz ambiente', 'ambient', 0, 1.5, 0.01],
+  ['Exposición', 'exposure', 0.5, 1.8, 0.01]
 ];
+/* estilos para partir; después se ajusta a mano */
+const LAB_PRESETS = {
+  'Plata': {},
+  'Plata lila': { tint: '#E6E0FF', metalDark: '#8F8AAE', rainbow: 0.05 },
+  'Cromo': { metalLight: '#FFFFFF', metalDark: '#6F7480', bands: 2.4, freq: 0.5, glint: 1.8, holoRough: 0.1 },
+  'Dorado': { metalLight: '#FFF3C9', metalDark: '#B8913F', tint: '#FFFFFF', rainbow: 0 },
+  'Holográfico': { rainbow: 1, freq: 0.55, angle: 2.4, glint: 0.9, holoRough: 0.3, bands: 1 }
+};
 const labInputs = {};
+const syncLab = () => Object.entries(labInputs).forEach(([k, { inp, toUI }]) => { inp.value = toUI(LAB[k]); });
+{
+  const row = document.createElement('div'); row.className = 'row'; row.style.cssText = 'gap:6px;flex-wrap:wrap;margin:4px 0 6px';
+  Object.entries(LAB_PRESETS).forEach(([name, vals]) => {
+    const b = document.createElement('button'); b.className = 'btn'; b.textContent = name; b.style.padding = '6px 10px';
+    b.addEventListener('click', () => { Object.assign(LAB, LAB_DEFAULT, vals); applyLab(); syncLab(); });
+    row.appendChild(b);
+  });
+  $('labFields').appendChild(row);
+}
 LAB_FIELDS.forEach(([label, k, min, max, step, inv]) => {
+  if (!k) { const t = document.createElement('div'); t.className = 'lbl'; t.style.marginTop = '12px'; t.textContent = label; $('labFields').appendChild(t); return; }
   const f = document.createElement('div'); f.className = 'field';
   const span = document.createElement('span'); span.textContent = label;
-  const inp = document.createElement('input'); Object.assign(inp, { type: 'range', min, max, step }); inp.setAttribute('aria-label', label);
+  const inp = document.createElement('input'); inp.setAttribute('aria-label', label);
+  const isColor = min === 'color';
+  if (isColor) { inp.type = 'color'; inp.style.cssText = 'width:44px;height:28px;border:0;padding:0;background:none;cursor:pointer'; }
+  else Object.assign(inp, { type: 'range', min, max, step });
   /* "lisura" es lo contrario de rugosidad: más a la derecha, más brillante */
-  const toUI = (v) => (inv ? min + max - v : v), fromUI = (v) => (inv ? min + max - v : v);
+  const toUI = (v) => (isColor ? String(v).toLowerCase() : inv ? min + max - v : v), fromUI = (v) => (isColor ? v : inv ? min + max - v : v);
   inp.value = toUI(LAB[k]);
-  inp.addEventListener('input', () => { LAB[k] = fromUI(+inp.value); applyLab(); });
+  inp.addEventListener('input', () => { LAB[k] = fromUI(isColor ? inp.value : +inp.value); applyLab(); });
   labInputs[k] = { inp, toUI };
   f.append(span, inp); $('labFields').appendChild(f);
 });
-$('labReset').addEventListener('click', () => {
-  Object.assign(LAB, LAB_DEFAULT); applyLab();
-  Object.entries(labInputs).forEach(([k, { inp, toUI }]) => { inp.value = toUI(LAB[k]); });
-});
+$('labReset').addEventListener('click', () => { Object.assign(LAB, LAB_DEFAULT); applyLab(); syncLab(); });
 $('labCopy').addEventListener('click', async () => {
   const txt = 'AJUSTES LABORATORIO\n' + JSON.stringify(LAB, null, 1);
   try { await navigator.clipboard.writeText(txt); $('labMsg').textContent = 'Copiado. Pégamelo en el chat.'; }
@@ -1556,6 +1587,7 @@ function resize() {
   if (!w || !h) return;
   renderer.setSize(w, h, false);
   camera.aspect = w / h; camera.updateProjectionMatrix();
+  if (HERO) camera.position.setLength(fitDist(w / h));   /* en el hero, siempre entera */
 }
 new ResizeObserver(resize).observe(stage); resize();
 if (reduced) controls.enableDamping = false;
@@ -1599,7 +1631,11 @@ const startCanvases = await Promise.all(START.map(([f]) => pfCanvas(f).catch(() 
 if (HERO) await selectModel(MODELS[2]).catch(() => {});
 START.forEach(([, size, th, y, rot], i) => { if (startCanvases[i]) createSticker({ canvas: startCanvases[i], size: size * 1.15, theta: f0 + th, y, rot, select: false }); });
 $('status').remove();
-if (HERO) requestAnimationFrame(() => requestAnimationFrame(() => canvas.classList.add('ready')));
+if (HERO) requestAnimationFrame(() => requestAnimationFrame(() => {
+  canvas.classList.add('ready');
+  /* avisa a la página que la contiene, para que haga aparecer el termo ya armado */
+  try { parent.postMessage({ termo: 'ready' }, '*'); } catch (e) { /* sin página contenedora */ }
+}));
 </script>
 </body>
 </html>

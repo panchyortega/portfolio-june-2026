@@ -14,20 +14,42 @@
   import { contact } from '$lib/data/contact.js';
   import { t } from '$lib/i18n/ui.js';
   import { base } from '$app/paths';
+  import { onMount } from 'svelte';
+
+  // Las palabras entran una tras otra (suben apenas y aparecen). Cada pieza lleva su número de orden (--i).
+  const palabras = (s) => s.split(' ').filter(Boolean);
+  const hola = $derived(palabras($t('heroT.hola')));
+  const trabajo = $derived(palabras($t('heroT.trabajo')));
+  const resto = $derived(palabras($t('heroT.resto')));
+  // orden: hola…, Panchi, foto, trabajo…, Product Designer, en, Racional, resto…
+  const iPanchi = $derived(hola.length);
+  const iTrabajo = $derived(hola.length + 2);
+  const iCargo = $derived(iTrabajo + trabajo.length);
+  const iResto = $derived(iCargo + 3);
+  const iCta = $derived(iResto + resto.length + 2);
+
+  // El termo aparece recién cuando avisa que está armado (con stickers), así no se ve cargando
+  let listo = $state(false);
+  onMount(() => {
+    const alListo = (e) => { if (e.data?.termo === 'ready') listo = true; };
+    window.addEventListener('message', alListo);
+    const tope = setTimeout(() => (listo = true), 9000);   // por si el aviso no llega
+    return () => { window.removeEventListener('message', alListo); clearTimeout(tope); };
+  });
 </script>
 
 <section class="hero" aria-label={$t('heroT.aria')}>
   <div class="txt">
     <h1 class="line">
-      {$t('heroT.hola')} <em>Panchi</em><span class="comp" aria-hidden="true"><span class="ph" style="background-image:url({base}/images/home/escritorio/foto-panchi.jpg)"></span><b class="hd a"></b><b class="hd b"></b><b class="hd c"></b><b class="hd d"></b></span>.
-      <span class="rest">{$t('heroT.trabajo')} <em>Product Designer</em> {$t('heroT.en')} <LinkPreview href="https://racional.cl/" image="{base}/images/home/racional-preview.webp" alt={$t('hero.racionalPreview')}>Racional</LinkPreview> {$t('heroT.resto')}</span>
+      {#each hola as w, i}<span class="w" style="--i:{i}">{w}</span>{' '}{/each}<em class="w" style="--i:{iPanchi}">Panchi</em><span class="w" style="--i:{iPanchi + 1}"><span class="comp" aria-hidden="true"><span class="ph" style="background-image:url({base}/images/home/escritorio/foto-panchi.jpg)"></span><b class="hd a"></b><b class="hd b"></b><b class="hd c"></b><b class="hd d"></b></span>.</span>
+      <span class="rest">{#each trabajo as w, i}<span class="w" style="--i:{iTrabajo + i}">{w}</span>{' '}{/each}<em class="w" style="--i:{iCargo}">Product Designer</em> <span class="w" style="--i:{iCargo + 1}">{$t('heroT.en')}</span> <span class="w" style="--i:{iCargo + 2}"><LinkPreview href="https://racional.cl/" image="{base}/images/home/racional-preview.webp" alt={$t('hero.racionalPreview')}>Racional</LinkPreview></span> {#each resto as w, i}<span class="w" style="--i:{iResto + i}">{w}</span>{' '}{/each}</span>
     </h1>
-    <div class="cta">
+    <div class="cta" style="--i:{iCta}">
       <CvDownload />
       <Button variant="ghost" size="sm" href={contact.linkedin} external>LinkedIn</Button>
     </div>
   </div>
-  <div class="termo">
+  <div class="termo" class:listo>
     <iframe src="{base}/termo/index.html?hero" title={$t('heroT.termo')} allowtransparency="true"></iframe>
   </div>
 </section>
@@ -81,11 +103,17 @@
     position: absolute; inset: 0; width: 100%; height: 100%;
     border: 0; background: transparent; color-scheme: normal; display: block;
   }
-  /* entrada sutil, como el resto del sitio */
-  .txt > * { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .txt > :nth-child(2) { animation-delay: 0.12s; }
-  @keyframes rise { from { opacity: 0; translate: 0 8px; } }
-  @media (prefers-reduced-motion: reduce) { .txt > * { animation: none; } }
+  /* entrada: cada palabra sube apenas y aparece, una tras otra; después los botones */
+  .w { display: inline-block; animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 35ms + 0.1s); }
+  .cta { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 35ms + 0.15s); }
+  @keyframes rise { from { opacity: 0; translate: 0 0.35em; } }
+  /* el termo aparece con un fade suave cuando ya está armado */
+  .termo { opacity: 0; translate: 0 12px; transition: opacity 0.9s ease, translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .termo.listo { opacity: 1; translate: 0 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .w, .cta { animation: none; }
+    .termo { translate: none; transition: opacity 0.3s ease; }
+  }
 
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; min-height: 0; gap: 8px; padding-top: 32px; }
