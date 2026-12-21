@@ -2,7 +2,12 @@
 
 export const intro = {
   name: 'Francisca Ortega',
-  bio: 'Diseñadora UX/UI de formación, titulada en experiencia de usuario en la PUCV. Trabajo en el espacio entre visual design, sistemas de diseño e IA aplicada a experiencia de usuario. Me interesa hacer productos que tengan sentido — para quien los usa y para el negocio que los sostiene.',
+  bio: 'Soy Product Designer con 2 años de experiencia en fintech y edtech, titulada en Diseño de Interacción en la PUCV.',
+  parrafos: [
+    'Soy Product Designer con 2 años de experiencia en fintech y edtech, titulada en Diseño de Interacción en la PUCV.',
+    'Hoy diseño productos financieros en Racional con autonomía, en colaboración con Producto e Ingeniería. Soy una persona inquieta y me gusta el momento que está viviendo el diseño y cómo las nuevas tecnologías nos permiten ampliar lo que somos capaces de hacer. Por eso trabajo con un enfoque AI-first que potencia mi criterio.',
+    'Fuera del trabajo me encanta viajar, descubrir cafés y restaurantes, visitar museos y pintar. Hace poco también empecé clases de HYROX para moverme un poco más.',
+  ],
   tags: ['Product Design', 'Design Systems', 'Figma', 'Santiago, Chile', 'Español · English · Italiano']
 };
 

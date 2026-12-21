@@ -62,16 +62,18 @@
 
 <!-- data-sticker-bounds: los stickers se arrastran sin salir de la columna de contenido -->
 <div class="about" data-sticker-bounds>
-  <section class="hero">
-    <header class="hero-txt">
-      <h1 class="hero-titulo type-display">{$t('about.titulo')}</h1>
-      <p class="hero-lead">
-        {#each enfoque($t('hero.headline')) as parte, i}{#if i > 0}<span class="nowrap">AI-first</span>{/if}{parte}{/each}
-      </p>
-      <p class="hero-bio type-body">{intro.bio}</p>
-      <p class="hero-bio type-body">{$t('hero.bio')}</p>
-    </header>
-    <PhotoStack fotos={pila} label={$t('about.fotos')} />
+  <section class="hero" id="sobre">
+    <h2 class="section-title type-h2">{$t('about.titulo')}</h2>
+    <div class="hero-grid">
+      <div class="hero-txt">
+        {#each intro.parrafos as parrafo}
+          <p class="type-body">
+            {#each enfoque(parrafo) as parte, i}{#if i > 0}<span class="nowrap">AI-first</span>{/if}{parte}{/each}
+          </p>
+        {/each}
+      </div>
+      <PhotoStack fotos={pila} label={$t('about.fotos')} />
+    </div>
   </section>
 
   <section class="section" id="experiencia">
@@ -171,25 +173,17 @@
 
   /* "Sobre mí" y la bajada a la izquierda, pila de polaroids a la derecha */
   .hero {
+    margin-bottom: calc(var(--spacing-section-sm) + var(--spacing-inset-xl));
+  }
+  .hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 432px;
     gap: var(--spacing-gap-2xl);
-    align-items: start;
-    margin-bottom: var(--spacing-section-sm);
+    align-items: center; /* las polaroids quedan centradas verticalmente respecto al texto */
   }
-  .hero-txt { padding-top: var(--spacing-inset-lg); }
-  .hero-titulo { color: var(--text-primary); margin-bottom: var(--spacing-stack-lg); }
-  .hero-lead {
-    font-family: var(--font-body);
-    font-size: var(--size-2xl);
-    font-weight: var(--weight-medium);
-    line-height: var(--lh-snug);
-    color: var(--text-primary);
-    margin-bottom: var(--spacing-stack-md);
-  }
+  .hero-txt { color: var(--text-secondary); }
+  .hero-txt p + p { margin-top: var(--spacing-stack-md); }
   .nowrap { white-space: nowrap; }
-  .hero-bio { color: var(--text-secondary); }
-  .hero-bio + .hero-bio { margin-top: var(--spacing-stack-sm); }
 
   /* Misma distancia entre todas las secciones: la última experiencia ya trae su padding
      (inset-xl) más el margen de la sección, así que las demás suman lo mismo. */
@@ -284,15 +278,13 @@
 
   /* Tablet: la pila pasa bajo el texto */
   @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; gap: var(--spacing-gap-xs); }
-    .hero-txt { padding-top: 0; }
+    .hero-grid { grid-template-columns: 1fr; gap: var(--spacing-gap-xs); }
   }
 
   /* En angosto los stickers van en una capa al costado del título (posiciones `m` de aboutStickers.js) */
   @media (max-width: 600px) {
     /* en pantallas muy angostas un sticker desplazado no debe ensanchar la página */
     .about { overflow-x: clip; }
-    .hero-lead { font-size: var(--size-xl); }
     .edu-grid { grid-template-columns: 1fr; gap: var(--spacing-gap-md); }
     .edu-list { gap: var(--spacing-gap-lg); }
     .edu-st {

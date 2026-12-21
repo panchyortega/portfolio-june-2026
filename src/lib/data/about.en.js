@@ -3,7 +3,12 @@
 
 export const intro = {
   name: 'Francisca Ortega',
-  bio: 'UX/UI designer by training, with a degree in user experience from PUCV. I work between visual design, design systems and AI applied to user experience. I care about building products that make sense, for the people who use them and for the business that keeps them going.',
+  bio: 'Product Designer with 2 years of experience in fintech and edtech, with a degree in Interaction Design from PUCV.',
+  parrafos: [
+    'Product Designer with 2 years of experience in fintech and edtech, with a degree in Interaction Design from PUCV.',
+    'Today I design financial products at Racional with autonomy, working alongside Product and Engineering. I am restless and I enjoy this moment in design, and how new technologies let us expand what we are capable of. That is why I work with an AI-first approach that strengthens my judgment.',
+    'Outside of work I love traveling, discovering cafés and restaurants, visiting museums and painting. I also recently started HYROX classes to move a bit more.',
+  ],
   tags: ['Product Design', 'Design Systems', 'Figma', 'Santiago, Chile', 'Spanish · English · Italian']
 };
 
