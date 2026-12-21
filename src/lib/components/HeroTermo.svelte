@@ -13,6 +13,7 @@
   import LinkPreview from './LinkPreview.svelte';
   import { contact } from '$lib/data/contact.js';
   import { t } from '$lib/i18n/ui.js';
+  import { lang } from '$lib/stores/lang.js';
   import { base } from '$app/paths';
   import { onMount } from 'svelte';
 
@@ -33,10 +34,17 @@
   let caja;
   onMount(() => {
     let desmontar = null, vivo = true;
-    import('$lib/termo/termo.js').then(({ mountTermo }) => {
-      if (vivo) desmontar = mountTermo(caja, { base, onReady: () => (listo = true) });
-    }).catch(() => {});
-    return () => { vivo = false; desmontar?.(); };
+    /* armar el termo ocupa el navegador un par de segundos: se espera a que el texto termine de entrar,
+       si no las palabras se congelan a medio camino (sobre todo en inglés, donde el texto se arma de nuevo al cargar) */
+    const espera = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : iCta * 35 + 900;
+    const timer = setTimeout(() => {
+      import('$lib/termo/termo.js').then(({ mountTermo }) => {
+        if (vivo) desmontar = mountTermo(caja, { base, onReady: () => (listo = true) });
+      }).catch(() => {});
+    }, espera);
+    /* el archivo de three.js se pide desde ya, para no sumarle la descarga a la espera */
+    import('$lib/termo/termo.js').catch(() => {});
+    return () => { vivo = false; clearTimeout(timer); desmontar?.(); };
   });
 </script>
 
@@ -44,6 +52,9 @@
 <div class="hero-wrap">
 <section class="hero" aria-label={$t('heroT.aria')}>
   <div class="txt">
+    <!-- al cambiar el idioma (también al cargar en inglés, porque el HTML viene en español) el texto se arma de nuevo
+         y las palabras entran desde cero, en vez de mezclar palabras ya animadas con otras nuevas -->
+    {#key $lang}
     <h1 class="line">
       {#each hola as w, i}<span class="w" style="--i:{i}">{w}</span>{' '}{/each}<em class="w" style="--i:{iPanchi}">Panchi</em><span class="w" style="--i:{iPanchi + 1}"><span class="comp" aria-hidden="true"><span class="ph" style="background-image:url({base}/images/home/escritorio/foto-panchi.jpg)"></span><b class="hd a"></b><b class="hd b"></b><b class="hd c"></b><b class="hd d"></b></span>.</span>
       <span class="rest">{#each trabajo as w, i}<span class="w" style="--i:{iTrabajo + i}">{w}</span>{' '}{/each}<em class="w" style="--i:{iCargo}">Product Designer</em> <span class="w" style="--i:{iCargo + 1}">{$t('heroT.en')}</span> <span class="w" style="--i:{iCargo + 2}"><LinkPreview href="https://racional.cl/" image="{base}/images/home/racional-preview.webp" alt={$t('hero.racionalPreview')}>Racional</LinkPreview></span> {#each resto as w, i}<span class="w" style="--i:{iResto + i}">{w}</span>{' '}{/each}</span>
@@ -52,6 +63,7 @@
       <CvDownload />
       <Button variant="ghost" size="sm" href={contact.linkedin} external>LinkedIn</Button>
     </div>
+    {/key}
   </div>
   <div class="termo" class:listo bind:this={caja} role="img" aria-label={$t('heroT.termo')}></div>
 </section>
