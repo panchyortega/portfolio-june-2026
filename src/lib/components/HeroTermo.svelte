@@ -43,7 +43,7 @@
       }).catch(() => {});
     }, espera);
     /* el archivo de three.js se pide desde ya, para no sumarle la descarga a la espera */
-    import('$lib/termo/termo.js').catch(() => {});
+    import('$lib/termo/termo.js').then(({ precargarTermo }) => vivo && precargarTermo(base)).catch(() => {});
     return () => { vivo = false; clearTimeout(timer); desmontar?.(); };
   });
 </script>
