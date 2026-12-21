@@ -149,6 +149,10 @@ Si implementas algo de una idea documentada en cualquiera de las dos
 carpetas, actualiza ese archivo con una línea de estado en vez de
 borrarlo (queda como registro de por qué se hizo así).
 
+## Vista previa al compartir (og:image)
+
+Desde dic 2026 el sitio tiene sus etiquetas Open Graph y de X en `src/routes/+layout.svelte` (valen para todas las páginas). La imagen es `static/images/og-preview.png` (1200×630, captura del hero "Texto + termo 3D" sin la nav, elegida por Panchy). Antes no había `og:image` y LinkedIn tomaba como preview la captura de Racional del hero (`racional-preview.webp`), que **no** se debe borrar: sigue siendo la card del enlace "Racional". La URL tiene que ser absoluta, así que usa `__SITE_BASE__` (definido en `vite.config.js` con el mismo `BASE_PATH` del deploy; el `base` de `$app/paths` sale relativo en el HTML prerenderizado). Para cambiar el preview, reemplaza el PNG con el mismo nombre y luego fuerza la actualización en el Post Inspector de LinkedIn.
+
 ## Deploy
 
 - Push a `main` dispara `.github/workflows/deploy.yml`, que hace build y publica a Pages.

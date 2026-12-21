@@ -8,6 +8,12 @@
 
   let { children } = $props();
 
+  // Imagen de vista previa al compartir el link (LinkedIn, WhatsApp, X…).
+  // Tiene que ser una URL absoluta. Sin esto, las redes tomaban la captura de
+  // Racional del hero (racional-preview.webp) como preview.
+  // eslint-disable-next-line no-undef
+  const OG_IMAGE = `https://panchyortega.github.io${__SITE_BASE__}/images/og-preview.png`;
+
   // Con `?privado` en el link, todo el sitio pide la clave (aunque ya se haya
   // ingresado antes). El link normal queda abierto. El sitio es estático, así que
   // se decide en el cliente después de hidratar.
@@ -19,6 +25,19 @@
     initLang();
   });
 </script>
+
+<svelte:head>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Panchi Ortega" />
+  <meta property="og:title" content="Panchi Ortega — Product Designer" />
+  <meta property="og:description" content="Portafolio de Panchi Ortega, Product Designer en Santiago, Chile." />
+  <meta property="og:image" content={OG_IMAGE} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Hero del portafolio de Panchi Ortega, Product Designer en Racional, junto a su termo con stickers" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={OG_IMAGE} />
+</svelte:head>
 
 {#snippet sitio()}
   <Nav />

@@ -63,5 +63,11 @@ function imageSizes() {
 }
 
 export default defineConfig({
-  plugins: [imageSizes(), sveltekit()]
+  plugins: [imageSizes(), sveltekit()],
+  define: {
+    // Base path absoluto (el `base` de $app/paths sale relativo, "./", en el
+    // HTML prerenderizado). Lo usa la imagen de vista previa (og:image), que
+    // tiene que ser una URL completa. Mismo valor que paths.base en svelte.config.js.
+    __SITE_BASE__: JSON.stringify(process.env.BASE_PATH ?? '/portfolio-june-2026')
+  }
 });
