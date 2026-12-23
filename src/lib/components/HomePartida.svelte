@@ -1,5 +1,5 @@
 <!--
-  Cierre de la home: "¿No sabes por dónde partir?" con dos caminos (dic 2026, pedido de Panchy).
+  Cierre de la home: "¿No sabes por dónde empezar?" con dos caminos (dic 2026, pedido de Panchy).
   Uno lleva al caso completo (Referidos) y el otro al más ligero (Movimientos). Cada opción es un link entero:
   foto a la izquierda (1:1) y, al lado, lo que la persona quiere leer, de qué va, minutos y a dónde lleva.
   Para cambiar los casos: OPCIONES (slug y foto) y los textos `partida.*` de ui.js.
