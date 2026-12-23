@@ -42,8 +42,22 @@
         }
       } catch (e) {}
     </script>
+    <script>
+      // Si se recarga con un caso abierto en el sheet, oculta la página completa
+      // hasta que CaseOverlay lo vuelva a abrir (tope 3 s, por si algo falla)
+      try {
+        var k = history.state && history.state['sveltekit:states'];
+        if (k && k.caso && matchMedia('(max-width: 900px)').matches) {
+          document.documentElement.setAttribute('data-case-pending', '');
+          setTimeout(function () {
+            document.documentElement.removeAttribute('data-case-pending');
+          }, 3000);
+        }
+      } catch (e) {}
+    </script>
     <style>
-      html[data-lang-pending] body { visibility: hidden; }
+      html[data-lang-pending] body,
+      html[data-case-pending] body { visibility: hidden; }
     </style>
     %sveltekit.head%
   </head>

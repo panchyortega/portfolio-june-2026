@@ -6,6 +6,7 @@
   No lleva X a propósito.
   @prop {() => void} onclose - se llama cuando ya terminó de bajar
   @prop {string} label - nombre accesible del diálogo
+  @prop {boolean} [instant] - aparece ya abierta, sin subir (al reabrir)
   @prop {HTMLElement} [scroller] - bindable: quien hace scroll adentro
   @prop {import('svelte').Snippet} children
 -->
@@ -13,7 +14,7 @@
   import { fade, fly } from 'svelte/transition';
   import { t } from '$lib/i18n/ui.js';
 
-  let { onclose, label, scroller = $bindable(), children } = $props();
+  let { onclose, label, instant = false, scroller = $bindable(), children } = $props();
 
   const CLOSE_DISTANCE = 120; // px
   const CLOSE_SPEED = 0.5; // px por ms: un tirón corto también cierra
@@ -115,12 +116,13 @@
   tabindex="-1"
   aria-label={$t('nav.cerrarCaso')}
   onclick={close}
-  transition:fade={{ duration: ms(250) }}
+  in:fade={{ duration: instant ? 0 : ms(250) }}
+  out:fade={{ duration: ms(250) }}
 ></button>
 
 <!-- La transición va en el contenedor y el arrastre en la hoja, para que no
      se pisen los dos transform -->
-<div class="holder" transition:fly={{ y: 800, duration: ms(400), opacity: 1 }} use:gesture>
+<div class="holder" in:fly={{ y: 800, duration: instant ? 0 : ms(400), opacity: 1 }} out:fly={{ y: 800, duration: ms(400), opacity: 1 }} use:gesture>
   <div
     class="sheet"
     class:dragging
