@@ -20,6 +20,7 @@ import { projectsEn } from './projects.en.js';
 export const projects = [
   {
     slug: 'racional-referidos',
+    favorito: true, // tag "Mi favorito" sobre la portada del home (uno solo, para que destaque)
     // Ficha para la home en columna (propuesta 'columna'): resumen antes → después → mi parte (+ métrica si hay),
     // chips y datos clave. Sin resumen, la fila usa desc.
     ficha: {

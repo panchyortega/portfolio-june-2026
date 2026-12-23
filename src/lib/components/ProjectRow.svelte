@@ -6,9 +6,10 @@
 -->
 <script>
   import { base } from '$app/paths';
-  import { ArrowUpRight, Clock } from '@lucide/svelte';
+  import { ArrowUpRight, Clock, Star } from '@lucide/svelte';
   import Icon from './Icon.svelte';
   import Tag from './Tag.svelte';
+  import { t } from '$lib/i18n/ui.js';
   import ImagePlaceholder from './ImagePlaceholder.svelte';
 
   let {
@@ -20,7 +21,8 @@
     datos = [],
     readingTime = undefined,
     image = undefined,
-    imageLabel = ''
+    imageLabel = '',
+    favorito = false // tag "Mi favorito" sobre la portada
   } = $props();
 
   // La portada puede ser imagen o video (loop mudo, sin controles: es solo un thumbnail)
@@ -35,6 +37,9 @@
       <img src={image} alt={title} loading="lazy" />
     {:else}
       <ImagePlaceholder label={imageLabel} height="100%" />
+    {/if}
+    {#if favorito}
+      <span class="row-favorito"><Tag size="lg" variant="primary"><Icon icon={Star} size="sm" />{$t('home.favorito')}</Tag></span>
     {/if}
   </div>
   <div class="row-body">
@@ -149,6 +154,7 @@
   /* Sin portada (placeholder) se reserva un 16:10; con portada, el marco
      toma la proporción real de la imagen o video (cualquier tamaño) */
   .row-media {
+    position: relative;
     aspect-ratio: 16 / 10;
     background: var(--bg-neutral-secondary);
     border: 1px solid var(--border-neutral-primary);
@@ -165,12 +171,15 @@
     pointer-events: none; /* el clic lo recibe el link de la fila */
     transition: transform var(--duration-slow) var(--ease-default);
   }
+  .row-favorito { position: absolute; top: 20px; left: 20px; z-index: 1; --icon-color: var(--icon-accent); }
+  .row-favorito :global(.tag) { gap: 8px; }
   .row-media-natural { aspect-ratio: auto; }
   .row-media-natural img,
   .row-media-natural video { height: auto; }
 
   @media (max-width: 600px) {
     .row-body { padding: 16px 0 0; }
+    .row-favorito { top: 12px; left: 12px; }
     /* En mobile los datos clave se ocultan para no alargar tanto cada proyecto */
     .row-datos { display: none; }
     /* En mobile el título baja un nivel (h2 → h3) */

@@ -11,6 +11,7 @@
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import HeroDesk from '$lib/components/HeroDesk.svelte';
   import ProjectRow from '$lib/components/ProjectRow.svelte';
+  import HomePartida from '$lib/components/HomePartida.svelte';
   import HeroClasico from '$lib/components/HeroClasico.svelte';
   import HeroTermo from '$lib/components/HeroTermo.svelte';
   import { heroVersion } from '$lib/stores/heroVersion.js';
@@ -61,6 +62,7 @@
             readingTime={readingTime(p.content, p, $lang)}
             image={p.image ? `${base}${p.image}` : undefined}
             imageLabel={p.imageLabel}
+            favorito={p.favorito}
           />
         {/each}
       </div>
@@ -81,6 +83,7 @@
       </div>
     {/if}
   </section>
+  <HomePartida {projects} />
 </main>
 
 <style>

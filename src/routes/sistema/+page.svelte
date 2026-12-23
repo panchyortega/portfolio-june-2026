@@ -32,7 +32,7 @@
     .sort();
 
   const documented = ['Icon', 'Tag', 'Button', 'Callout', 'ImagePlaceholder', 'ProjectCard', 'MetaCard', 'ExperienceItem', 'Columns', 'DataCard', 'ListItem', 'VideoFrame', 'SectionTitle', 'ContactAction', 'Sticker', 'LinkPreview'];
-  const inContext = ['Nav', 'NavMobileInferior', 'PasswordGate', 'Footer', 'TableOfContents', 'TocFloating', 'ContentLayout', 'PageHeader', 'HeroPhotos', 'HeroDesk', 'HeroClasico', 'ProjectRow', 'ProjectCardTicket', 'ProjectCardSobre', 'ProjectCardClip', 'ProjectCardText', 'ProjectCardPhoto', 'Lanyard', 'PhotoStack'];
+  const inContext = ['Nav', 'NavMobileInferior', 'PasswordGate', 'Footer', 'TableOfContents', 'TocFloating', 'ContentLayout', 'PageHeader', 'HeroPhotos', 'HeroDesk', 'HeroClasico', 'ProjectRow', 'HomePartida', 'ProjectCardTicket', 'ProjectCardSobre', 'ProjectCardClip', 'ProjectCardText', 'ProjectCardPhoto', 'Lanyard', 'PhotoStack'];
   const missing = allComponents.filter((c) => !documented.includes(c) && !inContext.includes(c));
 
   const neutralScale = ['white', '50','100','200','300','400','500','600','700','800','900', 'black'];
