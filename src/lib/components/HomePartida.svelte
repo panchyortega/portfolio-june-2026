@@ -1,7 +1,7 @@
 <!--
   Cierre de la home: "¿No sabes por dónde partir?" con dos caminos (dic 2026, pedido de Panchy).
   Uno lleva al caso completo (Referidos) y el otro al más ligero (Movimientos). Cada opción es un link entero:
-  foto a la izquierda (en mobile, cuadrada y arriba) y, al lado, lo que la persona quiere leer, de qué va, minutos y a dónde lleva.
+  foto a la izquierda (1:1; en mobile, chica y arriba) y, al lado, lo que la persona quiere leer, de qué va, minutos y a dónde lleva.
   Para cambiar los casos: OPCIONES (slug y foto) y los textos `partida.*` de ui.js.
   Excepción de tokens: el home puede usar valores propios (ver AGENTS.md).
 -->
@@ -51,7 +51,7 @@
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
   .opcion {
     display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-columns: 232px minmax(0, 1fr); /* foto 1:1 */
     border: 1px solid var(--border-neutral-primary);
     border-radius: 20px;
     overflow: hidden;
@@ -61,7 +61,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   .opcion:focus-visible { outline: var(--border-width-lg) solid var(--border-accent); outline-offset: 4px; }
-  .foto { position: relative; overflow: hidden; background: var(--fondo); min-height: 210px; }
+  .foto { position: relative; overflow: hidden; background: var(--fondo); aspect-ratio: 1; }
   .foto img {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
     transition: transform var(--duration-slow) var(--ease-default);
@@ -80,11 +80,11 @@
     .opcion:hover .foto img { transform: scale(1.04); }
     .opcion:hover .ir :global(.icon) { transform: translateX(3px); }
   }
-  /* Mobile: la foto va arriba, cuadrada y a todo el ancho (pedido de Panchy, dic 2026) */
-  @media (max-width: 600px) {
-    .opcion { grid-template-columns: minmax(0, 1fr); }
-    .foto { min-height: 0; aspect-ratio: 1; }
-    .texto { padding: 20px; }
+  /* Mobile: la foto es una miniatura cuadrada dentro de la card, arriba del texto (dibujo de Panchy, dic 2026) */
+  @media (max-width: 700px) {
+    .opcion { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px; }
+    .foto { width: 120px; border-radius: 12px; }
+    .texto { padding: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .foto img, .ir :global(.icon) { transition: none; }
