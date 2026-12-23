@@ -35,14 +35,11 @@ export const projects = [
     image: '/videos/proyectos/racional-referidos/portada.mp4',
     tags: [{ label: 'Racional', variant: 'primary' }, { label: '2026', variant: 'primary' }],
     meta: [
-      { label: 'Empresa', value: 'Racional / Fintech' },
+      { label: 'Tipo de proyecto', tags: [{ label: 'Profesional', variant: 'primary' }] },
+      { label: 'Empresa', value: 'Racional' },
       { label: 'Año', value: '2026' },
-      { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
-      { label: 'Mi rol', value: 'Product Designer' },
-      { label: 'Equipo', value: 'Growth, Diseño y Desarrollo' },
-      { label: 'Tiempo de diseño', value: '6 semanas, en distintos hitos' },
-      { label: 'Estado', tags: [{ label: 'Lanzado · Dic 2026' }] },
-      { label: 'Herramientas', value: 'Figma · Figma Make' }
+      { label: 'Mi rol', value: 'Product Designer encargada del rediseño completo del flujo de referidos, su validación y documentación.' },
+      { label: 'Equipo', value: 'Growth y Desarrollo, con revisiones y feedback del equipo de Diseño.' }
     ],
     content: racionalReferidos
   },
@@ -62,14 +59,11 @@ export const projects = [
     image: '/videos/proyectos/racional-movimientos/portada-morph.mp4',
     tags: [{ label: 'Racional', variant: 'primary' }, { label: '2026', variant: 'primary' }],
     meta: [
-      { label: 'Empresa', value: 'Racional / Fintech' },
+      { label: 'Tipo de proyecto', tags: [{ label: 'Profesional', variant: 'primary' }] },
+      { label: 'Empresa', value: 'Racional' },
       { label: 'Año', value: '2026' },
-      { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
-      { label: 'Mi rol', value: 'Product Designer' },
-      { label: 'Plataforma', value: 'Mobile' },
-      { label: 'Equipo', value: 'Diseño y Desarrollo' },
-      { label: 'Estado', tags: [{ label: 'En implementación' }] },
-      { label: 'Herramientas', value: 'Figma · Mobbin · Claude' }
+      { label: 'Mi rol', value: 'Product Designer encargada de identificar la oportunidad, explorar alternativas y diseñar las nuevas funcionalidades.' },
+      { label: 'Equipo', value: 'Soporte para validar la necesidad, Diseño para revisiones y feedback, y Desarrollo para la implementación.' }
     ],
     content: racionalMovimientos
   },
@@ -89,12 +83,11 @@ export const projects = [
     imageLabel: 'imagen — Racional: resumen pre-confirmación',
     tags: [{ label: 'Racional', variant: 'primary' }, { label: '2026', variant: 'primary' }],
     meta: [
-      { label: 'Empresa', value: 'Racional / Fintech' },
+      { label: 'Tipo de proyecto', tags: [{ label: 'Profesional', variant: 'primary' }] },
+      { label: 'Empresa', value: 'Racional' },
       { label: 'Año', value: '2026' },
-      { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
-      { label: 'Mi rol', value: 'Product Designer' },
-      { label: 'Estado', tags: [{ label: 'Experimento en curso' }] },
-      { label: 'Herramientas', value: 'Figma' }
+      { label: 'Mi rol', value: 'Product Designer encargada del diseño, las pruebas de usabilidad y la iteración de las propuestas.' },
+      { label: 'Equipo', value: 'Producto y Diseño para revisiones, feedback y definición de requerimientos.' }
     ],
     // El contenido vive en un .md aparte para editarlo cómodo (ver AGENTS.md)
     content: racionalResumenDeposito
@@ -115,11 +108,11 @@ export const projects = [
     imageLabel: 'imagen — Ulern',
     tags: [{ label: 'Ulern', variant: 'primary' }, { label: '2025', variant: 'primary' }],
     meta: [
-      { label: 'Empresa', value: 'Ulern / Edtech' },
+      { label: 'Tipo de proyecto', tags: [{ label: 'Profesional', variant: 'primary' }] },
+      { label: 'Empresa', value: 'Ulern' },
       { label: 'Año', value: '2025' },
-      { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
-      { label: 'Mi rol', value: 'Product Designer' },
-      { label: 'Herramientas', value: 'Figma · Notion · Whimsical' }
+      { label: 'Mi rol', value: 'Product Designer encargada de la definición funcional, los flujos, el diseño visual y la documentación del feature.' },
+      { label: 'Equipo', value: 'Producto y especialista en educación, con revisiones y feedback de la diseñadora senior.' }
     ],
     content: ulernMd
   },
@@ -139,11 +132,11 @@ export const projects = [
     imageLabel: 'imagen — Ucap Dashboard',
     tags: [{ label: 'Ulern', variant: 'primary' }, { label: '2025', variant: 'primary' }],
     meta: [
-      { label: 'Empresa', value: 'Ulern / Edtech' },
+      { label: 'Tipo de proyecto', tags: [{ label: 'Profesional', variant: 'primary' }] },
+      { label: 'Empresa', value: 'Ulern' },
       { label: 'Año', value: '2025' },
-      { label: 'Tipo', tags: [{ label: 'Profesional', variant: 'primary' }] },
-      { label: 'Mi rol', value: 'Product Designer' },
-      { label: 'Herramientas', value: 'Figma · Notion · PrimeVue · Tailwind' }
+      { label: 'Mi rol', value: 'Product Designer encargada del diseño end-to-end del MVP, desde la definición del producto hasta el handoff.' },
+      { label: 'Equipo', value: 'Producto, Desarrollo y Data Science, con revisiones y feedback de la diseñadora senior.' }
     ],
     content: ucapMd
   },
@@ -163,12 +156,10 @@ export const projects = [
     imageLabel: 'imagen — Aurora DS',
     tags: [{ label: 'Proyecto de título', variant: 'primary' }, { label: '2024', variant: 'primary' }],
     meta: [
-      { label: 'Empresa', value: 'PUCV — Wiki Casiopea' },
+      { label: 'Tipo de proyecto', tags: [{ label: 'Proyecto de título', variant: 'primary' }] },
       { label: 'Año', value: '2024' },
-      { label: 'Tipo', tags: [{ label: 'Capstone' }, { label: 'UI & Front-End' }] },
-      { label: 'Mi rol', value: 'Lead Designer' },
-      { label: 'Estado', tags: [{ label: 'Entregado', variant: 'primary' }] },
-      { label: 'Herramientas', value: 'Figma · GitHub · VS Code' }
+      { label: 'Mi rol', value: 'Diseñadora encargada de crear el sistema de diseño, su documentación y su implementación en código.' },
+      { label: 'Equipo', value: 'Dos compañeras de carrera encargadas de otras áreas de la plataforma y dos profesores guía. El desarrollo del sistema de diseño estuvo a mi cargo.' }
     ],
     content: auroraMd
   },

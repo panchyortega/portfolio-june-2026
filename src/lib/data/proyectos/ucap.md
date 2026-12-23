@@ -5,6 +5,12 @@
 
 ![Dashboard de Ucap en un computador y la app de Ucap en un celular](/images/proyectos/ucap/producto-web-y-mobile.png)
 
+:::titulo TLDR
+Resumen
+:::
+
+Los equipos de RRHH tenían dificultades para evaluar la efectividad de sus capacitaciones y detectar brechas de aprendizaje. Diseñé una plataforma B2B que transforma datos complejos en información útil para la toma de decisiones, trabajando directamente con perfiles técnicos y de negocio. El dashboard llegó a producción, aunque quedó pendiente su validación con empresas piloto.
+
 :::titulo 01. Problema
 RRHH invertía en capacitaciones sin saber si estaban funcionando
 :::

@@ -5,6 +5,12 @@
 
 ![Ucap dashboard on a computer and the Ucap app on a phone](/images/proyectos/ucap/producto-web-y-mobile.png)
 
+:::titulo TLDR
+Summary
+:::
+
+HR teams had trouble evaluating the effectiveness of their training programs and detecting learning gaps. I designed a B2B platform that turns complex data into useful information for decision-making, working directly with technical and business profiles. The dashboard reached production, although its validation with pilot companies was still pending.
+
 :::titulo 01. Problem
 HR invested in training without knowing whether it worked
 :::

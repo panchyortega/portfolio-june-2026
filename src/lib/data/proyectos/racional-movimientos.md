@@ -10,6 +10,12 @@
 
 ![Flujo para filtrar movimientos por rango de fechas y exportarlos en CSV](/videos/proyectos/racional-movimientos/filtros-movimientos-loop-v2.mp4)
 
+:::titulo TLDR
+Resumen
+:::
+
+Los inversionistas más activos de Racional tenían dificultades para encontrar transacciones específicas y llevar un registro de sus inversiones. Identifiqué esta oportunidad a partir de una entrevista y la contrasté con datos de tickets de soporte. Diseñé nuevos filtros y una funcionalidad de exportación, utilizando IA para explorar y probar distintas interacciones rápidamente. Tras su implementación, se espera reducir las consultas a soporte relacionadas con estas necesidades y medir el uso de los filtros y la cantidad de exportaciones mensuales.
+
 :::titulo 01. Problema
 Los usuarios más activos no tenían cómo encontrar ni exportar sus movimientos
 :::

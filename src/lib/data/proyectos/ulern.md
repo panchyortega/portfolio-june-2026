@@ -5,6 +5,12 @@
 
 ![Tres pantallas de Ulern: resultados de la sesión, desempeño por objetivo y exportación](/images/proyectos/ulern/portada.png)
 
+:::titulo TLDR
+Resumen
+:::
+
+Las sesiones de estudio terminaban sin entregar una sensación de logro ni orientar al estudiante sobre cómo continuar. Diseñé una experiencia de cierre que comunica los resultados de aprendizaje y propone próximos pasos personalizados, considerando fundamentos pedagógicos y objetivos de negocio. El cierre de sesión y las rutas de continuidad se encuentran en producción, y se espera que contribuyan a aumentar la tasa de finalización de sesiones y la percepción de valor del producto.
+
 :::titulo 01. Problema
 Las sesiones de estudio terminaban en un punto muerto
 :::

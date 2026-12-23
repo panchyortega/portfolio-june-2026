@@ -1,5 +1,5 @@
 <script>
-  import { ArrowLeft } from '@lucide/svelte';
+  import { ArrowLeft, Clock } from '@lucide/svelte';
   import Icon from './Icon.svelte';
   import { t } from '$lib/i18n/ui.js';
 
@@ -7,10 +7,11 @@
    * Page Header — encabezado consistente de páginas internas.
    * @prop {string} title - título (H1)
    * @prop {string} [subtitle] - bajada (párrafo secundario)
+   * @prop {string} [readingTime] - ej: "2–4 min de lectura" (casos de estudio, en lugar de la bajada)
    * @prop {string} [backHref] - si existe, muestra "← Volver" (solo proyectos)
    * @prop {string} [eyebrow] - texto pequeño sobre el título (opcional)
    */
-  let { title, subtitle, backHref, eyebrow } = $props();
+  let { title, subtitle, readingTime, backHref, eyebrow } = $props();
 </script>
 
 <header class="page-header">
@@ -28,6 +29,10 @@
 
   {#if subtitle}
     <p class="ph-subtitle type-body">{subtitle}</p>
+  {/if}
+
+  {#if readingTime}
+    <p class="ph-reading type-small"><Icon icon={Clock} size="sm" /> {readingTime}</p>
   {/if}
 
 </header>
@@ -61,6 +66,14 @@
 
   .ph-subtitle {
     color: var(--text-secondary);
+  }
+
+  .ph-reading {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-gap-xs);
+    color: var(--text-secondary);
+    --icon-color: var(--icon-secondary);
   }
 
 </style>

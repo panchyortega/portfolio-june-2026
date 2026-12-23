@@ -5,6 +5,12 @@
 
 ![Deposit summary, its breakdown and the explanation of why a stock isn't bought](/videos/proyectos/racional-resumen-deposito/apertura-resumen-v3.mp4)
 
+:::titulo TLDR
+Summary
+:::
+
+Some users found out after depositing that part of their money stayed uninvested, without understanding why. I designed a summary screen that shows this information in advance and organizes the level of detail around the needs of different types of investors. Based on tests with 100+ people, we iterated on the proposal and launched a three-variant experiment to identify the best solution without hurting the flow’s conversion. In the long run, it is expected to reduce support requests and encourage recurring deposits.
+
 :::titulo 01. Problem
 Part of the money stayed uninvested and nobody knew why
 :::

@@ -25,14 +25,11 @@ export const projectsEn = {
     desc: 'I redesigned the complete flow for its 2.0 release. Previously, referred users received money to invest but, as newcomers, often didn’t know what to invest in. The new reward is a randomly selected stock that removes that decision, while its reveal animation makes the first investing experience feel like opening a gift.',
     imageLabel: 'image — Racional: referral program',
     meta: [
-      { label: 'Company', value: 'Racional / Fintech' },
+      { label: 'Project type', tags: [professional] },
+      { label: 'Company', value: 'Racional' },
       { label: 'Year', value: '2026' },
-      { label: 'Type', tags: [professional] },
-      { label: 'My role', value: 'Product Designer' },
-      { label: 'Team', value: 'Growth, Design and Engineering' },
-      { label: 'Design time', value: '6 weeks, across several milestones' },
-      { label: 'Status', tags: [{ label: 'Launched · Dec 2026' }] },
-      { label: 'Tools', value: 'Figma · Figma Make' }
+      { label: 'My role', value: 'Product Designer in charge of the complete redesign of the referral flow, its validation and documentation.' },
+      { label: 'Team', value: 'Growth and Engineering, with reviews and feedback from the Design team.' }
     ],
     content: racionalReferidos
   },
@@ -47,14 +44,11 @@ export const projectsEn = {
     desc: 'Improvement of existing filters and introduction of a transaction export feature. These enhancements make it easier to find specific transactions and manage investments.',
     imageLabel: 'image — Racional: transaction filters and export',
     meta: [
-      { label: 'Company', value: 'Racional / Fintech' },
+      { label: 'Project type', tags: [professional] },
+      { label: 'Company', value: 'Racional' },
       { label: 'Year', value: '2026' },
-      { label: 'Type', tags: [professional] },
-      { label: 'My role', value: 'Product Designer' },
-      { label: 'Platform', value: 'Mobile' },
-      { label: 'Team', value: 'Design and Engineering' },
-      { label: 'Status', tags: [{ label: 'In development' }] },
-      { label: 'Tools', value: 'Figma · Mobbin · Claude' }
+      { label: 'My role', value: 'Product Designer in charge of identifying the opportunity, exploring alternatives and designing the new features.' },
+      { label: 'Team', value: 'Support to validate the need, Design for reviews and feedback, and Engineering for implementation.' }
     ],
     content: racionalMovimientos
   },
@@ -69,12 +63,11 @@ export const projectsEn = {
     desc: 'Design of a new summary screen before confirming a deposit into Racional Portfolios, allowing users to understand how their money will be allocated and why some of it might remain uninvested.',
     imageLabel: 'image — Racional: summary before confirming',
     meta: [
-      { label: 'Company', value: 'Racional / Fintech' },
+      { label: 'Project type', tags: [professional] },
+      { label: 'Company', value: 'Racional' },
       { label: 'Year', value: '2026' },
-      { label: 'Type', tags: [professional] },
-      { label: 'My role', value: 'Product Designer' },
-      { label: 'Status', tags: [{ label: 'Experiment running' }] },
-      { label: 'Tools', value: 'Figma' }
+      { label: 'My role', value: 'Product Designer in charge of the design, usability testing and iteration of the proposals.' },
+      { label: 'Team', value: 'Product and Design for reviews, feedback and requirements definition.' }
     ],
     content: racionalResumenDeposito
   },
@@ -89,11 +82,11 @@ export const projectsEn = {
     desc: 'Design of an end-of-session screen for Ulern, incorporating learning feedback and data-driven animations, with a UX approach grounded in educational principles.',
     imageLabel: 'image — Ulern',
     meta: [
-      { label: 'Company', value: 'Ulern / Edtech' },
+      { label: 'Project type', tags: [professional] },
+      { label: 'Company', value: 'Ulern' },
       { label: 'Year', value: '2025' },
-      { label: 'Type', tags: [professional] },
-      { label: 'My role', value: 'Product Designer' },
-      { label: 'Tools', value: 'Figma · Notion · Whimsical' }
+      { label: 'My role', value: 'Product Designer in charge of the functional definition, flows, visual design and documentation of the feature.' },
+      { label: 'Team', value: 'Product and an education specialist, with reviews and feedback from the senior designer.' }
     ],
     content: ulernMd
   },
@@ -108,11 +101,11 @@ export const projectsEn = {
     desc: 'End-to-end design of an AI-powered B2B corporate learning platform. Complex dashboards, data visualization, and cross-functional collaboration.',
     imageLabel: 'image — Ucap Dashboard',
     meta: [
-      { label: 'Company', value: 'Ulern / Edtech' },
+      { label: 'Project type', tags: [professional] },
+      { label: 'Company', value: 'Ulern' },
       { label: 'Year', value: '2025' },
-      { label: 'Type', tags: [professional] },
-      { label: 'My role', value: 'Product Designer' },
-      { label: 'Tools', value: 'Figma · Notion · PrimeVue · Tailwind' }
+      { label: 'My role', value: 'Product Designer in charge of the end-to-end design of the MVP, from product definition to handoff.' },
+      { label: 'Team', value: 'Product, Engineering and Data Science, with reviews and feedback from the senior designer.' }
     ],
     content: ucapMd
   },
@@ -128,12 +121,10 @@ export const projectsEn = {
     imageLabel: 'image — Aurora DS',
     tags: [{ label: 'Thesis project', variant: 'primary' }, { label: '2024', variant: 'primary' }],
     meta: [
-      { label: 'Company', value: 'PUCV — Wiki Casiopea' },
+      { label: 'Project type', tags: [{ label: 'Thesis project', variant: 'primary' }] },
       { label: 'Year', value: '2024' },
-      { label: 'Type', tags: [{ label: 'Capstone' }, { label: 'UI & Front-End' }] },
-      { label: 'My role', value: 'Lead Designer' },
-      { label: 'Status', tags: [{ label: 'Delivered', variant: 'primary' }] },
-      { label: 'Tools', value: 'Figma · GitHub · VS Code' }
+      { label: 'My role', value: 'Designer in charge of creating the design system, its documentation and its implementation in code.' },
+      { label: 'Team', value: 'Two classmates in charge of other areas of the platform and two faculty advisors. I was responsible for developing the design system.' }
     ],
     content: auroraMd
   },

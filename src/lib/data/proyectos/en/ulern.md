@@ -5,6 +5,12 @@
 
 ![Three Ulern screens: session results, performance by learning goal and export](/images/proyectos/ulern/portada.png)
 
+:::titulo TLDR
+Summary
+:::
+
+Study sessions ended without giving students a sense of achievement or guidance on how to continue. I designed a session ending that communicates learning results and suggests personalized next steps, considering educational principles and business goals. The session ending and the continuation paths are in production, and they are expected to help increase the session completion rate and the perceived value of the product.
+
 :::titulo 01. Problem
 Study sessions ended at a dead end
 :::

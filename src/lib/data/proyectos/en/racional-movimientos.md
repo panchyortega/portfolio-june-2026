@@ -5,6 +5,12 @@
 
 ![Flow to filter transactions by date range and export them as CSV](/videos/proyectos/racional-movimientos/filtros-movimientos-loop-v2.mp4)
 
+:::titulo TLDR
+Summary
+:::
+
+Racional’s most active investors had trouble finding specific transactions and keeping a record of their investments. I identified this opportunity in an interview and checked it against support ticket data. I designed new filters and an export feature, using AI to explore and test different interactions quickly. Once implemented, it is expected to reduce support requests related to these needs, and we plan to measure filter usage and the number of monthly exports.
+
 :::titulo 01. Problem
 The most active users had no way to find or export their transactions
 :::

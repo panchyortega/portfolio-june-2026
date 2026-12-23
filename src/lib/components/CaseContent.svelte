@@ -19,9 +19,14 @@
   import Icon from '$lib/components/Icon.svelte';
   import { lang } from '$lib/stores/lang.js';
   import { t } from '$lib/i18n/ui.js';
+  import { readingTime } from '$lib/markdown.js';
 
   let { data, sheet = false } = $props();
   let { project, html, toc, prev, next } = $derived(data[$lang] ?? data.es);
+
+  // Los casos que abren con la sección TLDR muestran el tiempo de lectura en vez
+  // de la bajada (el resumen ya cumple ese rol). El resto (Otros, Glukko) la mantiene.
+  let hasTldr = $derived(toc[0]?.id === 'tldr');
 
   let proseEl;
 
@@ -51,7 +56,8 @@
 
   <PageHeader
     title={project.title}
-    subtitle={project.desc}
+    subtitle={hasTldr ? undefined : project.desc}
+    readingTime={hasTldr ? readingTime(project.content, project, $lang) : undefined}
     backHref={sheet ? undefined : `${base}/`}
   />
 

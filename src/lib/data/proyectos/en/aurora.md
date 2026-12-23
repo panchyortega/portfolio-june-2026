@@ -5,6 +5,12 @@
 
 ![Aurora design system components morphing into one another: button, search field, radio buttons, tabs, infobox and table of contents, until they assemble the course page on web and mobile](/videos/proyectos/aurora/morph-componentes.mp4)
 
+:::titulo TLDR
+Summary
+:::
+
+The complexity of Wiki Casiopea made it hard to use and adopt within the university community. After doing research with students and faculty, I designed a modular design system to modernize its interface and make future collaboration easier. Although the technical limitations at the time prevented the proposal from being implemented on the platform, the component documentation and page templates were completed so the project can be picked up again in the future.
+
 :::titulo 01. Context
 A new skin for Chile's largest academic wiki
 :::

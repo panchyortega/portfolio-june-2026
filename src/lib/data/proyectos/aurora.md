@@ -5,6 +5,12 @@
 
 ![Componentes del sistema de diseño de Aurora transformándose uno en otro: botón, buscador, radio buttons, tabs, infobox y tabla de contenidos, hasta armar la página de curso en web y en celular](/videos/proyectos/aurora/morph-componentes.mp4)
 
+:::titulo TLDR
+Resumen
+:::
+
+La complejidad de Wiki Casiopea dificultaba su uso y adopción dentro de la comunidad universitaria. Tras investigar con estudiantes y docentes, diseñé un sistema de diseño modular para modernizar su interfaz y facilitar futuras colaboraciones. Si bien las limitaciones técnicas del momento impidieron implementar la propuesta en la plataforma, quedaron desarrolladas la documentación de componentes y las plantillas de páginas para retomar el proyecto en el futuro.
+
 :::titulo 01. Contexto
 Una nueva skin para la wiki académica más grande de Chile
 :::

@@ -19,7 +19,7 @@ export const experience = [
     rol: 'Product Designer',
     fecha: '02/2026 — present',
     tags: ['Fintech', 'Startup', 'Mobile', 'Investing', 'Figma', 'Agile'],
-    desc: 'I work on a multidisciplinary team with a lot of autonomy, where we use data, experimentation and AI to design and iterate quickly. I led the redesign of the referral program, quadrupling the accounts that make their first investment thanks to a referral. Today I design financial experiences and contribute to the design system.'
+    desc: 'I work on a multidisciplinary team with a lot of autonomy, where we use data, experimentation and AI to design and iterate quickly. I led the redesign of the referral program, and the number of referrals who deposited almost tripled in the first days after launch. Today I design financial experiences and contribute to the design system.'
   },
   {
     id: 'ulern',

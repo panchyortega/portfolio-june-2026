@@ -5,6 +5,12 @@
 
 ![Referral program walkthrough: sharing the code, entering it and seeing the reward](/videos/proyectos/racional-referidos/recorrido-referidos.mp4)
 
+:::titulo TLDR
+Summary
+:::
+
+The referral program had barriers for people who came to Racional with no investing experience. I redesigned the complete flow for its 2.0 release, considering the different onboarding states, the reward experience and the tracking of invitations. In the first days after launch, the number of referrals who deposited almost tripled and code usage went up by about 70% compared to equivalent periods in previous months.
+
 :::titulo 01. Context
 The reward was already decided, my job was to make it work
 :::

@@ -11,6 +11,12 @@
 
 ![Resumen del depósito, su desglose y la explicación de por qué una acción no se compra](/videos/proyectos/racional-resumen-deposito/apertura-resumen-v3.mp4)
 
+:::titulo TLDR
+Resumen
+:::
+
+Algunos usuarios descubrían después de depositar que parte de su dinero quedaba sin invertir, sin entender por qué. Diseñé una pantalla de resumen que anticipa esta información y organiza el nivel de detalle según las necesidades de distintos tipos de inversionistas. A partir de pruebas con 100+ personas, iteramos la propuesta y lanzamos un experimento de tres variantes para identificar la mejor solución sin perjudicar la conversión del flujo. A largo plazo, se espera reducir las consultas a soporte y favorecer la recurrencia de depósitos.
+
 :::titulo 01. Problema
 Parte de la plata quedaba sin invertir y nadie sabía por qué
 :::

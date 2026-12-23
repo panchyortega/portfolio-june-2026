@@ -14,6 +14,12 @@
 
 ![Recorrido del programa de referidos: compartir el código, ingresarlo y ver el premio](/videos/proyectos/racional-referidos/recorrido-referidos.mp4)
 
+:::titulo TLDR
+Resumen
+:::
+
+El programa de referidos presentaba barreras para quienes llegaban a Racional sin experiencia invirtiendo. Rediseñé el flujo completo para su versión 2.0, considerando los distintos estados del onboarding, la experiencia de premiación y el seguimiento de las invitaciones. Durante los primeros días del lanzamiento, los referidos que depositaron casi se triplicaron y el uso de códigos aumentó cerca de un 70% respecto a períodos equivalentes de los meses anteriores.
+
 :::titulo 01. Contexto
 El premio ya estaba decidido, mi trabajo fue hacer que funcionara
 :::

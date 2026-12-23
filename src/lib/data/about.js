@@ -18,7 +18,7 @@ export const experience = [
     rol: 'Product Designer',
     fecha: '02/2026 — presente',
     tags: ['Fintech', 'Startup', 'Mobile', 'Inversiones', 'Figma', 'Agile'],
-    desc: 'Trabajo en un equipo multidisciplinario con bastante autonomía, donde utilizamos datos, experimentación e IA para diseñar e iterar rápidamente. Lideré el rediseño del programa de referidos, cuadruplicando las cuentas que realizan su primera inversión gracias a un referido. Actualmente diseño experiencias financieras y contribuyo al sistema de diseño.'
+    desc: 'Trabajo en un equipo multidisciplinario con bastante autonomía, donde utilizamos datos, experimentación e IA para diseñar e iterar rápidamente. Lideré el rediseño del programa de referidos, con el que los referidos que depositaron casi se triplicaron durante los primeros días del lanzamiento. Actualmente diseño experiencias financieras y contribuyo al sistema de diseño.'
   },
   {
     id: 'ulern',
