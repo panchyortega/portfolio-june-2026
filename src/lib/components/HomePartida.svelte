@@ -1,7 +1,7 @@
 <!--
   Cierre de la home: "¿No sabes por dónde partir?" con dos caminos (dic 2026, pedido de Panchy).
   Uno lleva al caso completo (Referidos) y el otro al más ligero (Movimientos). Cada opción es un link entero:
-  foto a la izquierda y, a la derecha, lo que la persona quiere leer, de qué va, minutos y a dónde lleva.
+  foto a la izquierda (en mobile, cuadrada y arriba) y, al lado, lo que la persona quiere leer, de qué va, minutos y a dónde lleva.
   Para cambiar los casos: OPCIONES (slug y foto) y los textos `partida.*` de ui.js.
   Excepción de tokens: el home puede usar valores propios (ver AGENTS.md).
 -->
@@ -16,11 +16,10 @@
   /** @prop {Array} projects - proyectos ya en el idioma actual (para calcular los minutos) */
   let { projects = [] } = $props();
 
-  // fondo: el color de la foto, para achicarla en mobile sin que se note el borde. origen: de dónde se achica
-  // ('bottom' si el teléfono sale cortado por abajo)
+  // fondo: el color de la foto, se ve mientras carga
   const OPCIONES = [
-    { id: 'completo', slug: 'racional-referidos', foto: '/images/home/partida/referidos.webp', fondo: '#dcefeb', origen: 'bottom' },
-    { id: 'ligero', slug: 'racional-movimientos', foto: '/images/home/partida/movimientos.webp', fondo: '#f5cad7', origen: 'center' }
+    { id: 'completo', slug: 'racional-referidos', foto: '/images/home/partida/referidos.webp', fondo: '#dcefeb' },
+    { id: 'ligero', slug: 'racional-movimientos', foto: '/images/home/partida/movimientos.webp', fondo: '#f5cad7' }
   ];
   const opciones = $derived(
     OPCIONES.map((o) => ({ ...o, p: projects.find((p) => p.slug === o.slug) })).filter((o) => o.p)
@@ -33,7 +32,7 @@
     {#each opciones as o}
       <li>
         <a class="opcion" href="{base}/proyectos/{o.slug}">
-          <span class="foto" style="--fondo:{o.fondo}; --origen:{o.origen}"><img src="{base}{o.foto}" alt="" loading="lazy" /></span>
+          <span class="foto" style="--fondo:{o.fondo}"><img src="{base}{o.foto}" alt="" loading="lazy" /></span>
           <span class="texto">
             <span class="quiero type-h3">{$t(`partida.${o.id}.titulo`)}</span>
             <span class="desc">{$t(`partida.${o.id}.desc`)}</span>
@@ -81,15 +80,11 @@
     .opcion:hover .foto img { transform: scale(1.04); }
     .opcion:hover .ir :global(.icon) { transform: translateX(3px); }
   }
+  /* Mobile: la foto va arriba, cuadrada y a todo el ancho (pedido de Panchy, dic 2026) */
   @media (max-width: 600px) {
-    .opcion { grid-template-columns: 112px minmax(0, 1fr); }
-    .foto { min-height: 0; }
-    .foto img { transform: scale(0.76); transform-origin: var(--origen); }
-    .texto { padding: 16px; }
-    .quiero { font-size: var(--size-lg); }
-    .desc { font-size: var(--size-sm); margin-top: 6px; }
-    .min { margin-top: 10px; }
-    .ir { font-size: var(--size-sm); margin-top: 12px; }
+    .opcion { grid-template-columns: minmax(0, 1fr); }
+    .foto { min-height: 0; aspect-ratio: 1; }
+    .texto { padding: 20px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .foto img, .ir :global(.icon) { transition: none; }
