@@ -25,6 +25,23 @@
     favorito = false // tag "Mi favorito" sobre la portada
   } = $props();
 
+  // El tag "Mi favorito" se ve mientras la persona scrollea y se desvanece cuando se queda quieta,
+  // para no tapar la portada (pedido de Panchy, dic 2026)
+  const QUIETA_MS = 1200;
+  let quieta = $state(false);
+  $effect(() => {
+    if (!favorito) return;
+    let timer;
+    const alMover = () => {
+      quieta = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => (quieta = true), QUIETA_MS);
+    };
+    alMover();
+    window.addEventListener('scroll', alMover, { passive: true });
+    return () => { clearTimeout(timer); window.removeEventListener('scroll', alMover); };
+  });
+
   // La portada puede ser imagen o video (loop mudo, sin controles: es solo un thumbnail)
   let isVideo = $derived(/\.(mp4|webm|mov|m4v)$/i.test(image ?? ''));
 </script>
@@ -39,7 +56,7 @@
       <ImagePlaceholder label={imageLabel} height="100%" />
     {/if}
     {#if favorito}
-      <span class="row-favorito"><Tag size="lg" variant="primary"><Icon icon={Star} size="sm" />{$t('home.favorito')}</Tag></span>
+      <span class="row-favorito" class:quieta><Tag size="lg" variant="primary"><Icon icon={Star} size="sm" />{$t('home.favorito')}</Tag></span>
     {/if}
   </div>
   <div class="row-body">
@@ -171,7 +188,8 @@
     pointer-events: none; /* el clic lo recibe el link de la fila */
     transition: transform var(--duration-slow) var(--ease-default);
   }
-  .row-favorito { position: absolute; top: 20px; left: 20px; z-index: 1; --icon-color: var(--icon-accent); }
+  .row-favorito { position: absolute; top: 20px; left: 20px; z-index: 1; --icon-color: var(--icon-accent); pointer-events: none; transition: opacity 0.2s ease; }
+  .row-favorito.quieta { opacity: 0; transition-duration: 0.5s; }
   .row-favorito :global(.tag) { gap: 8px; }
   .row-media-natural { aspect-ratio: auto; }
   .row-media-natural img,
