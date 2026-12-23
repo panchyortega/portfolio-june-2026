@@ -1,7 +1,8 @@
 <!--
   NavCaso — barra de abajo dentro de un caso (mobile): caso anterior, índice con
-  progreso de lectura y caso siguiente. Las flechas son secundarias; la de
-  siguiente pasa a acento al llegar al final.
+  la sección actual y caso siguiente. Se esconde al bajar, para no distraer de
+  la lectura, y vuelve al subir un poco o al terminar el caso; ahí la flecha de
+  siguiente pasa a acento.
   @prop {Array<{text: string, id: string, depth: number}>} items - índice del caso
   @prop {string} label - nombre del caso (se muestra si no hay índice)
   @prop {{slug: string, label: string}} prev
@@ -13,13 +14,14 @@
   import { tick } from 'svelte';
   import { ArrowLeft, ArrowRight, List } from '@lucide/svelte';
   import { t } from '$lib/i18n/ui.js';
+  import { hideOnScroll } from '$lib/actions/hideOnScroll.js';
   import FloatingButton from './FloatingButton.svelte';
   import Icon from './Icon.svelte';
 
   let { items = [], label, prev, next, scroller = undefined } = $props();
 
   let sections = $derived(items.filter((i) => i.depth === 2));
-  let progress = $state(0);
+  let ended = $state(false);
   let active = $state(0);
   let open = $state(false);
   let wrap = $state();
@@ -30,15 +32,18 @@
   function read() {
     const el = scroller ?? document.documentElement;
     const height = scroller ? el.clientHeight : window.innerHeight;
-    const max = el.scrollHeight - height;
     const y = scroller ? el.scrollTop : window.scrollY;
-    progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 1;
+    // El caso termina donde termina su texto, no el footer ni el aire de abajo
+    const prose = el.querySelector('.prose');
+    const bottom = prose ? prose.getBoundingClientRect().bottom - viewTop() + y : el.scrollHeight;
+    const max = Math.min(bottom, el.scrollHeight) - height;
+    ended = y >= max - 1;
     let i = 0;
     sections.forEach((s, n) => {
       const h = find(s.id);
       if (h && h.getBoundingClientRect().top - viewTop() <= height * 0.35) i = n;
     });
-    active = progress > 0.98 && sections.length ? sections.length - 1 : i;
+    active = ended && sections.length ? sections.length - 1 : i;
   }
 
   $effect(() => {
@@ -66,8 +71,8 @@
 <svelte:window onkeydown={(e) => { if (open && e.key === 'Escape') { e.stopPropagation(); open = false; } }} />
 <svelte:document onpointerdown={(e) => { if (open && !e.composedPath().includes(wrap)) open = false; }} />
 
-<nav class="casebar" class:in-sheet={scroller} aria-label={$t('nav.caso')}>
-  <FloatingButton size="lg" href="{base}/proyectos/{prev.slug}" label="{$t('proyecto.anterior')}: {prev.label}">
+<nav class="casebar" use:hideOnScroll={{ scroller, show: ended || open }} aria-label={$t('nav.caso')}>
+  <FloatingButton href="{base}/proyectos/{prev.slug}" label="{$t('proyecto.anterior')}: {prev.label}">
     <Icon icon={ArrowLeft} />
   </FloatingButton>
 
@@ -87,13 +92,12 @@
       disabled={!sections.length}
       onclick={() => (open = !open)}
     >
-      {#key active}<span class="label">{sections[active]?.text ?? label}</span>{/key}
       {#if sections.length}<Icon icon={List} />{/if}
-      <span class="progress" style="transform: scaleX({progress})" aria-hidden="true"></span>
+      {#key active}<span class="label">{sections[active]?.text ?? label}</span>{/key}
     </button>
   </div>
 
-  <FloatingButton size="lg" variant={progress > 0.97 ? 'accent' : 'surface'} href="{base}/proyectos/{next.slug}" label="{$t('proyecto.siguiente')}: {next.label}">
+  <FloatingButton variant={ended ? 'accent' : 'surface'} href="{base}/proyectos/{next.slug}" label="{$t('proyecto.siguiente')}: {next.label}">
     <Icon icon={ArrowRight} />
   </FloatingButton>
 </nav>
@@ -110,18 +114,23 @@
     z-index: 150;
     align-items: flex-end;
     gap: var(--spacing-gap-xs);
+    transition:
+      transform var(--duration-normal) var(--ease-sheet),
+      opacity var(--duration-normal) var(--ease-default);
+  }
+  .casebar:global([data-hidden]) {
+    transform: translateY(calc(100% + var(--spacing-inset-lg) + env(safe-area-inset-bottom)));
+    opacity: 0;
+    pointer-events: none;
   }
   .index { position: relative; flex: 1; min-width: 0; }
   .pill {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--spacing-gap-xs);
     width: 100%;
-    height: var(--size-touch-lg);
-    padding: 0 var(--spacing-inset-md) 0 var(--spacing-inset-lg);
-    position: relative;
-    overflow: hidden;
+    height: var(--size-touch);
+    padding: 0 var(--spacing-inset-md);
     border-radius: var(--radius-pill);
     border: var(--border-width-md) solid var(--border-neutral-primary);
     background: var(--bg-neutral-primary);
@@ -145,15 +154,6 @@
     animation: rise var(--duration-normal) var(--ease-sheet);
   }
   @keyframes rise { from { opacity: 0; translate: 0 var(--spacing-inset-xs); } }
-  .progress {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: var(--spacing-inset-2xs);
-    background: var(--border-accent-subtle);
-    transform-origin: left;
-  }
 
   .panel {
     position: absolute;
@@ -197,7 +197,7 @@
     .casebar { display: flex; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .panel { transition: none; }
+    .casebar, .panel { transition: none; }
     .label { animation: none; }
   }
 </style>

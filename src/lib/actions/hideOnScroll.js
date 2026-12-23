@@ -4,25 +4,37 @@
   haga parpadear. Arriba de todo siempre se ve, y también si recibe el foco
   del teclado. Marca el elemento con [data-hidden]; cada componente decide
   cómo se ve ese estado.
+
+  Opciones:
+  - scroller: quien hace scroll (ej. el sheet); sin él, la ventana
+  - show: mientras sea true se queda visible (ej. al final de un caso)
 */
 const TOP = 24; // px desde arriba en que siempre se ve
 const HIDE = 12; // px bajando para esconder
 const SHOW = 8; // px subiendo para mostrar
 
-export function hideOnScroll(node) {
-  let last = window.scrollY;
+export function hideOnScroll(node, { scroller, show = false } = {}) {
+  const target = scroller ?? window;
+  let keep = show;
+  let last = position();
   let acc = 0;
+
+  function position() {
+    const el = scroller ?? document.documentElement;
+    const height = scroller ? el.clientHeight : window.innerHeight;
+    const y = scroller ? el.scrollTop : window.scrollY;
+    return Math.max(0, Math.min(y, el.scrollHeight - height)); // ignora el rebote de iOS
+  }
 
   function set(hidden) {
     node.toggleAttribute('data-hidden', hidden);
   }
 
   function onScroll() {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const y = Math.max(0, Math.min(window.scrollY, max)); // ignora el rebote de iOS
+    const y = position();
     const d = y - last;
     last = y;
-    if (y < TOP) {
+    if (keep || y < TOP) {
       acc = 0;
       set(false);
       return;
@@ -37,12 +49,19 @@ export function hideOnScroll(node) {
     if (e.target.matches(':focus-visible')) set(false);
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
+  target.addEventListener('scroll', onScroll, { passive: true });
   node.addEventListener('focusin', onFocus);
 
   return {
+    update({ show: next = false } = {}) {
+      keep = next;
+      if (keep) {
+        acc = 0;
+        set(false);
+      }
+    },
     destroy() {
-      window.removeEventListener('scroll', onScroll);
+      target.removeEventListener('scroll', onScroll);
       node.removeEventListener('focusin', onFocus);
     }
   };

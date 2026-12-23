@@ -163,11 +163,10 @@
   --mark-on-navbar:        var(--primary-200);
   --mark-on-navbar-active: var(--primary-600);
   --size-touch:            var(--space-48);  /* mínimo para tocar con el dedo */
-  --size-touch-lg:         var(--space-64);  /* controles de la barra de un caso */
   --size-navbar-icon:      var(--space-24);
   --size-navbar-mark:      var(--space-28);
   --size-grip:             var(--space-40);  /* ancho del handle del sheet */
-  --bar-clearance:         calc(var(--size-touch-lg) + var(--space-32)); /* lo que la barra tapa abajo */
+  --bar-clearance:         calc(var(--size-touch) + var(--space-48)); /* lo que la barra tapa abajo */
   --shadow-floating:       0 4px 14px hsl(var(--shadow-color) / 0.10);
   --shadow-navbar:         0 8px 28px hsl(var(--shadow-color) / 0.28);
   --ease-sheet:            cubic-bezier(0.32, 0.72, 0, 1);

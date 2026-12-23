@@ -4,16 +4,15 @@
   llamar la atención, y cambia con una transición y un pequeño salto.
   Si recibe `href` es un <a>; si no, un <button>.
   @prop {'surface' | 'accent'} variant
-  @prop {'md' | 'lg'} size - md: 48px (arriba) · lg: 64px (barra de abajo)
   @prop {string} label - nombre accesible (obligatorio si solo lleva ícono)
 -->
 <script>
-  let { variant = 'surface', size = 'md', href = undefined, label = undefined, children, ...rest } = $props();
+  let { variant = 'surface', href = undefined, label = undefined, children, ...rest } = $props();
 </script>
 
 <svelte:element
   this={href ? 'a' : 'button'}
-  class="fab fab-{variant} fab-{size}"
+  class="fab fab-{variant}"
   {href}
   type={href ? undefined : 'button'}
   aria-label={label}
@@ -54,11 +53,6 @@
   .fab:focus-visible {
     outline: var(--border-width-lg) solid var(--border-accent);
     outline-offset: var(--border-width-lg);
-  }
-  .fab-lg {
-    min-width: var(--size-touch-lg);
-    height: var(--size-touch-lg);
-    --icon-size-md: var(--size-navbar-icon);
   }
   .fab-accent {
     background: var(--bg-accent);

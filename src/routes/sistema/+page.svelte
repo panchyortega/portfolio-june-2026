@@ -202,11 +202,11 @@
     <div class="comp-block">
       <p class="comp-name type-label">FloatingButton</p>
       <div class="comp-demo">
-        <FloatingButton label="Ejemplo md"><Icon icon={Moon} size="md" /></FloatingButton>
-        <FloatingButton size="lg" label="Ejemplo lg"><Icon icon={ArrowRight} /></FloatingButton>
-        <FloatingButton size="lg" variant="accent" label="Ejemplo lg con acento"><Icon icon={ArrowRight} /></FloatingButton>
+        <FloatingButton label="Ejemplo"><Icon icon={Moon} size="md" /></FloatingButton>
+        <FloatingButton label="Ejemplo con flecha"><Icon icon={ArrowRight} /></FloatingButton>
+        <FloatingButton variant="accent" label="Ejemplo con acento"><Icon icon={ArrowRight} /></FloatingButton>
       </div>
-      <p class="muted type-small">Controles flotantes de la navegación mobile. md (48px) arriba, lg (64px) en la barra de un caso. El acento se reserva para la flecha de siguiente al terminar de leer.</p>
+      <p class="muted type-small">Controles flotantes de la navegación mobile, siempre de 48px. El acento se reserva para la flecha de siguiente al terminar de leer.</p>
     </div>
     <div class="comp-block">
       <p class="comp-name type-label">BrandMark</p>
