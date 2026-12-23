@@ -24,9 +24,9 @@
   let { data, sheet = false } = $props();
   let { project, html, toc, prev, next } = $derived(data[$lang] ?? data.es);
 
-  // Los casos que abren con la sección TLDR muestran el tiempo de lectura en vez
+  // Los casos que abren con la sección TL;DR muestran el tiempo de lectura en vez
   // de la bajada (el resumen ya cumple ese rol). El resto (Otros, Glukko) la mantiene.
-  let hasTldr = $derived(toc[0]?.id === 'tldr');
+  let hasTldr = $derived(toc[0]?.id === '01-tl-dr');
 
   let proseEl;
 

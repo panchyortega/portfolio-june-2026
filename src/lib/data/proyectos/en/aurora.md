@@ -5,13 +5,13 @@
 
 ![Aurora design system components morphing into one another: button, search field, radio buttons, tabs, infobox and table of contents, until they assemble the course page on web and mobile](/videos/proyectos/aurora/morph-componentes.mp4)
 
-:::titulo TLDR
+:::titulo 01. TL;DR
 Summary
 :::
 
 The complexity of Wiki Casiopea made it hard to use and adopt within the university community. After doing research with students and faculty, I designed a modular design system to modernize its interface and make future collaboration easier. Although the technical limitations at the time prevented the proposal from being implemented on the platform, the component documentation and page templates were completed so the project can be picked up again in the future.
 
-:::titulo 01. Context
+:::titulo 02. Context
 A new skin for Chile's largest academic wiki
 :::
 
@@ -19,7 +19,7 @@ This project was my undergraduate thesis, between March and December 2024. Toget
 
 My focus was creating a new skin that modernized the platform's look and improved the user experience. During the first semester we did user research and proposed an initial design direction. From there, I took charge of designing a complete design system in Figma and then implementing it in code.
 
-:::titulo 02. Problem
+:::titulo 03. Problem
 Editing the wiki required technical knowledge almost nobody had
 :::
 
@@ -31,7 +31,7 @@ We surveyed 60 people and interviewed 12 (6 faculty members and 6 Design and Arc
 
 > The complexity of the interface and its lack of intuitiveness are the main barriers to effectively adopting Wiki Casiopea.
 
-:::titulo 03. Proposal
+:::titulo 04. Proposal
 A simpler interface that reinforces the wiki's open philosophy
 :::
 
@@ -39,7 +39,7 @@ The proposal aimed to improve the wiki's usability and accessibility with a more
 
 ![Hand sketches of the new skin's layout](/images/proyectos/aurora/bocetos-propuesta.webp "First layout sketches")
 
-:::titulo 04. Design system
+:::titulo 05. Design system
 Documentation designed so third-year students can contribute
 :::
 
@@ -74,7 +74,7 @@ I created a system with all the base components and styles, which was later used
 
 ![Editing an input component with local variables in Figma](/videos/proyectos/aurora/edicion-de-componentes.mp4 "**Efficient component editing** with variables")
 
-:::titulo 05. Before and after
+:::titulo 06. Before and after
 From a dense page to organized reading with side navigation
 :::
 
@@ -84,7 +84,7 @@ From a dense page to organized reading with side navigation
 
 ![Mobile screens of the new skin: page, menu and table of contents](/images/proyectos/aurora/pantallas-movil.png "**Mobile screens**")
 
-:::titulo 06. Code
+:::titulo 07. Code
 From Figma components to Mustache and LESS templates
 :::
 
@@ -106,7 +106,7 @@ flowchart TD
 
 ![Structure of the code project with its templates and styles](/images/proyectos/aurora/estructura-codigo.png)
 
-:::titulo 07. Deliverable
+:::titulo 08. Deliverable
 A documentation page built with the same system
 :::
 
@@ -114,7 +114,7 @@ The component documentation was published as a web page built with the same desi
 
 ![Documentation page for the components and the grid](/images/proyectos/aurora/pagina-documentacion.png)
 
-:::titulo 08. Learnings
+:::titulo 09. Learnings
 The bridge between design and development
 :::
 

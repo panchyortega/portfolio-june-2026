@@ -5,13 +5,13 @@
 
 ![Ucap dashboard on a computer and the Ucap app on a phone](/images/proyectos/ucap/producto-web-y-mobile.png)
 
-:::titulo TLDR
+:::titulo 01. TL;DR
 Summary
 :::
 
 HR teams had trouble evaluating the effectiveness of their training programs and detecting learning gaps. I designed a B2B platform that turns complex data into useful information for decision-making, working directly with technical and business profiles. The dashboard reached production, although its validation with pilot companies was still pending.
 
-:::titulo 01. Problem
+:::titulo 02. Problem
 HR invested in training without knowing whether it worked
 :::
 
@@ -19,7 +19,7 @@ The same thing happens in many companies: they run training programs, but afterw
 
 The available information was fragmented, late or based on signals that didn't reflect real learning. That made it hard to spot when people got stuck and to make decisions in time.
 
-:::titulo 02. Ucap
+:::titulo 03. Ucap
 Reinforcing learning with micro-practices, not another LMS
 :::
 
@@ -35,7 +35,7 @@ Ucap is a B2B platform by Ulern to reinforce and measure corporate learning with
 With those results, the employer adjusts the next program and the cycle starts again.
 :::
 
-:::titulo 03. My role
+:::titulo 04. My role
 The only designer on a real MVP, from definition to handoff
 :::
 
@@ -43,7 +43,7 @@ I was the only UX/UI designer dedicated to Ucap, with occasional support from a 
 
 The product was built on PrimeVue and Tailwind, so I designed around real implementation constraints, reuse and consistency with the rest of the Ulern ecosystem.
 
-:::titulo 04. Challenge
+:::titulo 05. Challenge
 A dashboard useful for HR without turning it into a control tool
 :::
 
@@ -64,7 +64,7 @@ The Company dashboard was the biggest challenge of the project. It wasn't only a
 <small>Turning metrics into information anyone in HR could read.</small>
 :::
 
-:::titulo 05. Questions
+:::titulo 06. Questions
 Before designing charts, defining which questions the dashboard had to answer
 :::
 
@@ -74,7 +74,7 @@ At this stage I didn't work with macro flows. The focus was on understanding whi
 
 ![HR task flow inside the dashboard](/images/proyectos/ucap/flujo-de-tareas.png)
 
-:::titulo 06. Wireframes
+:::titulo 07. Wireframes
 Hierarchy and reading levels before any visual decision
 :::
 
@@ -84,7 +84,7 @@ The wireframes helped define hierarchies, reading levels and the priority of eac
 
 ![Wireframes detailing each section of the dashboard](/images/proyectos/ucap/wireframes-detalle.png)
 
-:::titulo 07. Interaction
+:::titulo 08. Interaction
 Charts you can understand even if you've never used a dashboard
 :::
 
@@ -94,7 +94,7 @@ The focus was on designing clear interactions (hover, selection and filters), ma
 
 ![Variants of the participation chart with its download option](/images/proyectos/ucap/flujo-de-descarga.png "**Download flow**")
 
-:::titulo 08. Handoff
+:::titulo 09. Handoff
 Documenting charts, states and interactions for a development team still taking shape
 :::
 
@@ -104,7 +104,7 @@ I documented the chart types, their states and their interactions to make implem
 
 ![Documentation of the states of a dashboard table in Figma](/images/proyectos/ucap/handoff-estados.png)
 
-:::titulo 09. Scope
+:::titulo 10. Scope
 Leaving out of the MVP what depended on data that wasn't validated yet
 :::
 
@@ -114,7 +114,7 @@ Some features were left out on purpose, like comparisons by area or more complex
 
 We also didn't get to run the beta test, although I designed the evaluation instrument so it could be used with pilot companies in a later stage.
 
-:::titulo 10. Result
+:::titulo 11. Result
 The Company dashboard, from HR's questions to screens in production
 :::
 
@@ -126,7 +126,7 @@ The Company dashboard, from HR's questions to screens in production
 
 ![Progress screen with the program's current status and completed practices](/images/proyectos/ucap/pantalla-progreso-programa.png)
 
-:::titulo 11. Learnings
+:::titulo 12. Learnings
 Designing complete products, not just screens
 :::
 

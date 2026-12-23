@@ -5,13 +5,13 @@
 
 ![Three Ulern screens: session results, performance by learning goal and export](/images/proyectos/ulern/portada.png)
 
-:::titulo TLDR
+:::titulo 01. TL;DR
 Summary
 :::
 
 Study sessions ended without giving students a sense of achievement or guidance on how to continue. I designed a session ending that communicates learning results and suggests personalized next steps, considering educational principles and business goals. The session ending and the continuation paths are in production, and they are expected to help increase the session completion rate and the perceived value of the product.
 
-:::titulo 01. Problem
+:::titulo 02. Problem
 Study sessions ended at a dead end
 :::
 
@@ -36,7 +36,7 @@ Even though the learning flow was well defined, the ending wasn't designed as pa
 
 The challenge wasn't just showing results, but organizing information and actions without overwhelming the user.
 
-:::titulo 02. Context
+:::titulo 03. Context
 A feature inside an evolving product, not a redesign
 :::
 
@@ -44,7 +44,7 @@ I was the UX/UI designer in charge of the feature: functional definition, flows,
 
 The session ending and the continuation paths are in production; the AI flows and the full export were left in development and testing.
 
-:::titulo 03. Decisions
+:::titulo 04. Decisions
 Prioritizing session completion over showing everything
 :::
 
@@ -59,7 +59,7 @@ I also left things out on purpose, like showing every question on the final scre
 
 ![Decision map of what to show when a session ends](/images/proyectos/ulern/mapa-de-decisiones.png)
 
-:::titulo 04. Flows
+:::titulo 05. Flows
 Three flow proposals for the post-session moment
 :::
 
@@ -69,7 +69,7 @@ Three flow proposals for the post-session moment
 
 ![Third flow proposal for the session ending, with reference screens](/images/proyectos/ulern/flujo-propuesta-3.png)
 
-:::titulo 05. Iterations
+:::titulo 06. Iterations
 From a screen with everything to one that guides without overwhelming
 :::
 
@@ -83,7 +83,7 @@ From a screen with everything to one that guides without overwhelming
 
 ![Design iteration of the results screen with annotations](/images/proyectos/ulern/iteracion-diseno-2.png)
 
-:::titulo 06. Export
+:::titulo 07. Export
 Taking the session out of the app in three formats
 :::
 
@@ -105,7 +105,7 @@ I researched export patterns in other apps and the operating system guidelines, 
 **…to an expository document where they can review the material again**
 :::
 
-:::titulo 07. Result
+:::titulo 08. Result
 An ending that gives a sense of achievement and a clear path forward
 :::
 
@@ -117,7 +117,7 @@ The ending screen lets students understand the session is over, see their progre
 
 Since the full version isn't in production yet, the expected impact is a higher session completion rate, a better perceived value of the paid plan, and more motivated and autonomous students.
 
-:::titulo 08. Learnings
+:::titulo 09. Learnings
 UX decisions that balance learning and business
 :::
 

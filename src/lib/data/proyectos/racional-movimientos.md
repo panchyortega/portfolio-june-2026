@@ -10,13 +10,13 @@
 
 ![Flujo para filtrar movimientos por rango de fechas y exportarlos en CSV](/videos/proyectos/racional-movimientos/filtros-movimientos-loop-v2.mp4)
 
-:::titulo TLDR
+:::titulo 01. TL;DR
 Resumen
 :::
 
 Los inversionistas más activos de Racional tenían dificultades para encontrar transacciones específicas y llevar un registro de sus inversiones. Identifiqué esta oportunidad a partir de una entrevista y la contrasté con datos de tickets de soporte. Diseñé nuevos filtros y una funcionalidad de exportación, utilizando IA para explorar y probar distintas interacciones rápidamente. Tras su implementación, se espera reducir las consultas a soporte relacionadas con estas necesidades y medir el uso de los filtros y la cantidad de exportaciones mensuales.
 
-:::titulo 01. Problema
+:::titulo 02. Problema
 Los usuarios más activos no tenían cómo encontrar ni exportar sus movimientos
 :::
 
@@ -44,7 +44,7 @@ Quienes invierten en más de un producto no podían ver solo los movimientos de 
 
 Como era una iniciativa fuera del sprint, decidí incorporar estas funcionalidades sin modificar la estructura del historial ni sus flujos existentes, para llegar a una solución rápida.
 
-:::titulo 02. Exploración
+:::titulo 03. Exploración
 Prototipar con IA para probar múltiples propuestas rápidamente
 :::
 
@@ -82,7 +82,7 @@ Después de varias iteraciones y revisiones con el equipo de diseño, llegué a 
 
 La A reúne todos los filtros en una sola hoja y la B los deja a la vista, con cada filtro aplicado por separado. Aunque la B hacía más fácil quitar los que ya estaban aplicados, elegimos la A porque la pantalla se veía más limpia y tenía todos los filtros juntos, para aplicarlos de una vez.
 
-:::titulo 03. Solución
+:::titulo 04. Solución
 Filtros por fecha y producto, y exportación en CSV
 :::
 
@@ -94,7 +94,7 @@ Filtros por fecha y producto, y exportación en CSV
 
 ![Pantallas principales: rango de fechas, filtros por producto y tipo, lista filtrada y exportación](/images/proyectos/racional-movimientos/pantallas-principales.png "Pantallas principales")
 
-:::titulo 04. Conclusiones
+:::titulo 05. Conclusiones
 Mejoras pequeñas de alto impacto para los usuarios más activos
 :::
 

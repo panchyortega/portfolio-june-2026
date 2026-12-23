@@ -11,13 +11,13 @@
 
 ![Resumen del depósito, su desglose y la explicación de por qué una acción no se compra](/videos/proyectos/racional-resumen-deposito/apertura-resumen-v3.mp4)
 
-:::titulo TLDR
+:::titulo 01. TL;DR
 Resumen
 :::
 
 Algunos usuarios descubrían después de depositar que parte de su dinero quedaba sin invertir, sin entender por qué. Diseñé una pantalla de resumen que anticipa esta información y organiza el nivel de detalle según las necesidades de distintos tipos de inversionistas. A partir de pruebas con 100+ personas, iteramos la propuesta y lanzamos un experimento de tres variantes para identificar la mejor solución sin perjudicar la conversión del flujo. A largo plazo, se espera reducir las consultas a soporte y favorecer la recurrencia de depósitos.
 
-:::titulo 01. Problema
+:::titulo 02. Problema
 Parte de la plata quedaba sin invertir y nadie sabía por qué
 :::
 
@@ -25,7 +25,7 @@ Al depositar en un portafolio de Racional (una cartera de acciones transadas en 
 
 ![Flujo original: ingresar el monto, confirmar el depósito y descubrir el saldo sin invertir](/images/proyectos/racional-resumen-deposito/flujo-original-v2.png "Flujo original")
 
-:::titulo 02. Objetivo
+:::titulo 03. Objetivo
 Saber cuánto se invierte en cada acción antes de confirmar
 :::
 
@@ -33,7 +33,7 @@ Queríamos que antes de confirmar el depósito, los usuarios supieran cuánto se
 
 ![Flujo con resumen: ingresar el monto, revisar el resumen y confirmar el depósito](/images/proyectos/racional-resumen-deposito/flujo-con-resumen-v2.png "Flujo con resumen")
 
-:::titulo 03. Research
+:::titulo 04. Research
 A los principiantes el desglose no les servía, pero los avanzados lo pedían
 :::
 
@@ -94,7 +94,7 @@ Se mantiene en algunos estados por requerimiento de producto.
 
 Además, quienes se sintieron menos seguros pidieron más detalle y no menos. Por eso la información se ordenó en capas en vez de quitarse: lo básico a primera vista y el desglose a un clic.
 
-:::titulo 04. Solución
+:::titulo 05. Solución
 Información por capas: lo básico a primera vista y el detalle para quien lo busca
 :::
 
@@ -119,7 +119,7 @@ der 96.5 45.1 | Desglose a un clic
 pie | Resumen simplificado
 :::
 
-:::titulo 05. Qué aprendimos
+:::titulo 06. Qué aprendimos
 Un experimento con tres variantes para medir el impacto
 :::
 

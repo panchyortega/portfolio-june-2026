@@ -5,13 +5,13 @@
 
 ![Flow to filter transactions by date range and export them as CSV](/videos/proyectos/racional-movimientos/filtros-movimientos-loop-v2.mp4)
 
-:::titulo TLDR
+:::titulo 01. TL;DR
 Summary
 :::
 
 Racional’s most active investors had trouble finding specific transactions and keeping a record of their investments. I identified this opportunity in an interview and checked it against support ticket data. I designed new filters and an export feature, using AI to explore and test different interactions quickly. Once implemented, it is expected to reduce support requests related to these needs, and we plan to measure filter usage and the number of monthly exports.
 
-:::titulo 01. Problem
+:::titulo 02. Problem
 The most active users had no way to find or export their transactions
 :::
 
@@ -39,7 +39,7 @@ People who invest in more than one product couldn't see the transactions of just
 
 Since this was an initiative outside the sprint, I decided to add these features without changing the structure of the history or its existing flows, to get to a solution quickly.
 
-:::titulo 02. Exploration
+:::titulo 03. Exploration
 Prototyping with AI to try several proposals quickly
 :::
 
@@ -77,7 +77,7 @@ After several iterations and reviews with the design team, I narrowed it down to
 
 A puts all the filters in one sheet, and B keeps them visible, with each filter applied separately. Even though B made it easier to remove applied filters, we chose A because the screen looked cleaner and all the filters were together, so you could apply them at once.
 
-:::titulo 03. Solution
+:::titulo 04. Solution
 Filters by date and product, and CSV export
 :::
 
@@ -89,7 +89,7 @@ Filters by date and product, and CSV export
 
 ![Main screens: date range, filters by product and type, filtered list and export](/images/proyectos/racional-movimientos/pantallas-principales.png "Main screens")
 
-:::titulo 04. Takeaways
+:::titulo 05. Takeaways
 Small improvements with a big impact for the most active users
 :::
 

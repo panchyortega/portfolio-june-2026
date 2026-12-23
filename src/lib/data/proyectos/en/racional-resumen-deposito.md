@@ -5,13 +5,13 @@
 
 ![Deposit summary, its breakdown and the explanation of why a stock isn't bought](/videos/proyectos/racional-resumen-deposito/apertura-resumen-v3.mp4)
 
-:::titulo TLDR
+:::titulo 01. TL;DR
 Summary
 :::
 
 Some users found out after depositing that part of their money stayed uninvested, without understanding why. I designed a summary screen that shows this information in advance and organizes the level of detail around the needs of different types of investors. Based on tests with 100+ people, we iterated on the proposal and launched a three-variant experiment to identify the best solution without hurting the flow’s conversion. In the long run, it is expected to reduce support requests and encourage recurring deposits.
 
-:::titulo 01. Problem
+:::titulo 02. Problem
 Part of the money stayed uninvested and nobody knew why
 :::
 
@@ -19,7 +19,7 @@ When depositing into a Racional portfolio (a basket of stocks traded in Chile), 
 
 ![Original flow: enter the amount, confirm the deposit and find the uninvested balance](/images/proyectos/racional-resumen-deposito/flujo-original-v2.png "Original flow")
 
-:::titulo 02. Goal
+:::titulo 03. Goal
 Knowing how much goes into each stock before confirming
 :::
 
@@ -27,7 +27,7 @@ We wanted users to know, before confirming the deposit, how much would be invest
 
 ![Flow with summary: enter the amount, review the summary and confirm the deposit](/images/proyectos/racional-resumen-deposito/flujo-con-resumen-v2.png "Flow with summary")
 
-:::titulo 03. Research
+:::titulo 04. Research
 Beginners didn't need the breakdown, but advanced users asked for it
 :::
 
@@ -88,7 +88,7 @@ It stays in some states because of a product requirement.
 
 Also, the people who felt less confident asked for more detail, not less. That's why the information was organized in layers instead of being removed: the basics at first glance and the breakdown one click away.
 
-:::titulo 04. Solution
+:::titulo 05. Solution
 Layered information: the basics at first glance and the details for those who look for them
 :::
 
@@ -113,7 +113,7 @@ der 96.5 45.1 | Breakdown one click away
 pie | Simplified summary
 :::
 
-:::titulo 05. What we learned
+:::titulo 06. What we learned
 An experiment with three variants to measure the impact
 :::
 

@@ -5,13 +5,13 @@
 
 ![Tres pantallas de Ulern: resultados de la sesión, desempeño por objetivo y exportación](/images/proyectos/ulern/portada.png)
 
-:::titulo TLDR
+:::titulo 01. TL;DR
 Resumen
 :::
 
 Las sesiones de estudio terminaban sin entregar una sensación de logro ni orientar al estudiante sobre cómo continuar. Diseñé una experiencia de cierre que comunica los resultados de aprendizaje y propone próximos pasos personalizados, considerando fundamentos pedagógicos y objetivos de negocio. El cierre de sesión y las rutas de continuidad se encuentran en producción, y se espera que contribuyan a aumentar la tasa de finalización de sesiones y la percepción de valor del producto.
 
-:::titulo 01. Problema
+:::titulo 02. Problema
 Las sesiones de estudio terminaban en un punto muerto
 :::
 
@@ -36,7 +36,7 @@ Aunque el flujo pedagógico estaba bien definido, el cierre no estaba diseñado 
 
 El desafío no era solo mostrar resultados, sino ordenar información y acciones sin saturar al usuario.
 
-:::titulo 02. Contexto
+:::titulo 03. Contexto
 Un feature dentro de un producto en evolución, no un rediseño
 :::
 
@@ -44,7 +44,7 @@ Fui la diseñadora UX/UI encargada del feature: definición funcional, flujos, U
 
 El cierre de sesión y las rutas de continuidad están en producción; los flujos con IA y la exportación completa quedaron en desarrollo y testeo.
 
-:::titulo 03. Decisiones
+:::titulo 04. Decisiones
 Priorizar que la sesión se complete, en vez de mostrarlo todo
 :::
 
@@ -59,7 +59,7 @@ También descarté cosas a propósito, como mostrar todas las preguntas en la pa
 
 ![Mapa de decisiones sobre qué mostrar al cerrar una sesión](/images/proyectos/ulern/mapa-de-decisiones.png)
 
-:::titulo 04. Flujos
+:::titulo 05. Flujos
 Tres propuestas de flujo para el momento post-sesión
 :::
 
@@ -69,7 +69,7 @@ Tres propuestas de flujo para el momento post-sesión
 
 ![Tercera propuesta de flujo del cierre de sesión, con pantallas de referencia](/images/proyectos/ulern/flujo-propuesta-3.png)
 
-:::titulo 05. Iteraciones
+:::titulo 06. Iteraciones
 De la pantalla completa a una que guía sin saturar
 :::
 
@@ -83,7 +83,7 @@ De la pantalla completa a una que guía sin saturar
 
 ![Iteración del diseño de la pantalla de resultados con anotaciones](/images/proyectos/ulern/iteracion-diseno-2.png)
 
-:::titulo 06. Exportación
+:::titulo 07. Exportación
 Llevar la sesión fuera de la app en tres formatos
 :::
 
@@ -105,7 +105,7 @@ Investigué patrones de exportación en otras apps y los lineamientos de los sis
 **…a un documento expositivo donde puede volver a revisar la materia**
 :::
 
-:::titulo 07. Resultado
+:::titulo 08. Resultado
 Un cierre que da sensación de logro y una ruta clara para seguir
 :::
 
@@ -117,7 +117,7 @@ La pantalla de cierre hace que el estudiante entienda que la sesión terminó, v
 
 Como la versión completa todavía no está en producción, el impacto esperado es una mayor tasa de finalización de sesiones, una mejor percepción de valor del plan pagado y estudiantes más motivados y autónomos.
 
-:::titulo 08. Aprendizajes
+:::titulo 09. Aprendizajes
 Decisiones de UX que equilibran pedagogía y negocio
 :::
 

@@ -5,13 +5,13 @@
 
 ![Referral program walkthrough: sharing the code, entering it and seeing the reward](/videos/proyectos/racional-referidos/recorrido-referidos.mp4)
 
-:::titulo TLDR
+:::titulo 01. TL;DR
 Summary
 :::
 
 The referral program had barriers for people who came to Racional with no investing experience. I redesigned the complete flow for its 2.0 release, considering the different onboarding states, the reward experience and the tracking of invitations. In the first days after launch, the number of referrals who deposited almost tripled and code usage went up by about 70% compared to equivalent periods in previous months.
 
-:::titulo 01. Context
+:::titulo 02. Context
 The reward was already decided, my job was to make it work
 :::
 
@@ -39,7 +39,7 @@ We validated the idea by talking to 20 people on the street.
 
 This was the first project I led at Racional. My part was turning that idea into a flow that was easy to understand, worked at any point of onboarding and couldn't be abused.
 
-:::titulo 02. Risk
+:::titulo 03. Risk
 Revealing the reward before identity verification let people create accounts until they got a bigger one
 :::
 
@@ -66,7 +66,7 @@ When the flow was almost ready, I noticed that one person could create several a
 - Deposit and redeem
 :::
 
-:::titulo 03. Account states
+:::titulo 04. Account states
 Each point of onboarding needed its own version of the program
 :::
 
@@ -78,7 +78,7 @@ Since all those paths shared screens and decisions, I documented them in Figma a
 
 ![Design documentation](/images/proyectos/racional-referidos/documentacion-flujos.jpg "Example of the Figma documentation: a section with its conditions and the screen for each case")
 
-:::titulo 04. Reward animation
+:::titulo 05. Reward animation
 From a roulette to an animation that feels part of the product
 :::
 
@@ -105,7 +105,7 @@ The animation keeps the roulette's rhythm: it starts fast and slows down before 
 
 ![Final animation](/videos/proyectos/racional-referidos/animacion-final-premio.mp4 "Video of the reward experience as shipped")
 
-:::titulo 05. The referrer
+:::titulo 06. The referrer
 The program was clear, but it was hard to find where to share the code
 :::
 
@@ -164,7 +164,7 @@ der 95.1 58.8 | Campaign banner
 pie | My account after the changes.
 :::
 
-:::titulo 06. Solution
+:::titulo 07. Solution
 The flows to invite a friend and to redeem a code with an existing account
 :::
 
@@ -180,7 +180,7 @@ The flows to invite a friend and to redeem a code with an existing account
 
 ![Enter a code with an existing account](/videos/proyectos/racional-referidos/codigo-cuenta-creada.mp4 "Full experience")
 
-:::titulo 07. Results
+:::titulo 08. Results
 Referrals who deposit almost tripled in the first days after launch
 :::
 

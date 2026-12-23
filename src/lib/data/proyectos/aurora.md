@@ -5,13 +5,13 @@
 
 ![Componentes del sistema de diseño de Aurora transformándose uno en otro: botón, buscador, radio buttons, tabs, infobox y tabla de contenidos, hasta armar la página de curso en web y en celular](/videos/proyectos/aurora/morph-componentes.mp4)
 
-:::titulo TLDR
+:::titulo 01. TL;DR
 Resumen
 :::
 
 La complejidad de Wiki Casiopea dificultaba su uso y adopción dentro de la comunidad universitaria. Tras investigar con estudiantes y docentes, diseñé un sistema de diseño modular para modernizar su interfaz y facilitar futuras colaboraciones. Si bien las limitaciones técnicas del momento impidieron implementar la propuesta en la plataforma, quedaron desarrolladas la documentación de componentes y las plantillas de páginas para retomar el proyecto en el futuro.
 
-:::titulo 01. Contexto
+:::titulo 02. Contexto
 Una nueva skin para la wiki académica más grande de Chile
 :::
 
@@ -19,7 +19,7 @@ Este proyecto fue mi tesis de pregrado, entre marzo y diciembre de 2024. Junto a
 
 Mi foco fue crear una nueva skin que modernizara la apariencia de la plataforma y mejorara la experiencia de usuario. Durante el primer semestre investigamos con usuarios y propusimos una dirección de diseño inicial. Desde ahí, me hice cargo de diseñar un sistema de diseño completo en Figma para luego implementarlo en código.
 
-:::titulo 02. Problema
+:::titulo 03. Problema
 Editar la wiki exigía conocimientos técnicos que casi nadie tenía
 :::
 
@@ -31,7 +31,7 @@ Hicimos encuestas a 60 personas y entrevistas a 12 (6 docentes y 6 estudiantes d
 
 > La complejidad de la interfaz y la falta de intuitividad son las principales barreras para la adopción efectiva de Wiki Casiopea.
 
-:::titulo 03. Propuesta
+:::titulo 04. Propuesta
 Una interfaz más simple que refuerce la filosofía abierta de la wiki
 :::
 
@@ -39,7 +39,7 @@ La propuesta buscaba mejorar la usabilidad y accesibilidad de la wiki con una in
 
 ![Bocetos a mano de la distribución de la nueva skin](/images/proyectos/aurora/bocetos-propuesta.webp "Primeros bocetos de la distribución")
 
-:::titulo 04. Sistema de diseño
+:::titulo 05. Sistema de diseño
 Documentación pensada para que estudiantes de tercer año puedan colaborar
 :::
 
@@ -74,7 +74,7 @@ Creé un sistema con todos los componentes base y estilos, desde el que luego se
 
 ![Edición de un componente de input con variables locales en Figma](/videos/proyectos/aurora/edicion-de-componentes.mp4 "**Edición eficiente de componentes** con variables")
 
-:::titulo 05. Antes y después
+:::titulo 06. Antes y después
 De una página densa a una lectura ordenada con navegación lateral
 :::
 
@@ -84,7 +84,7 @@ De una página densa a una lectura ordenada con navegación lateral
 
 ![Pantallas móviles de la nueva skin: página, menú y tabla de contenidos](/images/proyectos/aurora/pantallas-movil.png "**Pantallas móviles**")
 
-:::titulo 06. Código
+:::titulo 07. Código
 De componentes en Figma a plantillas en Mustache y LESS
 :::
 
@@ -106,7 +106,7 @@ flowchart TD
 
 ![Estructura del proyecto de código con sus plantillas y estilos](/images/proyectos/aurora/estructura-codigo.png)
 
-:::titulo 07. Entregable
+:::titulo 08. Entregable
 Una página de documentación hecha con el mismo sistema
 :::
 
@@ -114,7 +114,7 @@ La documentación de los componentes se publicó como una página web construida
 
 ![Página de documentación de componentes y de la grilla](/images/proyectos/aurora/pagina-documentacion.png)
 
-:::titulo 08. Aprendizajes
+:::titulo 09. Aprendizajes
 El puente entre diseño y desarrollo
 :::
 

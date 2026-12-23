@@ -5,13 +5,13 @@
 
 ![Dashboard de Ucap en un computador y la app de Ucap en un celular](/images/proyectos/ucap/producto-web-y-mobile.png)
 
-:::titulo TLDR
+:::titulo 01. TL;DR
 Resumen
 :::
 
 Los equipos de RRHH tenían dificultades para evaluar la efectividad de sus capacitaciones y detectar brechas de aprendizaje. Diseñé una plataforma B2B que transforma datos complejos en información útil para la toma de decisiones, trabajando directamente con perfiles técnicos y de negocio. El dashboard llegó a producción, aunque quedó pendiente su validación con empresas piloto.
 
-:::titulo 01. Problema
+:::titulo 02. Problema
 RRHH invertía en capacitaciones sin saber si estaban funcionando
 :::
 
@@ -19,7 +19,7 @@ En muchas empresas pasa lo mismo: se hacen capacitaciones, pero después es dif�
 
 La información disponible era fragmentada, tardía o basada en señales poco representativas del aprendizaje real. Eso hacía difícil detectar estancamientos y tomar decisiones a tiempo.
 
-:::titulo 02. Ucap
+:::titulo 03. Ucap
 Reforzar lo aprendido con microprácticas, no otro LMS
 :::
 
@@ -35,7 +35,7 @@ Ucap es una plataforma B2B de Ulern para reforzar y medir el aprendizaje corpora
 Con esos resultados, el empleador ajusta el siguiente programa y el ciclo vuelve a empezar.
 :::
 
-:::titulo 03. Mi rol
+:::titulo 04. Mi rol
 Única diseñadora en un MVP real, de la definición al handoff
 :::
 
@@ -43,7 +43,7 @@ Fui la única diseñadora UX/UI dedicada a Ucap, con apoyo puntual de una diseñ
 
 El producto se construyó sobre PrimeVue y Tailwind, así que diseñé considerando restricciones reales de implementación, reutilización y consistencia con el resto del ecosistema de Ulern.
 
-:::titulo 04. Desafío
+:::titulo 05. Desafío
 Un dashboard útil para RRHH sin convertirlo en una herramienta de control
 :::
 
@@ -64,7 +64,7 @@ El dashboard Company fue el mayor reto del proyecto. No solo había que trabajar
 <small>Traducir métricas en información que cualquier persona de RRHH pudiera leer.</small>
 :::
 
-:::titulo 05. Preguntas
+:::titulo 06. Preguntas
 Antes de diseñar gráficos, definir qué preguntas debía responder el dashboard
 :::
 
@@ -74,7 +74,7 @@ En esta etapa no trabajé con macroflujos. El foco estuvo en entender qué pregu
 
 ![Flujo de tareas de RRHH dentro del dashboard](/images/proyectos/ucap/flujo-de-tareas.png)
 
-:::titulo 06. Wireframes
+:::titulo 07. Wireframes
 Jerarquía y niveles de lectura antes de cualquier decisión visual
 :::
 
@@ -84,7 +84,7 @@ Los wireframes sirvieron para definir jerarquías, niveles de lectura y la prior
 
 ![Wireframes con el detalle de cada sección del dashboard](/images/proyectos/ucap/wireframes-detalle.png)
 
-:::titulo 07. Interacción
+:::titulo 08. Interacción
 Gráficos que se entienden aunque nunca hayas usado un dashboard
 :::
 
@@ -94,7 +94,7 @@ El foco estuvo en diseñar interacciones claras (hover, selección y filtros), c
 
 ![Variantes del gráfico de participación con su opción de descarga](/images/proyectos/ucap/flujo-de-descarga.png "**Flujo de descarga**")
 
-:::titulo 08. Handoff
+:::titulo 09. Handoff
 Documentar gráficos, estados e interacciones para un equipo de desarrollo en formación
 :::
 
@@ -104,7 +104,7 @@ Dejé documentados los tipos de gráficos, sus estados y sus interacciones para 
 
 ![Documentación de los estados de una tabla del dashboard en Figma](/images/proyectos/ucap/handoff-estados.png)
 
-:::titulo 09. Alcance
+:::titulo 10. Alcance
 Dejar fuera del MVP lo que dependía de datos aún no validados
 :::
 
@@ -116,7 +116,7 @@ Tampoco alcanzamos a hacer el testeo beta, aunque dejé diseñado el instrumento
 
 <!-- PENDIENTE: en el sitio antiguo había un Google Doc embebido con el instrumento de evaluación beta. Si quieres mostrarlo, exporta una imagen y agrégala aquí. -->
 
-:::titulo 10. Resultado
+:::titulo 11. Resultado
 El dashboard Company, de las preguntas de RRHH a pantallas en producción
 :::
 
@@ -128,7 +128,7 @@ El dashboard Company, de las preguntas de RRHH a pantallas en producción
 
 ![Pantalla de progreso con el estado actual del programa y las prácticas completadas](/images/proyectos/ucap/pantalla-progreso-programa.png)
 
-:::titulo 11. Aprendizajes
+:::titulo 12. Aprendizajes
 Diseñar productos completos, no solo pantallas
 :::
 

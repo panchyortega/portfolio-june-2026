@@ -14,13 +14,13 @@
 
 ![Recorrido del programa de referidos: compartir el código, ingresarlo y ver el premio](/videos/proyectos/racional-referidos/recorrido-referidos.mp4)
 
-:::titulo TLDR
+:::titulo 01. TL;DR
 Resumen
 :::
 
 El programa de referidos presentaba barreras para quienes llegaban a Racional sin experiencia invirtiendo. Rediseñé el flujo completo para su versión 2.0, considerando los distintos estados del onboarding, la experiencia de premiación y el seguimiento de las invitaciones. Durante los primeros días del lanzamiento, los referidos que depositaron casi se triplicaron y el uso de códigos aumentó cerca de un 70% respecto a períodos equivalentes de los meses anteriores.
 
-:::titulo 01. Contexto
+:::titulo 02. Contexto
 El premio ya estaba decidido, mi trabajo fue hacer que funcionara
 :::
 
@@ -48,7 +48,7 @@ Validamos esta idea conversando con 20 personas en la calle.
 
 Fue mi primer proyecto a cargo en Racional. Mi parte fue convertir esa idea en un flujo que se entendiera, que funcionara en cualquier punto del onboarding y que no se pudiera abusar.
 
-:::titulo 02. Riesgo
+:::titulo 03. Riesgo
 Revelar el premio antes de verificar la identidad permitía crear cuentas hasta sacar uno mayor
 :::
 
@@ -75,7 +75,7 @@ Cuando el flujo estaba casi listo, detecté que una misma persona podía crear v
 - Depositar y canjear
 :::
 
-:::titulo 03. Estados de cuenta
+:::titulo 04. Estados de cuenta
 Cada punto del onboarding necesitaba su propia versión del programa
 :::
 
@@ -87,7 +87,7 @@ Como todos esos recorridos compartían pantallas y decisiones, los documenté en
 
 ![Documentación de diseño](/images/proyectos/racional-referidos/documentacion-flujos.jpg "Ejemplo de la documentación en Figma: una sección con sus condiciones y la pantalla que corresponde a cada caso")
 
-:::titulo 04. Animación del premio
+:::titulo 05. Animación del premio
 De una ruleta a una animación que se siente parte del producto
 :::
 
@@ -114,7 +114,7 @@ La animación conserva el ritmo de la ruleta: parte rápido y desacelera antes d
 
 ![Animación final](/videos/proyectos/racional-referidos/animacion-final-premio.mp4 "Video de la experiencia de premiación implementada")
 
-:::titulo 05. Quien invita
+:::titulo 06. Quien invita
 El programa se entendía, pero costaba encontrar dónde compartir el código
 :::
 
@@ -175,7 +175,7 @@ der 95.1 58.8 | Banner de la campaña
 pie | Mi cuenta después de los ajustes.
 :::
 
-:::titulo 06. Solución
+:::titulo 07. Solución
 Los flujos para invitar a un amigo y para canjear un código con la cuenta ya creada
 :::
 
@@ -191,7 +191,7 @@ Los flujos para invitar a un amigo y para canjear un código con la cuenta ya cr
 
 ![Ingresar un código con la cuenta ya creada](/videos/proyectos/racional-referidos/codigo-cuenta-creada.mp4 "Experiencia completa")
 
-:::titulo 07. Resultados
+:::titulo 08. Resultados
 Los referidos que depositan casi se triplicaron en los primeros días del lanzamiento
 :::
 
