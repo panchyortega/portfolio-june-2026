@@ -1,13 +1,13 @@
 <!--
   Cierre de la home: "¿No sabes por dónde partir?" con dos caminos (dic 2026, pedido de Panchy).
   Uno lleva al caso completo (Referidos) y el otro al más ligero (Movimientos). Cada opción es un link entero:
-  foto a la izquierda (1:1; en mobile, chica y arriba) y, al lado, lo que la persona quiere leer, de qué va, minutos y a dónde lleva.
+  foto a la izquierda (1:1) y, al lado, lo que la persona quiere leer, de qué va, minutos y a dónde lleva.
   Para cambiar los casos: OPCIONES (slug y foto) y los textos `partida.*` de ui.js.
   Excepción de tokens: el home puede usar valores propios (ver AGENTS.md).
 -->
 <script>
   import { base } from '$app/paths';
-  import { ArrowRight, Clock } from '@lucide/svelte';
+  import { ArrowRight, ChevronRight, Clock } from '@lucide/svelte';
   import Icon from './Icon.svelte';
   import { t } from '$lib/i18n/ui.js';
   import { lang } from '$lib/stores/lang.js';
@@ -31,6 +31,8 @@
   <ul>
     {#each opciones as o}
       <li>
+        <!-- En mobile el título va fuera de la card; en web, dentro -->
+        <h3 class="quiero-fuera type-h3">{$t(`partida.${o.id}.titulo`)}</h3>
         <a class="opcion" href="{base}/proyectos/{o.slug}">
           <span class="foto" style="--fondo:{o.fondo}"><img src="{base}{o.foto}" alt="" loading="lazy" /></span>
           <span class="texto">
@@ -39,6 +41,7 @@
             <span class="min type-small"><Icon icon={Clock} size="sm" /> {readingTime(o.p.content, o.p, $lang)}</span>
             <span class="ir">{$t(`partida.${o.id}.ir`)} <Icon icon={ArrowRight} size="sm" /></span>
           </span>
+          <span class="chevron"><Icon icon={ChevronRight} size="md" /></span>
         </a>
       </li>
     {/each}
@@ -50,6 +53,7 @@
   h2 { color: var(--text-primary); margin-bottom: 24px; }
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
   .opcion {
+    position: relative;
     display: grid;
     grid-template-columns: 232px minmax(0, 1fr); /* foto 1:1 */
     border: 1px solid var(--border-neutral-primary);
@@ -66,6 +70,7 @@
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
     transition: transform var(--duration-slow) var(--ease-default);
   }
+  .quiero-fuera, .chevron { display: none; }
   .texto { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 24px 32px; }
   .desc { font: var(--weight-regular) var(--size-base) / var(--lh-normal) var(--font-body); color: var(--text-secondary); margin-top: 8px; }
   .min { display: flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--text-secondary); --icon-color: var(--icon-secondary); }
@@ -80,11 +85,20 @@
     .opcion:hover .foto img { transform: scale(1.04); }
     .opcion:hover .ir :global(.icon) { transform: translateX(3px); }
   }
-  /* Mobile: la foto es una miniatura cuadrada dentro de la card, arriba del texto (dibujo de Panchy, dic 2026) */
+  /* Mobile (idea de Panchy, dic 2026): título fuera de la card; adentro, miniatura cuadrada a la izquierda,
+     texto y minutos al lado, y un chevron centrado a la derecha en vez del link */
   @media (max-width: 700px) {
-    .opcion { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px; }
-    .foto { width: 120px; border-radius: 12px; }
+    ul { gap: 32px; }
+    .quiero-fuera { display: block; color: var(--text-primary); margin-bottom: 12px; }
+    .quiero { display: none; }
+    .opcion { grid-template-columns: 96px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px; }
+    .foto { width: 96px; border-radius: 12px; }
     .texto { padding: 0; }
+    .desc { font-size: var(--size-sm); margin-top: 0; }
+    .min { margin-top: 8px; }
+    .chevron { display: flex; --icon-color: var(--icon-secondary); }
+    /* a dónde lleva: no se ve, pero lo leen los lectores de pantalla */
+    .ir { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
   @media (prefers-reduced-motion: reduce) {
     .foto img, .ir :global(.icon) { transition: none; }
