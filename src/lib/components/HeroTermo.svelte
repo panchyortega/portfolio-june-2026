@@ -37,6 +37,10 @@
   let textoListo = $state(false);  // las palabras y los botones terminaron de entrar
   let visto = $state(false);       // ya se muestra
   let agarrado = $state(false);    // la persona ya lo giró alguna vez: la notita se va
+  let fallo = $state(false);       // no hay 3D (sin WebGL, no cargó o el navegador lo cortó): queda la foto fija
+  // foto fija de la botella en la misma pose: tapa el hueco mientras el 3D se arma y se queda si el 3D falla
+  const foto = $derived(textoListo && (!visto || fallo));
+  let huboFoto = $state(false);    // la foto alcanzó a verse: el 3D la reemplaza en el mismo lugar, sin subir
   let caja, txt, termo = null;
 
   // espera a que no quede ninguna animación del texto corriendo. Se deja pasar un cuadro al inicio para que, al cargar
@@ -56,14 +60,15 @@
     /* modelo y stickers se piden ya, en paralelo con el archivo de three.js */
     precargarTermo(base);
     import('$lib/termo/termo.js').then(({ mountTermo }) => {
-      if (vivo) termo = mountTermo(caja, { base, onReady: () => (listo = true), onGrab: () => (agarrado = true) });
-    }).catch(() => {});
+      if (vivo) termo = mountTermo(caja, { base, onReady: () => (listo = true), onError: () => (fallo = true), onRestore: () => (fallo = false), onGrab: () => (agarrado = true) });
+    }).catch(() => { if (vivo) fallo = true; });
     esperarTexto().then(() => { if (vivo) textoListo = true; });
     return () => { vivo = false; termo?.(); };
   });
   $effect(() => {
     if (listo && textoListo && !visto) { termo?.mostrar(); visto = true; }
   });
+  $effect(() => { if (foto) huboFoto = true; });
 </script>
 
 <!-- el canvas del termo se sale de su columna: el recorte va al ancho de la ventana, no al del hero -->
@@ -84,9 +89,10 @@
     {/key}
   </div>
   <div class="termo-col">
-    <div class="termo" class:listo={visto} bind:this={caja} role="img" aria-label={$t('heroT.termo')}></div>
+    <img class="foto" class:on={foto} src="{base}/termo/{fallo ? 'botella-ranita' : 'botella'}.webp" alt="" aria-hidden="true" draggable="false" />
+    <div class="termo" class:listo={visto && !fallo} class:quieto={huboFoto} bind:this={caja} role="img" aria-label={$t('heroT.termo')}></div>
     <!-- notita sutil: solo flota, no gira solo; se va cuando la persona lo gira -->
-    <p class="nota" class:on={visto && !agarrado} aria-hidden="true">
+    <p class="nota" class:on={visto && !agarrado && !fallo} aria-hidden="true">
       <span>{$t('heroT.arrastra')}</span>
       <svg viewBox="0 0 56 40" width="44" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5 C 6 24, 24 35, 49 20" /><path d="M41 18.5 L49.5 19.8 L45.5 27.5" /></svg>
     </p>
@@ -172,6 +178,15 @@
   /* el termo aparece con un fade suave cuando ya está armado */
   .termo { opacity: 0; translate: 0 12px; transition: opacity 0.6s ease, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .termo.listo { opacity: 1; translate: 0 0; }
+  /* foto fija: mismo encuadre que el canvas (los BLEED de termo.js: 35% por lado y 20% arriba y abajo). Espera a que
+     el 3D esté encima antes de irse, para que el cambio no se note */
+  .foto {
+    position: absolute; left: -35%; top: -20%; width: 170%; height: 140%; max-width: none;
+    object-fit: contain; pointer-events: none; user-select: none;
+    opacity: 0; transition: opacity 0.25s ease 0.4s;
+  }
+  .foto.on { opacity: 1; transition: opacity 0.6s ease; }
+  .termo.quieto { translate: none; transition: opacity 0.4s ease; }
   @media (prefers-reduced-motion: reduce) {
     .w, .cta { animation: none; }
     .termo { translate: none; transition: opacity 0.3s ease; }

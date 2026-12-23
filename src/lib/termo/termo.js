@@ -197,7 +197,7 @@ const SURF = {
   '0,3,0,0,-1,0': [0, 0.432752, 0, -0.205732, 0.899394, -0.3857]
 };
 
-export function mountTermo(host, { base = '', onReady = () => {}, onGrab = () => {} } = {}) {
+export function mountTermo(host, { base = '', onReady = () => {}, onError = () => {}, onRestore = () => {}, onGrab = () => {} } = {}) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* el canvas se sale de la columna (BLEED por lado) para que la ranita, al balancearse, nunca se corte en un borde;
      no recibe clics: el arrastre se toma sobre la columna (host) */
@@ -211,6 +211,9 @@ export function mountTermo(host, { base = '', onReady = () => {}, onGrab = () =>
 
   /* ---------- escena ---------- */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  /* el celular puede cortar el 3D (poca memoria, muchas pestañas): mientras tanto vuelve la foto fija */
+  canvas.addEventListener('webglcontextlost', () => { if (alive) onError(); });
+  canvas.addEventListener('webglcontextrestored', () => { if (alive) onRestore(); });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   /* tono "Khronos PBR Neutral": el estándar para fotos de producto. ACES (el de antes) oscurece y desatura,
      y dejaba el blanco grisáceo y las sombras sucias; este respeta el color real y solo comprime las luces altas */
@@ -957,7 +960,7 @@ export function mountTermo(host, { base = '', onReady = () => {}, onGrab = () =>
     for (const s of stickers) { try { renderer.initTexture(s.mesh.material.map || s.mesh.material.uniforms?.map?.value); } catch (_) {} await libre(); if (!alive) return; }
     renderer.render(scene, camera);   /* primer dibujo ya, sin que se vea: sube la geometría y deja todo caliente */
     onReady();
-  })().catch(() => onReady());
+  })().catch(() => { if (alive) onError(); });   /* sin modelo no hay botella: el hero deja la foto fija */
 
   /* el hero lo llama cuando el texto ya terminó de entrar: de ahí en adelante flota y se puede girar */
   function mostrar() {
