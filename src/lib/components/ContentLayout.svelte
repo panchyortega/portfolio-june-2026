@@ -1,6 +1,5 @@
 <script>
   import TableOfContents from './TableOfContents.svelte';
-  import TocFloating from './TocFloating.svelte';
   import { t } from '$lib/i18n/ui.js';
 
   /**
@@ -9,11 +8,10 @@
    * La columna izquierda puede ir vacía (mantiene su divisor). En mobile se oculta
    * (los datos del proyecto no se muestran en mobile, por decisión de diseño).
    * @prop {Array<{text,id,depth}>} tocItems
-   * @prop {boolean} [floatingToc] - en mobile muestra el índice como botón flotante (proyectos y Sobre mí)
    * @prop {import('svelte').Snippet} [left] - contenido del sidebar izquierdo (opcional)
    * @prop {import('svelte').Snippet} children
    */
-  let { tocItems = [], floatingToc = false, left, children } = $props();
+  let { tocItems = [], left, children } = $props();
 </script>
 
 <div class="layout">
@@ -34,8 +32,6 @@
     {/if}
   </aside>
 </div>
-
-{#if floatingToc}<TocFloating items={tocItems} />{/if}
 
 <style>
   .layout {

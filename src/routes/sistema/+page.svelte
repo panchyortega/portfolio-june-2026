@@ -19,7 +19,9 @@
   import ContactAction from '$lib/components/ContactAction.svelte';
   import Sticker from '$lib/components/Sticker.svelte';
   import LinkPreview from '$lib/components/LinkPreview.svelte';
-  import { Search, ArrowRight, Headset } from '@lucide/svelte';
+  import FloatingButton from '$lib/components/FloatingButton.svelte';
+  import BrandMark from '$lib/components/BrandMark.svelte';
+  import { Search, ArrowRight, Headset, Moon } from '@lucide/svelte';
   import { base } from '$app/paths';
 
   let diagramaEl;
@@ -31,8 +33,8 @@
     .map((p) => p.split('/').pop().replace('.svelte', ''))
     .sort();
 
-  const documented = ['Icon', 'Tag', 'Button', 'Callout', 'ImagePlaceholder', 'ProjectCard', 'MetaCard', 'ExperienceItem', 'Columns', 'DataCard', 'ListItem', 'VideoFrame', 'SectionTitle', 'ContactAction', 'Sticker', 'LinkPreview'];
-  const inContext = ['Nav', 'NavMobileInferior', 'PasswordGate', 'Footer', 'TableOfContents', 'TocFloating', 'ContentLayout', 'PageHeader', 'HeroPhotos', 'HeroDesk', 'HeroClasico', 'ProjectRow', 'HomePartida', 'ProjectCardTicket', 'ProjectCardSobre', 'ProjectCardClip', 'ProjectCardText', 'ProjectCardPhoto', 'Lanyard', 'PhotoStack'];
+  const documented = ['Icon', 'Tag', 'Button', 'Callout', 'ImagePlaceholder', 'ProjectCard', 'MetaCard', 'ExperienceItem', 'Columns', 'DataCard', 'ListItem', 'VideoFrame', 'SectionTitle', 'ContactAction', 'Sticker', 'LinkPreview', 'FloatingButton', 'BrandMark'];
+  const inContext = ['Nav', 'NavTabBar', 'NavPreferences', 'NavCaso', 'CaseSheet', 'CaseOverlay', 'CaseContent', 'NavMobileInferior', 'PasswordGate', 'Footer', 'TableOfContents', 'TocFloating', 'ContentLayout', 'PageHeader', 'HeroPhotos', 'HeroDesk', 'HeroClasico', 'ProjectRow', 'HomePartida', 'ProjectCardTicket', 'ProjectCardSobre', 'ProjectCardClip', 'ProjectCardText', 'ProjectCardPhoto', 'Lanyard', 'PhotoStack'];
   const missing = allComponents.filter((c) => !documented.includes(c) && !inContext.includes(c));
 
   const neutralScale = ['white', '50','100','200','300','400','500','600','700','800','900', 'black'];
@@ -198,6 +200,20 @@
       </div>
     </div>
     <div class="comp-block">
+      <p class="comp-name type-label">FloatingButton</p>
+      <div class="comp-demo">
+        <FloatingButton label="Ejemplo md"><Icon icon={Moon} size="md" /></FloatingButton>
+        <FloatingButton size="lg" label="Ejemplo lg"><Icon icon={ArrowRight} /></FloatingButton>
+        <FloatingButton size="lg" variant="accent" label="Ejemplo lg con acento"><Icon icon={ArrowRight} /></FloatingButton>
+      </div>
+      <p class="muted type-small">Controles flotantes de la navegación mobile. md (48px) arriba, lg (64px) en la barra de un caso. El acento se reserva para la flecha de siguiente al terminar de leer.</p>
+    </div>
+    <div class="comp-block">
+      <p class="comp-name type-label">BrandMark</p>
+      <div class="comp-demo"><BrandMark /></div>
+      <p class="muted type-small">La estrella del favicon como marca dentro de la interfaz. Color con --mark-color y tamaño con --mark-size.</p>
+    </div>
+    <div class="comp-block">
       <p class="comp-name type-label">ContactAction</p>
       <div class="comp-demo full" style="flex-direction:column;align-items:stretch">
         <ContactAction label="correo@ejemplo.com" copy="correo@ejemplo.com" copiedLabel="¡Correo copiado!" />
@@ -323,6 +339,10 @@
       Nav, Footer, TableOfContents, ContentLayout y PageHeader se documentan en uso real:
       la Nav y el Footer están visibles ahora; la TOC, el layout de 3 columnas y el
       encabezado estructuran esta misma página.
+    </p>
+    <p class="muted type-body">
+      En pantallas de hasta 900px aparecen NavTabBar (abajo) y NavPreferences (arriba). Al abrir un
+      caso, CaseSheet muestra el contenido (CaseContent) sobre la página y NavCaso reemplaza la barra.
     </p>
   </section>
 </ContentLayout>

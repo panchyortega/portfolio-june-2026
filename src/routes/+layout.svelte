@@ -1,6 +1,10 @@
 <script>
   import '../app.css';
+  import { page } from '$app/state';
   import Nav from '$lib/components/Nav.svelte';
+  import NavTabBar from '$lib/components/NavTabBar.svelte';
+  import NavPreferences from '$lib/components/NavPreferences.svelte';
+  import CaseOverlay from '$lib/components/CaseOverlay.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import PasswordGate from '$lib/components/PasswordGate.svelte';
   import { onMount } from 'svelte';
@@ -40,14 +44,22 @@
 </svelte:head>
 
 {#snippet sitio()}
-  <Nav />
+  <!-- data-behind-sheet: queda inerte mientras hay un caso abierto en el sheet -->
+  <div data-behind-sheet>
+    <Nav />
+    <NavPreferences />
 
-  <!-- data-sticker-bounds: los stickers (Contacto) se pueden arrastrar por toda esta zona, entre la nav y el footer -->
-  <div class="page" data-sticker-bounds>
-    {@render children()}
+    <!-- data-sticker-bounds: los stickers (Contacto) se pueden arrastrar por toda esta zona, entre la nav y el footer -->
+    <div class="page" data-sticker-bounds>
+      {@render children()}
+    </div>
+
+    <Footer />
+    <!-- En la página de un caso la barra de abajo es la del caso (NavCaso) -->
+    {#if page.route.id !== '/proyectos/[slug]'}<NavTabBar />{/if}
   </div>
 
-  <Footer />
+  <CaseOverlay />
 {/snippet}
 
 {#if privado}
@@ -61,5 +73,10 @@
 <style>
   .page {
     min-height: 60vh;
+  }
+  /* Aire para los controles flotantes de arriba y la barra de abajo */
+  @media (max-width: 900px) {
+    .page { padding-top: calc(var(--size-touch) + var(--spacing-inset-sm) + env(safe-area-inset-top)); }
+    [data-behind-sheet] { padding-bottom: calc(var(--bar-clearance) + env(safe-area-inset-bottom)); }
   }
 </style>

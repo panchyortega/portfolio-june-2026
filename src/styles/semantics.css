@@ -153,6 +153,25 @@
   --size-track:    var(--space-4);   /* grosor de la línea de progreso */
   --size-handle:   var(--space-12);  /* punto que se arrastra */
 
+  /* ── Navegación móvil flotante (≤900px) ──
+     La barra de abajo va invertida respecto de la página para que se note;
+     los controles secundarios usan la superficie normal con borde. */
+  --bg-navbar:             var(--neutral-800);
+  --text-on-navbar:        var(--neutral-50);
+  --bg-navbar-active:      var(--primary-100);
+  --text-on-navbar-active: var(--primary-800);
+  --mark-on-navbar:        var(--primary-200);
+  --mark-on-navbar-active: var(--primary-600);
+  --size-touch:            var(--space-48);  /* mínimo para tocar con el dedo */
+  --size-touch-lg:         var(--space-64);  /* controles de la barra de un caso */
+  --size-navbar-icon:      var(--space-24);
+  --size-navbar-mark:      var(--space-28);
+  --size-grip:             var(--space-40);  /* ancho del handle del sheet */
+  --bar-clearance:         calc(var(--size-touch-lg) + var(--space-32)); /* lo que la barra tapa abajo */
+  --shadow-floating:       0 4px 14px hsl(var(--shadow-color) / 0.10);
+  --shadow-navbar:         0 8px 28px hsl(var(--shadow-color) / 0.28);
+  --ease-sheet:            cubic-bezier(0.32, 0.72, 0, 1);
+
   /* Papel — fotos impresas con marco (hero del home). Se mantiene claro en modo oscuro. */
   /* Fondo detrás de un modal */
   --bg-overlay:   color-mix(in srgb, var(--neutral-black) 40%, transparent);
@@ -229,6 +248,8 @@
     --font-size-h1:      var(--size-4xl); /* 32px */
     --font-size-h2:      var(--size-3xl); /* 28px */
     --font-size-h3:      var(--size-xl);  /* 20px */
+    /* En mobile no hay barra arriba: nada se ancla bajo ella */
+    --nav-height: 0px;
   }
 }
 
@@ -417,6 +438,14 @@
   --icon-on-accent:   var(--neutral-900);
 
   --border-clip: var(--neutral-300);
+
+  /* Navegación móvil: la barra pasa a clara sobre la página oscura */
+  --bg-navbar:             var(--neutral-50);
+  --text-on-navbar:        var(--neutral-800);
+  --bg-navbar-active:      var(--primary-800);
+  --text-on-navbar-active: var(--neutral-50);
+  --mark-on-navbar:        var(--primary-600);
+  --mark-on-navbar-active: var(--primary-200);
 
   /* Accent — el texto de acento sube a un tono mas brillante para leer sobre oscuro */
   /* Acento de relleno (botón, subrayado de nav, TOC) más claro con texto oscuro:

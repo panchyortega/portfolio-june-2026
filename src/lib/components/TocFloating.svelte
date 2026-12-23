@@ -1,3 +1,8 @@
+<!--
+  ARCHIVADO (dic 2026): índice flotante de los casos en mobile. Lo reemplazó
+  NavCaso, que junta índice, progreso y anterior/siguiente en una barra fija.
+  Se guarda por si vuelve; no se usa en ningún lado.
+-->
 <script>
   import { List, X } from '@lucide/svelte';
   import Icon from './Icon.svelte';
